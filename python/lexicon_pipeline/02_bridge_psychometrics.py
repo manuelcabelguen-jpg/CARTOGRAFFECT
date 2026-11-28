@@ -18,6 +18,7 @@ Périmètre strict :
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import re
@@ -1228,11 +1229,12 @@ def compute_orthogonal_dominance(df_nrc: pd.DataFrame) -> tuple[pd.DataFrame, Do
 def ensure_and_load_overrides(
     nrc_terms: set[str],
     df_z_plus: pd.DataFrame,
+    overwrite_config: bool = False,
 ) -> tuple[pd.DataFrame, dict[tuple[str, str, str], tuple[str, str]], bool]:
-    """Crée data/config/fr_en_bridge_overrides.csv s'il n'existe pas encore, le valide et construit l'index."""
+    """Crée data/config/fr_en_bridge_overrides.csv s'il n'existe pas encore (ou si overwrite_config=True), le valide et construit l'index."""
     created_now = False
     OVERRIDES_PATH.parent.mkdir(parents=True, exist_ok=True)
-    if not OVERRIDES_PATH.exists():
+    if overwrite_config or not OVERRIDES_PATH.exists():
         with OVERRIDES_PATH.open("w", encoding="utf-8", newline="") as fh:
             writer = csv.writer(fh, lineterminator="\n")
             writer.writerow(OVERRIDES_COLUMNS)
@@ -1376,6 +1378,7 @@ def run_z_plus_cascade(
     df_dima: pd.DataFrame,
     df_fancat_cal: pd.DataFrame,
     df_nrc_orth: pd.DataFrame,
+    overwrite_config: bool = False,
 ) -> tuple[pd.DataFrame, pd.DataFrame, dict[tuple[str, str, str], tuple[str, str]], bool, list[str]]:
     """Applique la cascade psychométrique strictement tracée sur les 1 636 entrées Z+."""
     nrc_lookup = df_nrc_orth.set_index("term_norm")[["valence", "arousal", "dominance", "d_orth"]].to_dict("index")
@@ -1392,7 +1395,9 @@ def run_z_plus_cascade(
     )
     assert len(df_z_plus) == 1494, f"Effectif Z+ inattendu : {len(df_z_plus)} (attendu 1494 = 549 + 945)"
 
-    df_ovr, override_lookup, overrides_created = ensure_and_load_overrides(nrc_terms, df_z_plus)
+    df_ovr, override_lookup, overrides_created = ensure_and_load_overrides(
+        nrc_terms, df_z_plus, overwrite_config=overwrite_config
+    )
 
     n = len(df_z_plus)
     v_harm = np.full(n, np.nan, dtype=np.float64)
@@ -2028,7 +2033,15 @@ def build_report(
     return "\n".join(lines)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Calibrage psychométrique FANCat <-> NRC-VAD v2.1 & pont FR->EN (MP2).")
+    parser.add_argument(
+        "--overwrite-config",
+        action="store_true",
+        help="Réécrit data/config/fr_en_bridge_overrides.csv s'il existe déjà.",
+    )
+    args = parser.parse_args(argv)
+
     print("[MP2] Chargement des sources (dima_normalized, fancat_clean, NRC-VAD v2.1)...")
     df_dima, df_fancat, df_nrc = load_inputs()
 
@@ -2047,9 +2060,9 @@ def main() -> None:
     )
 
     df_z_plus, df_ovr, _lookup, overrides_created, unanchored_classes = run_z_plus_cascade(
-        df_dima, df_fancat_cal, df_nrc_orth
+        df_dima, df_fancat_cal, df_nrc_orth, overwrite_config=args.overwrite_config
     )
-    status_ovr = "créé" if overrides_created else "existant conservé"
+    status_ovr = "réécrit" if (overrides_created and args.overwrite_config) else ("créé" if overrides_created else "existant conservé")
     print(
         f"[MP2][OVERRIDES] data/config/fr_en_bridge_overrides.csv ({status_ovr}, {len(df_ovr)} règles) | "
         f"unanchored_classes={unanchored_classes}"
@@ -2084,7 +2097,8 @@ def main() -> None:
     print(f"[MP2][SHA-256] parquet : {pq_sha} ({pq_size} B)")
     print(f"[MP2][SHA-256] overrides: {ovr_sha} ({OVERRIDES_PATH.stat().st_size} B)")
     print(f"[MP2][SHA-256] report  : {rep_sha} ({REPORT_OUT_PATH.stat().st_size} B)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

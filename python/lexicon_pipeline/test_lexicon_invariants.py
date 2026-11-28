@@ -7,9 +7,11 @@ du lexique CARTOGRAFFECT v3.0.0 sans modification de Cartograffect/.
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -40,6 +42,10 @@ PAIRS_PATH = REPO_ROOT / "data" / "processed" / "antagonism_pairs_v3.parquet"
 CONFLICTS_PATH = REPO_ROOT / "data" / "processed" / "antagonism_audit_conflicts.csv"
 DIMA_PATH = REPO_ROOT / "data" / "processed" / "dima_normalized.parquet"
 ZMINUS_PATH = REPO_ROOT / "data" / "processed" / "dima_z_minus_reserve.parquet"
+FANCAT_PATH = REPO_ROOT / "data" / "processed" / "fancat_clean.parquet"
+PUBLIC_WEB_PATH = REPO_ROOT / "data" / "processed" / "cartograffect_lexicon_v3_web_public.json"
+LOCAL_FULL_WEB_PATH = REPO_ROOT / "data" / "processed" / "cartograffect_lexicon_v3_web_local_full.json"
+PROVENANCE_PATH = REPO_ROOT / "DATA_PROVENANCE.md"
 ANCHORS_JSON_PATH = REPO_ROOT / "data" / "config" / "canonical_z0_z2_anchors.json"
 METAPHOR_CSV_PATH = REPO_ROOT / "data" / "config" / "z_plus_metaphor_exclusions.csv"
 TAXONOMY_LEAN_PATH = REPO_ROOT / "Cartograffect" / "AffectiveTaxonomy.lean"
@@ -374,3 +380,204 @@ def test_z_minus_reserve_lossless() -> None:
     ]
     assert len(moved_dima) == 12
     assert len(dima_proj) + len(moved_dima) + len(zmin) + route_counts["NON_LEXICAL_DISCARD"] == 3342
+
+
+def test_web_public_payload_no_third_party_leak() -> None:
+    """Test 8 : validité, cohérence agrégée et zéro fuite de lemmes/scores tiers dans cartograffect_lexicon_v3_web_public.json."""
+    assert PUBLIC_WEB_PATH.is_file(), f"Export public manquant : {PUBLIC_WEB_PATH}"
+    assert LOCAL_FULL_WEB_PATH.is_file(), f"Export local dev manquant : {LOCAL_FULL_WEB_PATH}"
+
+    # 1. Gouvernance Git : local_full ignoré, web_public non ignoré
+    ign_local = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "check-ignore", "-q", "data/processed/cartograffect_lexicon_v3_web_local_full.json"],
+        check=False,
+    )
+    assert ign_local.returncode == 0, "cartograffect_lexicon_v3_web_local_full.json doit être ignoré par .gitignore"
+    ign_pub = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), "check-ignore", "-q", "data/processed/cartograffect_lexicon_v3_web_public.json"],
+        check=False,
+    )
+    assert ign_pub.returncode != 0, "cartograffect_lexicon_v3_web_public.json ne doit pas être ignoré par .gitignore"
+
+    public_text = PUBLIC_WEB_PATH.read_text(encoding="utf-8")
+    pub = json.loads(public_text)
+    loc = json.loads(LOCAL_FULL_WEB_PATH.read_text(encoding="utf-8"))
+
+    # 2. Licence, démarcation épistémique, provenance SHA-256 et zéro fuite de chemin local
+    assert pub["cartograffect_version"] == "3.0.0"
+    assert pub["payload_scope"] == "public_cc_by_4_0"
+    assert pub["license"]["spdx"] == "CC-BY-4.0"
+    assert pub["license"]["third_party_raw_data_included"] is False
+
+    dem = pub["epistemic_demarcation"]
+    assert dem["canonical_core"]["scope"] == "Z in {0, 1, 2}"
+    assert dem["canonical_core"]["canonical_states_count"] == 11
+    assert dem["canonical_core"]["rolls_bijection_bounded_to_z2"] is True
+    assert dem["canonical_core"]["external_dataset_dependency"] is False
+    assert dem["structured_taxonomy_study1"]["scope"] == "Z in {3, 4, 5}"
+    assert dem["structured_taxonomy_study1"]["functional_subsectors_count"] == 17
+    assert dem["structured_taxonomy_study1"]["conjugate_pairs_count"] == 8
+    assert dem["structured_taxonomy_study1"]["central_operators_count"] == 3
+
+    prov_text = PROVENANCE_PATH.read_text(encoding="utf-8")
+    pub_sources = pub["provenance_sha256"]["third_party_raw_sources"]
+    assert len(pub_sources) == 4
+    for src in pub_sources:
+        assert re.fullmatch(r"[0-9a-f]{64}", src["sha256"])
+        assert src["rel_path"] in prov_text
+        assert src["sha256"] in prov_text
+
+    assert pub["provenance_sha256"]["config_artifacts"]["clinical_anchors_table_yaml"]["clinical_review_status"] == "APPROVED"
+
+    leak_re = re.compile(
+        r"(?:(?<![A-Za-z0-9_])[A-Za-z]:[/\\]|file:///|dr" + r"cab)",
+        flags=re.IGNORECASE,
+    )
+    assert not leak_re.search(public_text), "Fuite de chemin local/Windows détectée dans le JSON public"
+
+    # 3. Fondation canonique et taxonomie Lean 4
+    lean_subsectors = _extract_lean_subsectors()
+    assert len(pub["canonical_foundation_z0_z2"]["states_11"]) == 11
+    assert pub["canonical_foundation_z0_z2"]["rolls_bijection_z2"]["strictly_bounded_to_z2"] is True
+    assert len(pub["central_operators_z3_z5"]) == 3
+    pub_subsectors = {str(s["subsector_id"]) for s in pub["taxonomy_17_subsectors"]["functional_subsectors_17"]}
+    assert pub_subsectors == lean_subsectors
+    assert len(pub["taxonomy_17_subsectors"]["conjugate_pairs_8"]) == 8
+
+    # 4. Cohérence arithmétique des métriques agrégées
+    master = pd.read_parquet(MASTER_PATH)
+    pairs = pd.read_parquet(PAIRS_PATH)
+    conflicts = pd.read_csv(CONFLICTS_PATH, encoding="utf-8")
+    dima = pd.read_parquet(DIMA_PATH)
+    fancat = pd.read_parquet(FANCAT_PATH)
+
+    agg = pub["aggregated_metrics_study1"]
+    ov = agg["population_overview"]
+    assert ov["deduplicated_lexicon_total"] == len(dima) == 3342
+    assert ov["master_table_total"] == len(master) == 1496
+    assert ov["z_plus_projected_total"] == 1482
+    assert ov["z_plus_active"] == 542
+    assert ov["z_plus_satellite"] == 940
+    assert ov["z_minus_reserve_mp1c"] == 1367
+    assert ov["z_minus_moved_mp3b"]["total"] == 12
+    assert ov["non_lexical_discard"] == 481
+    assert ov["conservation_check_total"] == 3342
+
+    z_rows = agg["by_z_stratum"]
+    assert [r["z"] for r in z_rows] == [3, 4, 5]
+    assert sum(r["counts"]["z_plus_active"] for r in z_rows) == 542
+    assert sum(r["counts"]["z_plus_satellite"] for r in z_rows) == 940
+    assert sum(r["counts"]["locked_central_operator"] for r in z_rows) == 3
+    for r in z_rows:
+        z_sub = master[master["Z_stratum"] == r["z"]]
+        assert r["counts"]["master_total"] == len(z_sub)
+
+    sub_rows = agg["by_subsector_17"]
+    assert len(sub_rows) == 17
+    assert sum(r["counts"]["z_plus_active"] for r in sub_rows) == 542
+    assert sum(r["counts"]["z_plus_satellite"] for r in sub_rows) == 940
+    assert sum(r["counts"]["locked"] for r in sub_rows) == 14
+    assert sum(r["counts"]["master_total"] for r in sub_rows) == 1496
+
+    ring_rows = agg["by_ring_A"]
+    assert len(ring_rows) == 5
+    assert sum(r["counts"]["z_plus_active"] for r in ring_rows) == 542
+    assert sum(r["counts"]["z_plus_satellite"] for r in ring_rows) == 940
+    assert sum(r["counts"]["master_total"] for r in ring_rows) == 1496
+
+    mw = agg["radial_separation_mann_whitney"]
+    assert mw["Q3_aversive_low_control_high_vs_low_A"]["unique_lemmas_a_norm"]["rank_biserial_r"] == 1.0
+    assert mw["Q1_Q4_positive_high_vs_low_A"]["unique_lemmas_a_norm"]["rank_biserial_r"] == 1.0
+
+    ant = agg["antagonism_summary"]
+    assert ant["sources_total"] == int(pairs["source_lemma_id"].nunique()) == 550
+    assert ant["pairs_rows_total"] == len(pairs) == 1568
+    reg = ant["activation_regimes_peripheral_active"]
+    assert reg["iso_energetic_count"] + reg["asymmetric_arousal_count"] == 1547
+
+    aud = agg["dima_congruence_audit_summary"]
+    assert aud["total_antonym_pairs_active"] == len(conflicts) == 3284
+    assert sum(c["count_all"] for c in aud["categories_5"]) == len(conflicts)
+    assert sum(c["count_entrees_antonymes"] for c in aud["categories_5"]) == aud["total_entrees_antonymes_pairs"] == 59
+
+    # 5. Contrôle strict anti-fuite de clés, lemmes et scores bruts tiers
+    forbidden_keys = {
+        "entries", "lemmas", "lemma_id", "lemme_norm", "lemme_raw", "en_matched_term",
+        "V_harm", "A_harm", "D_raw", "D_orth", "valence_fan_mean", "arousal_fan_mean",
+        "fancat_valence_mean", "fancat_arousal_mean", "fancat_n_ratings",
+        "entrees_antonymes", "antonymie_raw", "sous_classe", "dima_classe",
+        "top3_antagonists", "high_rows", "low_rows",
+    }
+
+    def _walk_keys_and_leaves(obj: object) -> tuple[set[str], list[str]]:
+        keys: set[str] = set()
+        leaves: list[str] = []
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                keys.add(str(k))
+                ck, cl = _walk_keys_and_leaves(v)
+                keys.update(ck)
+                leaves.extend(cl)
+        elif isinstance(obj, list):
+            for item in obj:
+                ck, cl = _walk_keys_and_leaves(item)
+                keys.update(ck)
+                leaves.extend(cl)
+        elif isinstance(obj, str):
+            leaves.append(obj)
+        return keys, leaves
+
+    all_keys, all_leaves = _walk_keys_and_leaves(pub)
+    assert not (all_keys & forbidden_keys), f"Clé(s) interdite(s) dans le payload public : {sorted(all_keys & forbidden_keys)}"
+
+    dima_lemmas = set(dima["lemme_norm"].dropna().astype(str).str.lower().str.strip())
+    dima_classes = set(dima["classe"].dropna().astype(str).str.lower().str.strip())
+    fan_words = set(fancat["word_fr_norm"].dropna().astype(str).str.lower().str.strip())
+
+    # Dans aggregated_metrics_study1, aucune feuille texte ne doit être un lemme DIMA/FANCat ni une classe DIMA
+    _, agg_leaves = _walk_keys_and_leaves(agg)
+    agg_leaves_norm = {s.strip().lower() for s in agg_leaves}
+    assert not (agg_leaves_norm & (dima_lemmas | dima_classes | fan_words)), (
+        f"Fuite de terme/classe dans aggregated_metrics_study1 : {sorted(agg_leaves_norm & (dima_lemmas | dima_classes | fan_words))}"
+    )
+
+    # Hors vocabulaire propre CARTOGRAFFECT (canonical_z0_z2_anchors.json), aucune feuille ne doit être un lemme DIMA ou FANCat
+    anchors_ref = json.loads(ANCHORS_JSON_PATH.read_text(encoding="utf-8"))
+    _, own_leaves = _walk_keys_and_leaves(anchors_ref)
+    own_vocab = {s.strip().lower() for s in own_leaves}
+    non_own_leaves = {s.strip().lower() for s in all_leaves} - own_vocab
+    assert not (non_own_leaves & (dima_lemmas | fan_words)), (
+        f"Fuite de lemme tiers hors référentiel canonique : {sorted(non_own_leaves & (dima_lemmas | fan_words))}"
+    )
+
+    # Sentinelles lexicales exclusivement DIMA/FANCat/NRC-VAD et noms de classes DIMA composites
+    sentinel_terms = (
+        "bougon", "furax", "pétoche", "trouillard", "avachissement", "atrabilaire",
+        "américanophobe", "schadenfreude", "cafardeux", "pantois", "couard",
+        "horripilation", "ébaubissement", "dégonflé", "casse-pieds", "enquiquineur",
+        "abhorrer", "grognon", "maussade", "penaud", "crestfallen", "frazzled",
+        "snappish", "worshiper",
+        "Attrister", "Réjouir", "Inquiéter Effrayer", "Combler Bonheur", "Décevoir Malheur",
+        "Plaire_A", "Déplaire_A", "Intéresser_A", "Haine de qq", "Peur panique",
+        "Peur phobie", "Amour désamour", "Bon moral", "Mauvais moral",
+        "Humeur bonne", "Humeur mauvaise", "Humeur songeuse",
+    )
+    sentinel_pattern = re.compile(
+        r"\b(?:" + "|".join(re.escape(t) for t in sentinel_terms) + r")\b",
+        flags=re.IGNORECASE,
+    )
+    sentinel_hits = sentinel_pattern.findall(public_text)
+    assert not sentinel_hits, f"Terme(s) sentinelle(s) détecté(s) dans le JSON public : {sorted(set(sentinel_hits))}"
+
+    # 6. Intégrité de l'export local complet (non redistribuable)
+    assert loc["payload_scope"] == "local_development_only_non_redistributable"
+    assert len(loc["entries"]) == 1496
+    indexed_ids: list[str] = []
+    for sub_map_z in loc["index_by_Z_subsector_ring"].values():
+        for ring_map in sub_map_z.values():
+            for id_list in ring_map.values():
+                indexed_ids.extend(id_list)
+    assert len(indexed_ids) == 1496
+    assert set(indexed_ids) == {str(e["lemma_id"]) for e in loc["entries"]}
+    assert sum(len(e["top3_antagonists"]) for e in loc["entries"]) == 1568
+
