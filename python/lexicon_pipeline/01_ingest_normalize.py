@@ -24,6 +24,7 @@ Périmètre strict :
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import re
@@ -467,11 +468,13 @@ def load_dima() -> tuple[pd.DataFrame, list[UnnamedCellAudit], dict[str, int]]:
     return df_raw, cell_audits, unnamed_non_null_counts
 
 
-def ensure_and_load_metaphor_exclusions() -> tuple[pd.DataFrame, dict[tuple[str, str, str], str], bool]:
-    """Crée data/config/z_plus_metaphor_exclusions.csv s'il n'existe pas encore, le valide et le charge."""
+def ensure_and_load_metaphor_exclusions(
+    overwrite_config: bool = False,
+) -> tuple[pd.DataFrame, dict[tuple[str, str, str], str], bool]:
+    """Crée data/config/z_plus_metaphor_exclusions.csv s'il n'existe pas encore (ou si overwrite_config=True), le valide et le charge."""
     created_now = False
     CONFIG_DIR.mkdir(parents=True, exist_ok=True)
-    if not METAPHOR_EXCLUSIONS_PATH.exists():
+    if overwrite_config or not METAPHOR_EXCLUSIONS_PATH.exists():
         with METAPHOR_EXCLUSIONS_PATH.open("w", encoding="utf-8", newline="") as fh:
             writer = csv.writer(fh, lineterminator="\n")
             writer.writerow(METAPHOR_EXCLUSIONS_COLUMNS)
@@ -1338,7 +1341,15 @@ def build_audit_report(
     return "\n".join(lines)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Ingestion et routage bi-hémisphérique DIMA/FANCat/NRC-VAD (MP1).")
+    parser.add_argument(
+        "--overwrite-config",
+        action="store_true",
+        help="Réécrit data/config/z_plus_metaphor_exclusions.csv s'il existe déjà.",
+    )
+    args = parser.parse_args(argv)
+
     print("[MP1] Démarrage de l'ingestion, gouvernance lexicale & routage Z+/Z- MP1c (CARTOGRAFFECT v3.0.0)...")
     raw_audits = compute_raw_hashes()
     for item in raw_audits:
@@ -1347,11 +1358,14 @@ def main() -> None:
     update_data_provenance(raw_audits)
     print("[MP1] DATA_PROVENANCE.md mis à jour (idempotent).")
 
-    df_metaphor_excl, metaphor_exclusions, excl_created = ensure_and_load_metaphor_exclusions()
+    df_metaphor_excl, metaphor_exclusions, excl_created = ensure_and_load_metaphor_exclusions(
+        overwrite_config=args.overwrite_config
+    )
     excl_sha = sha256_file(METAPHOR_EXCLUSIONS_PATH)
+    excl_state = "réécrit" if (excl_created and args.overwrite_config) else ("créé" if excl_created else "existant conservé")
     print(
         f"[MP1][EXCLUSIONS] data/config/z_plus_metaphor_exclusions.csv "
-        f"({'créé' if excl_created else 'existant conservé'}, {len(df_metaphor_excl)} règles)"
+        f"({excl_state}, {len(df_metaphor_excl)} règles)"
     )
 
     df_dima_raw, unnamed_cells, unnamed_counts = load_dima()
@@ -1424,7 +1438,8 @@ def main() -> None:
         "dima_z_minus_reserve.parquet,fancat_clean.parquet,dima_classes_summary.csv} "
         "et reports/lexicon_v3/mp1_ingestion_audit.md"
     )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

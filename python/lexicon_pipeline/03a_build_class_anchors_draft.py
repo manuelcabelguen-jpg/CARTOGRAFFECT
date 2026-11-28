@@ -20,6 +20,7 @@ Exports :
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
@@ -3085,7 +3086,17 @@ def render_review_markdown(
     return "\n".join(lines)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Extraction Lean 4 v3.0.0 et table d'ancrage clinique des 109 classes DIMA (MP3)."
+    )
+    parser.add_argument(
+        "--overwrite-config",
+        action="store_true",
+        help="Autorise la réécriture de canonical_z0_z2_anchors.json et dima_class_to_subsector_109.yaml s'ils existent déjà.",
+    )
+    args = parser.parse_args(argv)
+
     anchors_spec = extract_lean_canonical_spec()
     df_summary = pd.read_csv(SUMMARY_CSV_PATH)
     df_zplus = pd.read_parquet(Z_PLUS_PARQUET_PATH)
@@ -3098,8 +3109,13 @@ def main() -> int:
     REVIEW_MD_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     json_text = json.dumps(anchors_spec, indent=2, ensure_ascii=False) + "\n"
-    ANCHORS_JSON_PATH.write_bytes(json_text.encode("utf-8"))
-    json_sha = hashlib.sha256(ANCHORS_JSON_PATH.read_bytes()).hexdigest()
+    if args.overwrite_config or not ANCHORS_JSON_PATH.exists():
+        ANCHORS_JSON_PATH.write_bytes(json_text.encode("utf-8"))
+        json_sha = hashlib.sha256(ANCHORS_JSON_PATH.read_bytes()).hexdigest()
+        print(f"WROTE {ANCHORS_JSON_PATH.relative_to(REPO_ROOT).as_posix()} SHA256={json_sha}")
+    else:
+        json_sha = hashlib.sha256(ANCHORS_JSON_PATH.read_bytes()).hexdigest()
+        print(f"KEPT existing {ANCHORS_JSON_PATH.relative_to(REPO_ROOT).as_posix()} SHA256={json_sha}")
 
     yaml_payload = {
         "clinical_review_status": "APPROVED",
@@ -3137,8 +3153,18 @@ def main() -> int:
         "# =============================================================================\n\n"
     )
     yaml_text = yaml_header + dump_yaml(yaml_payload) + "\n"
-    DRAFT_YAML_PATH.write_bytes(yaml_text.encode("utf-8"))
-    yaml_sha = hashlib.sha256(DRAFT_YAML_PATH.read_bytes()).hexdigest()
+    if args.overwrite_config or not DRAFT_YAML_PATH.exists():
+        DRAFT_YAML_PATH.write_bytes(yaml_text.encode("utf-8"))
+        yaml_sha = hashlib.sha256(DRAFT_YAML_PATH.read_bytes()).hexdigest()
+        print(f"WROTE {DRAFT_YAML_PATH.relative_to(REPO_ROOT).as_posix()} SHA256={yaml_sha}")
+    else:
+        existing_yaml_text = DRAFT_YAML_PATH.read_text(encoding="utf-8")
+        if not re.search(r'^clinical_review_status:\s*"APPROVED"\s*$', existing_yaml_text, flags=re.MULTILINE):
+            raise RuntimeError(
+                "data/config/dima_class_to_subsector_109.yaml existant n'a pas clinical_review_status == 'APPROVED'."
+            )
+        yaml_sha = hashlib.sha256(DRAFT_YAML_PATH.read_bytes()).hexdigest()
+        print(f"KEPT existing {DRAFT_YAML_PATH.relative_to(REPO_ROOT).as_posix()} SHA256={yaml_sha}")
 
     review_md = render_review_markdown(
         anchors_spec=anchors_spec,
@@ -3152,8 +3178,6 @@ def main() -> int:
     REVIEW_MD_PATH.write_bytes(review_md.encode("utf-8"))
     md_sha = hashlib.sha256(REVIEW_MD_PATH.read_bytes()).hexdigest()
 
-    print(f"WROTE {ANCHORS_JSON_PATH.relative_to(REPO_ROOT).as_posix()} SHA256={json_sha}")
-    print(f"WROTE {DRAFT_YAML_PATH.relative_to(REPO_ROOT).as_posix()} SHA256={yaml_sha}")
     print(f"WROTE {REVIEW_MD_PATH.relative_to(REPO_ROOT).as_posix()} SHA256={md_sha}")
     return 0
 
