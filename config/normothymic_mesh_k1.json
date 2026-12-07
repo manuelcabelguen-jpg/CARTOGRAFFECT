@@ -1,0 +1,2394 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "MAILLAGE_NORMOTHYMIQUE_K1",
+  "quota_k": 1,
+  "statut_validation": "A_VALIDER_HUMAIN",
+  "edge_offset_t": 0.3125,
+  "source_workbook": "data/CARTOGRAFFECT_BASE_86_CLINIQUE.xlsx",
+  "invariants": {
+    "total_entrees": 158,
+    "ancres": 86,
+    "ancres_sanctuarisees_z012": 11,
+    "satellites_z012": 0,
+    "satellites_z345": 72,
+    "paires_satellites_z345": 36,
+    "quotas_symetrie": {
+      "AXIAL": 6,
+      "DIAGONAL": 6,
+      "Td": 12,
+      "Ti": 12
+    },
+    "ratio_td_ti": 1.0,
+    "par_strate_z": {
+      "Z0": {
+        "ancres": 1,
+        "satellites": 0,
+        "total": 1,
+        "paires_satellites": 0,
+        "sum_x": 0.0,
+        "sum_y": 0.0
+      },
+      "Z1": {
+        "ancres": 1,
+        "satellites": 0,
+        "total": 1,
+        "paires_satellites": 0,
+        "sum_x": 0.0,
+        "sum_y": 0.0
+      },
+      "Z2": {
+        "ancres": 9,
+        "satellites": 0,
+        "total": 9,
+        "paires_satellites": 0,
+        "sum_x": 0.0,
+        "sum_y": 0.0
+      },
+      "Z3": {
+        "ancres": 17,
+        "satellites": 16,
+        "total": 33,
+        "paires_satellites": 8,
+        "sum_x": 0.0,
+        "sum_y": 0.0
+      },
+      "Z4": {
+        "ancres": 25,
+        "satellites": 24,
+        "total": 49,
+        "paires_satellites": 12,
+        "sum_x": 0.0,
+        "sum_y": 0.0
+      },
+      "Z5": {
+        "ancres": 33,
+        "satellites": 32,
+        "total": 65,
+        "paires_satellites": 16,
+        "sum_x": 0.0,
+        "sum_y": 0.0
+      }
+    },
+    "sum_x": 0.0,
+    "sum_y": 0.0,
+    "mean_x": 0.0,
+    "mean_y": 0.0,
+    "max_l1_err": 0.0,
+    "repartition_statuts": {
+      "A_COMPLETER_CANDIDAT": 23,
+      "COUVERT_EXACT": 13
+    },
+    "repartition_origines": {
+      "ISOMORPHE_582_EXACT": 13,
+      "PAIRE_INTERNE_582_A5_N1": 8,
+      "PAIRE_INTERNE_582_MIROIR": 7,
+      "PROPOSITION_CLINIQUE_A_VALIDER": 8
+    }
+  },
+  "paires_satellites": [
+    {
+      "pair_canon_id": "CANON_Z3_08",
+      "ordre_correspondance": 8,
+      "z": 3,
+      "type_symetrie": "AXIAL",
+      "type_symetrie_base86": "AXIAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PROPOSITION_CLINIQUE_A_VALIDER",
+      "justification": "Sur Z3 Enthousiasme↔Ennui, la gaieté enjouée répond à la fadeur terne (2141).",
+      "ancre_a": {
+        "id": 13,
+        "label_fr": "Enthousiasme",
+        "coord": [
+          0,
+          4,
+          3
+        ]
+      },
+      "ancre_b": {
+        "id": 14,
+        "label_fr": "Ennui",
+        "coord": [
+          0,
+          -4,
+          3
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "gaieté",
+        "terme_fr_norm": "gaieté",
+        "ancre_86_id": 13,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 0.3125,
+        "py": 3.6875,
+        "pz": 3,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.9208,
+          "a": 0.5874,
+          "d": 0.194
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "fadeur",
+        "terme_fr_norm": "fadeur",
+        "ancre_86_id": 14,
+        "present_dans_base_582": false,
+        "statut_bassin_source": "PROPOSITION_CLINIQUE_A_VALIDER",
+        "modulateur_clinique": null,
+        "px": -0.3125,
+        "py": -3.6875,
+        "pz": 3,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z3_12",
+      "ordre_correspondance": 12,
+      "z": 3,
+      "type_symetrie": "AXIAL",
+      "type_symetrie_base86": "AXIAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_A5_N1",
+      "justification": "Appariement interne 582 réciproque en Z3 Curiosité↔Crainte : engouement ↔ appréhension.",
+      "ancre_a": {
+        "id": 16,
+        "label_fr": "Curiosité",
+        "coord": [
+          4,
+          0,
+          3
+        ]
+      },
+      "ancre_b": {
+        "id": 15,
+        "label_fr": "Crainte",
+        "coord": [
+          -4,
+          0,
+          3
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "engouement",
+        "terme_fr_norm": "engouement",
+        "ancre_86_id": 16,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 3.6875,
+        "py": -0.3125,
+        "pz": 3,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.099,
+          "a": 0.402,
+          "d": -0.035
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "appréhension",
+        "terme_fr_norm": "appréhension",
+        "ancre_86_id": 15,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -3.6875,
+        "py": 0.3125,
+        "pz": 3,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.3297,
+          "a": -0.0153,
+          "d": -0.285
+        }
+      },
+      "delta_v": 0.4287
+    },
+    {
+      "pair_canon_id": "CANON_Z3_16",
+      "ordre_correspondance": 16,
+      "z": 3,
+      "type_symetrie": "DIAGONAL",
+      "type_symetrie_base86": "DIAGONAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_048), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 25,
+        "label_fr": "Exaspération",
+        "coord": [
+          -2,
+          2,
+          3
+        ]
+      },
+      "ancre_b": {
+        "id": 26,
+        "label_fr": "Détente",
+        "coord": [
+          2,
+          -2,
+          3
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "courroux",
+        "terme_fr_norm": "courroux",
+        "ancre_86_id": 25,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -1.6875,
+        "py": 2.3125,
+        "pz": 3,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.922,
+          "a": 0.816,
+          "d": 0.096
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "tranquillité",
+        "terme_fr_norm": "tranquillité",
+        "ancre_86_id": 26,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 1.6875,
+        "py": -2.3125,
+        "pz": 3,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.7845,
+          "a": -0.87,
+          "d": -0.3345
+        }
+      },
+      "delta_v": 1.7065
+    },
+    {
+      "pair_canon_id": "CANON_Z3_20",
+      "ordre_correspondance": 20,
+      "z": 3,
+      "type_symetrie": "DIAGONAL",
+      "type_symetrie_base86": "DIAGONAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_052), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 27,
+        "label_fr": "Attrait",
+        "coord": [
+          2,
+          2,
+          3
+        ]
+      },
+      "ancre_b": {
+        "id": 28,
+        "label_fr": "Retrait",
+        "coord": [
+          -2,
+          -2,
+          3
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "charme",
+        "terme_fr_norm": "charme",
+        "ancre_86_id": 27,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 1.6875,
+        "py": 2.3125,
+        "pz": 3,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.833,
+          "a": -0.422,
+          "d": 0.42
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "répugnance",
+        "terme_fr_norm": "répugnance",
+        "ancre_86_id": 28,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -1.6875,
+        "py": -2.3125,
+        "pz": 3,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.813,
+          "a": 0.175,
+          "d": -0.245
+        }
+      },
+      "delta_v": 1.646
+    },
+    {
+      "pair_canon_id": "CANON_Z3_23",
+      "ordre_correspondance": 23,
+      "z": 3,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_A5_N1",
+      "justification": "Appariement interne 582 exact : déconcertement saisi ↔ épatement admiratif.",
+      "ancre_a": {
+        "id": 17,
+        "label_fr": "Consternation",
+        "coord": [
+          -1,
+          3,
+          3
+        ]
+      },
+      "ancre_b": {
+        "id": 23,
+        "label_fr": "Émerveillement",
+        "coord": [
+          3,
+          -1,
+          3
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "déconcertement",
+        "terme_fr_norm": "déconcertement",
+        "ancre_86_id": 17,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -1.3125,
+        "py": 2.6875,
+        "pz": 3,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.667,
+          "a": -0.667,
+          "d": -0.667
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "épatement",
+        "terme_fr_norm": "épatement",
+        "ancre_86_id": 23,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 2.6875,
+        "py": -1.3125,
+        "pz": 3,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z3_29",
+      "ordre_correspondance": 29,
+      "z": 3,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_MIROIR",
+      "justification": "Association clinique miroir interne Base 582 entre bassins #21 et #19 (priorité double couverture NRC-VAD, opposition de valence et modération normothymique).",
+      "ancre_a": {
+        "id": 21,
+        "label_fr": "Panique",
+        "coord": [
+          -3,
+          1,
+          3
+        ]
+      },
+      "ancre_b": {
+        "id": 19,
+        "label_fr": "Soulagement",
+        "coord": [
+          1,
+          -3,
+          3
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "Fébrilité",
+        "terme_fr_norm": "fébrilité",
+        "ancre_86_id": 21,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "alerte_somatique",
+        "px": -2.6875,
+        "py": 1.3125,
+        "pz": 3,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.667,
+          "a": 1.0,
+          "d": -0.556
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "confort",
+        "terme_fr_norm": "confort",
+        "ancre_86_id": 19,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 1.3125,
+        "py": -2.6875,
+        "pz": 3,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.726,
+          "a": -0.538,
+          "d": 0.34
+        }
+      },
+      "delta_v": 1.393
+    },
+    {
+      "pair_canon_id": "CANON_Z3_35",
+      "ordre_correspondance": 35,
+      "z": 3,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_MIROIR",
+      "justification": "Association clinique miroir interne Base 582 entre bassins #18 et #22 (priorité double couverture NRC-VAD, opposition de valence et modération normothymique).",
+      "ancre_a": {
+        "id": 18,
+        "label_fr": "Euphorie",
+        "coord": [
+          1,
+          3,
+          3
+        ]
+      },
+      "ancre_b": {
+        "id": 22,
+        "label_fr": "Effroi",
+        "coord": [
+          -3,
+          -1,
+          3
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "griserie",
+        "terme_fr_norm": "griserie",
+        "ancre_86_id": 18,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 1.3125,
+        "py": 2.6875,
+        "pz": 3,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.792,
+          "a": 0.736,
+          "d": 0.566
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "épouvante",
+        "terme_fr_norm": "épouvante",
+        "ancre_86_id": 22,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -2.6875,
+        "py": -1.3125,
+        "pz": 3,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -1.0,
+          "a": 0.667,
+          "d": -0.389
+        }
+      },
+      "delta_v": 1.792
+    },
+    {
+      "pair_canon_id": "CANON_Z3_41",
+      "ordre_correspondance": 41,
+      "z": 3,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_MIROIR",
+      "justification": "Association clinique miroir interne Base 582 entre bassins #24 et #20 (priorité double couverture NRC-VAD, opposition de valence et modération normothymique).",
+      "ancre_a": {
+        "id": 24,
+        "label_fr": "Aplomb",
+        "coord": [
+          3,
+          1,
+          3
+        ]
+      },
+      "ancre_b": {
+        "id": 20,
+        "label_fr": "Chagrin",
+        "coord": [
+          -1,
+          -3,
+          3
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "cran",
+        "terme_fr_norm": "cran",
+        "ancre_86_id": 24,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 2.6875,
+        "py": 1.3125,
+        "pz": 3,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.042,
+          "a": 0.112,
+          "d": 0.224
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "sanglot",
+        "terme_fr_norm": "sanglot",
+        "ancre_86_id": 20,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -1.3125,
+        "py": -2.6875,
+        "pz": 3,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.77,
+          "a": -0.04,
+          "d": -0.576
+        }
+      },
+      "delta_v": 0.812
+    },
+    {
+      "pair_canon_id": "CANON_Z4_09",
+      "ordre_correspondance": 9,
+      "z": 4,
+      "type_symetrie": "AXIAL",
+      "type_symetrie_base86": "AXIAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_A5_N1",
+      "justification": "Rupture sur modération : appariement interne 582 réciproque en Z4 Exaltation↔Langueur.",
+      "ancre_a": {
+        "id": 30,
+        "label_fr": "Exaltation",
+        "coord": [
+          0,
+          6,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 31,
+        "label_fr": "Langueur",
+        "coord": [
+          0,
+          -6,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "démesure",
+        "terme_fr_norm": "démesure",
+        "ancre_86_id": 30,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 0.3125,
+        "py": 5.6875,
+        "pz": 4,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": -0.667,
+          "a": 0.667,
+          "d": 0.944
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "alanguissement",
+        "terme_fr_norm": "alanguissement",
+        "ancre_86_id": 31,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "inhibition_motrice",
+        "px": -0.3125,
+        "py": -5.6875,
+        "pz": 4,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z4_13",
+      "ordre_correspondance": 13,
+      "z": 4,
+      "type_symetrie": "AXIAL",
+      "type_symetrie_base86": "AXIAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_041), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 33,
+        "label_fr": "Assurance",
+        "coord": [
+          6,
+          0,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 32,
+        "label_fr": "Doute",
+        "coord": [
+          -6,
+          0,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "bravoure",
+        "terme_fr_norm": "bravoure",
+        "ancre_86_id": 33,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 5.6875,
+        "py": -0.3125,
+        "pz": 4,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.8464,
+          "a": 0.1548,
+          "d": 0.7424
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "couardise",
+        "terme_fr_norm": "couardise",
+        "ancre_86_id": 32,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -5.6875,
+        "py": 0.3125,
+        "pz": 4,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z4_17",
+      "ordre_correspondance": 17,
+      "z": 4,
+      "type_symetrie": "DIAGONAL",
+      "type_symetrie_base86": "DIAGONAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_MIROIR",
+      "justification": "Association clinique miroir interne Base 582 entre bassins #50 et #51 (priorité double couverture NRC-VAD, opposition de valence et modération normothymique).",
+      "ancre_a": {
+        "id": 50,
+        "label_fr": "Frustration",
+        "coord": [
+          -3,
+          3,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 51,
+        "label_fr": "Acceptation",
+        "coord": [
+          3,
+          -3,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "souffrance",
+        "terme_fr_norm": "souffrance",
+        "ancre_86_id": 50,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "chronicisation_thymique",
+        "px": -2.6875,
+        "py": 3.3125,
+        "pz": 4,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.96,
+          "a": 0.438,
+          "d": -0.53
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "pardon",
+        "terme_fr_norm": "pardon",
+        "ancre_86_id": 51,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 2.6875,
+        "py": -3.3125,
+        "pz": 4,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.219,
+          "a": -0.157,
+          "d": 0.013
+        }
+      },
+      "delta_v": 1.179
+    },
+    {
+      "pair_canon_id": "CANON_Z4_21",
+      "ordre_correspondance": 21,
+      "z": 4,
+      "type_symetrie": "DIAGONAL",
+      "type_symetrie_base86": "DIAGONAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_058), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 52,
+        "label_fr": "Estime",
+        "coord": [
+          3,
+          3,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 53,
+        "label_fr": "Rejet",
+        "coord": [
+          -3,
+          -3,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "vénération",
+        "terme_fr_norm": "vénération",
+        "ancre_86_id": 52,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 2.6875,
+        "py": 3.3125,
+        "pz": 4,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.376,
+          "a": 0.1393,
+          "d": 0.2473
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "détestation",
+        "terme_fr_norm": "détestation",
+        "ancre_86_id": 53,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -2.6875,
+        "py": -3.3125,
+        "pz": 4,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.646,
+          "a": 0.274,
+          "d": -0.176
+        }
+      },
+      "delta_v": 1.022
+    },
+    {
+      "pair_canon_id": "CANON_Z4_24",
+      "ordre_correspondance": 24,
+      "z": 4,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PROPOSITION_CLINIQUE_A_VALIDER",
+      "justification": "À la cupidité envieuse répond la charité désintéressée côté Admiration.",
+      "ancre_a": {
+        "id": 34,
+        "label_fr": "Envie",
+        "coord": [
+          -2,
+          4,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 49,
+        "label_fr": "Admiration",
+        "coord": [
+          4,
+          -2,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "cupidité",
+        "terme_fr_norm": "cupidité",
+        "ancre_86_id": 34,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -2.3125,
+        "py": 3.6875,
+        "pz": 4,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.768,
+          "a": 0.667,
+          "d": 0.2705
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "charité",
+        "terme_fr_norm": "charité",
+        "ancre_86_id": 49,
+        "present_dans_base_582": false,
+        "statut_bassin_source": "PROPOSITION_CLINIQUE_A_VALIDER",
+        "modulateur_clinique": null,
+        "px": 3.6875,
+        "py": -2.3125,
+        "pz": 4,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z4_25",
+      "ordre_correspondance": 25,
+      "z": 4,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_072), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 35,
+        "label_fr": "Haine",
+        "coord": [
+          -1,
+          5,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 48,
+        "label_fr": "Affection",
+        "coord": [
+          5,
+          -1,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "malignité",
+        "terme_fr_norm": "malignité",
+        "ancre_86_id": 35,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -1.3125,
+        "py": 4.6875,
+        "pz": 4,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -1.0,
+          "a": 0.643,
+          "d": -0.3225
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "gentillesse",
+        "terme_fr_norm": "gentillesse",
+        "ancre_86_id": 48,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 4.6875,
+        "py": -1.3125,
+        "pz": 4,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.876,
+          "a": -0.3,
+          "d": 0.016
+        }
+      },
+      "delta_v": 1.876
+    },
+    {
+      "pair_canon_id": "CANON_Z4_30",
+      "ordre_correspondance": 30,
+      "z": 4,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_A5_N1",
+      "justification": "Rupture sur Limpidité (Z6) : appariement interne 582 exact en Z4 Anxiété↔Sérénité : angoisse ↔ apaisement.",
+      "ancre_a": {
+        "id": 42,
+        "label_fr": "Anxiété",
+        "coord": [
+          -4,
+          2,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 38,
+        "label_fr": "Sérénité",
+        "coord": [
+          2,
+          -4,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "Angoisse",
+        "terme_fr_norm": "angoisse",
+        "ancre_86_id": 42,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "alerte_somatique",
+        "px": -3.6875,
+        "py": 2.3125,
+        "pz": 4,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.7313,
+          "a": 0.6367,
+          "d": -0.3393
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "Apaisement",
+        "terme_fr_norm": "apaisement",
+        "ancre_86_id": 38,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "cible_therapeutique",
+        "px": 2.3125,
+        "py": -3.6875,
+        "pz": 4,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.2063,
+          "a": -0.6547,
+          "d": -0.111
+        }
+      },
+      "delta_v": 0.9376
+    },
+    {
+      "pair_canon_id": "CANON_Z4_31",
+      "ordre_correspondance": 31,
+      "z": 4,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_075), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 43,
+        "label_fr": "Manque",
+        "coord": [
+          -5,
+          1,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 39,
+        "label_fr": "Plénitude",
+        "coord": [
+          1,
+          -5,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "mal-être",
+        "terme_fr_norm": "mal-être",
+        "ancre_86_id": 43,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -4.6875,
+        "py": 1.3125,
+        "pz": 4,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "bien-être",
+        "terme_fr_norm": "bien-être",
+        "ancre_86_id": 39,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 1.3125,
+        "py": -4.6875,
+        "pz": 4,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.9653,
+          "a": -0.6783,
+          "d": -0.0097
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z4_36",
+      "ordre_correspondance": 36,
+      "z": 4,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_A5_N1",
+      "justification": "Appariement interne 582 réciproque en Z4 Amour↔Mépris : inclination ↔ hauteur.",
+      "ancre_a": {
+        "id": 36,
+        "label_fr": "Amour",
+        "coord": [
+          1,
+          5,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 44,
+        "label_fr": "Mépris",
+        "coord": [
+          -5,
+          -1,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "inclination",
+        "terme_fr_norm": "inclination",
+        "ancre_86_id": 36,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 1.3125,
+        "py": 4.6875,
+        "pz": 4,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "hauteur",
+        "terme_fr_norm": "hauteur",
+        "ancre_86_id": 44,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -4.6875,
+        "py": -1.3125,
+        "pz": 4,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.667,
+          "a": 0.63,
+          "d": 0.875
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z4_37",
+      "ordre_correspondance": 37,
+      "z": 4,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_MIROIR",
+      "justification": "Association clinique miroir interne Base 582 entre bassins #37 et #45 (priorité double couverture NRC-VAD, opposition de valence et modération normothymique).",
+      "ancre_a": {
+        "id": 37,
+        "label_fr": "Ferveur",
+        "coord": [
+          2,
+          4,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 45,
+        "label_fr": "Défiance",
+        "coord": [
+          -4,
+          -2,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "dévotion",
+        "terme_fr_norm": "dévotion",
+        "ancre_86_id": 37,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 2.3125,
+        "py": 3.6875,
+        "pz": 4,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.682,
+          "a": -0.1765,
+          "d": 0.0625
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "Amertume",
+        "terme_fr_norm": "amertume",
+        "ancre_86_id": 45,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "chronicisation_thymique",
+        "px": -3.6875,
+        "py": -2.3125,
+        "pz": 4,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.6453,
+          "a": -0.113,
+          "d": -0.486
+        }
+      },
+      "delta_v": 1.3273
+    },
+    {
+      "pair_canon_id": "CANON_Z4_42",
+      "ordre_correspondance": 42,
+      "z": 4,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_079), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 46,
+        "label_fr": "Fierté",
+        "coord": [
+          4,
+          2,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 40,
+        "label_fr": "Honte",
+        "coord": [
+          -2,
+          -4,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "autosatisfaction",
+        "terme_fr_norm": "autosatisfaction",
+        "ancre_86_id": 46,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 3.6875,
+        "py": 2.3125,
+        "pz": 4,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": -0.0625,
+          "a": -0.497,
+          "d": -0.3145
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "contrition",
+        "terme_fr_norm": "contrition",
+        "ancre_86_id": 40,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -2.3125,
+        "py": -3.6875,
+        "pz": 4,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.306,
+          "a": 0.166,
+          "d": -0.074
+        }
+      },
+      "delta_v": 0.2435
+    },
+    {
+      "pair_canon_id": "CANON_Z4_43",
+      "ordre_correspondance": 43,
+      "z": 4,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PROPOSITION_CLINIQUE_A_VALIDER",
+      "justification": "Divergence sur stupeur : à la vivacité répond la stase côté Vide (2141).",
+      "ancre_a": {
+        "id": 47,
+        "label_fr": "Épanouissement",
+        "coord": [
+          5,
+          1,
+          4
+        ]
+      },
+      "ancre_b": {
+        "id": 41,
+        "label_fr": "Vide",
+        "coord": [
+          -1,
+          -5,
+          4
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "vivacité",
+        "terme_fr_norm": "vivacité",
+        "ancre_86_id": 47,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "cible_therapeutique",
+        "px": 4.6875,
+        "py": 1.3125,
+        "pz": 4,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.859,
+          "a": 1.0,
+          "d": 0.5523
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "stase",
+        "terme_fr_norm": "stase",
+        "ancre_86_id": 41,
+        "present_dans_base_582": false,
+        "statut_bassin_source": "PROPOSITION_CLINIQUE_A_VALIDER",
+        "modulateur_clinique": null,
+        "px": -1.3125,
+        "py": -4.6875,
+        "pz": 4,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z5_10",
+      "ordre_correspondance": 10,
+      "z": 5,
+      "type_symetrie": "AXIAL",
+      "type_symetrie_base86": "AXIAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_046), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 55,
+        "label_fr": "Puissance",
+        "coord": [
+          0,
+          8,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 56,
+        "label_fr": "Impuissance",
+        "coord": [
+          0,
+          -8,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "dynamisme",
+        "terme_fr_norm": "dynamisme",
+        "ancre_86_id": 55,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "cible_therapeutique",
+        "px": 0.3125,
+        "py": 7.6875,
+        "pz": 5,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.9375,
+          "a": 0.9585,
+          "d": 0.833
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "léthargie",
+        "terme_fr_norm": "léthargie",
+        "ancre_86_id": 56,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "inhibition_motrice",
+        "px": -0.3125,
+        "py": -7.6875,
+        "pz": 5,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.612,
+          "a": -0.396,
+          "d": -0.368
+        }
+      },
+      "delta_v": 1.5495
+    },
+    {
+      "pair_canon_id": "CANON_Z5_14",
+      "ordre_correspondance": 14,
+      "z": 5,
+      "type_symetrie": "AXIAL",
+      "type_symetrie_base86": "AXIAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_042), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 58,
+        "label_fr": "Confiance",
+        "coord": [
+          8,
+          0,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 57,
+        "label_fr": "Méfiance",
+        "coord": [
+          -8,
+          0,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "témérité",
+        "terme_fr_norm": "témérité",
+        "ancre_86_id": 58,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 7.6875,
+        "py": -0.3125,
+        "pz": 5,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": -0.2707,
+          "a": 0.7705,
+          "d": -0.1285
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "pusillanimité",
+        "terme_fr_norm": "pusillanimité",
+        "ancre_86_id": 57,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -7.6875,
+        "py": 0.3125,
+        "pz": 5,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.667,
+          "a": -0.889,
+          "d": -0.926
+        }
+      },
+      "delta_v": 0.3963
+    },
+    {
+      "pair_canon_id": "CANON_Z5_18",
+      "ordre_correspondance": 18,
+      "z": 5,
+      "type_symetrie": "DIAGONAL",
+      "type_symetrie_base86": "DIAGONAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_059), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 83,
+        "label_fr": "Insatisfaction",
+        "coord": [
+          -4,
+          4,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 84,
+        "label_fr": "Satisfaction",
+        "coord": [
+          4,
+          -4,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "déplaisir",
+        "terme_fr_norm": "déplaisir",
+        "ancre_86_id": 83,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -3.6875,
+        "py": 4.3125,
+        "pz": 5,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "plaisir",
+        "terme_fr_norm": "plaisir",
+        "ancre_86_id": 84,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 3.6875,
+        "py": -4.3125,
+        "pz": 5,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.8433,
+          "a": 0.3373,
+          "d": 0.402
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z5_22",
+      "ordre_correspondance": 22,
+      "z": 5,
+      "type_symetrie": "DIAGONAL",
+      "type_symetrie_base86": "DIAGONAL_INVERSION_CENTRALE",
+      "operateur_involutif": "(-X,-Y,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_051), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 85,
+        "label_fr": "Intérêt",
+        "coord": [
+          4,
+          4,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 86,
+        "label_fr": "Désintérêt",
+        "coord": [
+          -4,
+          -4,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "encouragement",
+        "terme_fr_norm": "encouragement",
+        "ancre_86_id": 85,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 3.6875,
+        "py": 4.3125,
+        "pz": 5,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.73,
+          "a": 0.4,
+          "d": 0.518
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "découragement",
+        "terme_fr_norm": "découragement",
+        "ancre_86_id": 86,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "chronicisation_thymique",
+        "px": -3.6875,
+        "py": -4.3125,
+        "pz": 5,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.944,
+          "a": -0.8057,
+          "d": -0.7582
+        }
+      },
+      "delta_v": 1.674
+    },
+    {
+      "pair_canon_id": "CANON_Z5_26",
+      "ordre_correspondance": 26,
+      "z": 5,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PROPOSITION_CLINIQUE_A_VALIDER",
+      "justification": "Divergence sur répulsion : à l'attirance enchantée répond le désillusionnement côté Désenchantement.",
+      "ancre_a": {
+        "id": 62,
+        "label_fr": "Désenchantement",
+        "coord": [
+          -2,
+          6,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 80,
+        "label_fr": "Enchantement",
+        "coord": [
+          6,
+          -2,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "désillusionnement",
+        "terme_fr_norm": "désillusionnement",
+        "ancre_86_id": 62,
+        "present_dans_base_582": false,
+        "statut_bassin_source": "PROPOSITION_CLINIQUE_A_VALIDER",
+        "modulateur_clinique": null,
+        "px": -2.3125,
+        "py": 5.6875,
+        "pz": 5,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "attirance",
+        "terme_fr_norm": "attirance",
+        "ancre_86_id": 80,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 5.6875,
+        "py": -2.3125,
+        "pz": 5,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.812,
+          "a": 0.548,
+          "d": 0.424
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z5_27",
+      "ordre_correspondance": 27,
+      "z": 5,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PROPOSITION_CLINIQUE_A_VALIDER",
+      "justification": "Divergence sur virulence : en Z5 Tolérance↔Intolérance, l'indulgence répond à la sévérité (2141, bassin vide A5).",
+      "ancre_a": {
+        "id": 63,
+        "label_fr": "Intolérance",
+        "coord": [
+          -3,
+          5,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 81,
+        "label_fr": "Tolérance",
+        "coord": [
+          5,
+          -3,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "sévérité",
+        "terme_fr_norm": "sévérité",
+        "ancre_86_id": 63,
+        "present_dans_base_582": false,
+        "statut_bassin_source": "PROPOSITION_CLINIQUE_A_VALIDER",
+        "modulateur_clinique": null,
+        "px": -3.3125,
+        "py": 4.6875,
+        "pz": 5,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "indulgence",
+        "terme_fr_norm": "indulgence",
+        "ancre_86_id": 81,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 4.6875,
+        "py": -3.3125,
+        "pz": 5,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 1.0,
+          "a": -0.667,
+          "d": -0.259
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z5_28",
+      "ordre_correspondance": 28,
+      "z": 5,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PROPOSITION_CLINIQUE_A_VALIDER",
+      "justification": "Rupture sur Consentement : en Z5 Injustice↔Justice, la révolte répond à l'équité (bassin vide A5).",
+      "ancre_a": {
+        "id": 64,
+        "label_fr": "Injustice",
+        "coord": [
+          -1,
+          7,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 82,
+        "label_fr": "Justice",
+        "coord": [
+          7,
+          -1,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "Révolte",
+        "terme_fr_norm": "révolte",
+        "ancre_86_id": 64,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "intensite_paroxystique",
+        "px": -1.3125,
+        "py": 6.6875,
+        "pz": 5,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.314,
+          "a": 0.756,
+          "d": 0.316
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "équité",
+        "terme_fr_norm": "équité",
+        "ancre_86_id": 82,
+        "present_dans_base_582": false,
+        "statut_bassin_source": "PROPOSITION_CLINIQUE_A_VALIDER",
+        "modulateur_clinique": null,
+        "px": 6.6875,
+        "py": -1.3125,
+        "pz": 5,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z5_32",
+      "ordre_correspondance": 32,
+      "z": 5,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_A5_N1",
+      "justification": "Rupture sur Pérennité : appariement interne 582 réciproque exact : précarité ↔ paix.",
+      "ancre_a": {
+        "id": 71,
+        "label_fr": "Insécurité",
+        "coord": [
+          -6,
+          2,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 66,
+        "label_fr": "Sécurité",
+        "coord": [
+          2,
+          -6,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "Précarité",
+        "terme_fr_norm": "précarité",
+        "ancre_86_id": 71,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "chronicisation_thymique",
+        "px": -5.6875,
+        "py": 2.3125,
+        "pz": 5,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.667,
+          "a": 0.667,
+          "d": -0.714
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "Paix",
+        "terme_fr_norm": "paix",
+        "ancre_86_id": 66,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "cible_therapeutique",
+        "px": 2.3125,
+        "py": -5.6875,
+        "pz": 5,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.939,
+          "a": -0.844,
+          "d": 0.226
+        }
+      },
+      "delta_v": 1.606
+    },
+    {
+      "pair_canon_id": "CANON_Z5_33",
+      "ordre_correspondance": 33,
+      "z": 5,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_077), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 72,
+        "label_fr": "Inquiétude",
+        "coord": [
+          -5,
+          3,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 65,
+        "label_fr": "Quiétude",
+        "coord": [
+          3,
+          -5,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "malheur",
+        "terme_fr_norm": "malheur",
+        "ancre_86_id": 72,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "chronicisation_thymique",
+        "px": -4.6875,
+        "py": 3.3125,
+        "pz": 5,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.812,
+          "a": 0.56,
+          "d": -0.378
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "bonheur",
+        "terme_fr_norm": "bonheur",
+        "ancre_86_id": 65,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "cible_therapeutique",
+        "px": 3.3125,
+        "py": -4.6875,
+        "pz": 5,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": 0.92,
+          "a": 0.464,
+          "d": 0.7
+        }
+      },
+      "delta_v": 1.732
+    },
+    {
+      "pair_canon_id": "CANON_Z5_34",
+      "ordre_correspondance": 34,
+      "z": 5,
+      "type_symetrie": "Td",
+      "type_symetrie_base86": "CONTROLATERAL_DIRECT_Td",
+      "operateur_involutif": "(Y,X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PROPOSITION_CLINIQUE_A_VALIDER",
+      "justification": "Sur Z5 Impatience↔Patience, la hâte fébrile répond à la constance patiente (2141, bassin vide A5).",
+      "ancre_a": {
+        "id": 73,
+        "label_fr": "Impatience",
+        "coord": [
+          -7,
+          1,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 67,
+        "label_fr": "Patience",
+        "coord": [
+          1,
+          -7,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "hâte",
+        "terme_fr_norm": "hâte",
+        "ancre_86_id": 73,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -6.6875,
+        "py": 1.3125,
+        "pz": 5,
+        "edge": "NW",
+        "nrc_vad": {
+          "v": -0.2,
+          "a": 0.48,
+          "d": -0.019
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "constance",
+        "terme_fr_norm": "constance",
+        "ancre_86_id": 67,
+        "present_dans_base_582": false,
+        "statut_bassin_source": "PROPOSITION_CLINIQUE_A_VALIDER",
+        "modulateur_clinique": null,
+        "px": 1.3125,
+        "py": -6.6875,
+        "pz": 5,
+        "edge": "SE",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z5_38",
+      "ordre_correspondance": 38,
+      "z": 5,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PROPOSITION_CLINIQUE_A_VALIDER",
+      "justification": "Pointait impassibilité : à l'hypersensibilité répond la cuirasse impassible.",
+      "ancre_a": {
+        "id": 59,
+        "label_fr": "Invulnérabilité",
+        "coord": [
+          1,
+          7,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 74,
+        "label_fr": "Vulnérabilité",
+        "coord": [
+          -7,
+          -1,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "cuirasse",
+        "terme_fr_norm": "cuirasse",
+        "ancre_86_id": 59,
+        "present_dans_base_582": false,
+        "statut_bassin_source": "PROPOSITION_CLINIQUE_A_VALIDER",
+        "modulateur_clinique": null,
+        "px": 1.3125,
+        "py": 6.6875,
+        "pz": 5,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "hypersensibilité",
+        "terme_fr_norm": "hypersensibilité",
+        "ancre_86_id": 74,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": -6.6875,
+        "py": -1.3125,
+        "pz": 5,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.667,
+          "a": 0.704,
+          "d": -0.5
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z5_39",
+      "ordre_correspondance": 39,
+      "z": 5,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_MIROIR",
+      "justification": "Association clinique miroir interne Base 582 entre bassins #60 et #75 (priorité double couverture NRC-VAD, opposition de valence et modération normothymique).",
+      "ancre_a": {
+        "id": 60,
+        "label_fr": "Attachement",
+        "coord": [
+          2,
+          6,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 75,
+        "label_fr": "Détachement",
+        "coord": [
+          -6,
+          -2,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "allégeance",
+        "terme_fr_norm": "allégeance",
+        "ancre_86_id": 60,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 2.3125,
+        "py": 5.6875,
+        "pz": 5,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.834,
+          "a": -0.204,
+          "d": 0.5
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "solitude",
+        "terme_fr_norm": "solitude",
+        "ancre_86_id": 75,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "specialisation_relationnelle",
+        "px": -5.6875,
+        "py": -2.3125,
+        "pz": 5,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.764,
+          "a": -0.617,
+          "d": -0.5023
+        }
+      },
+      "delta_v": 1.598
+    },
+    {
+      "pair_canon_id": "CANON_Z5_40",
+      "ordre_correspondance": 40,
+      "z": 5,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_MIROIR",
+      "justification": "Association clinique miroir interne Base 582 entre bassins #61 et #76 (priorité double couverture NRC-VAD, opposition de valence et modération normothymique).",
+      "ancre_a": {
+        "id": 61,
+        "label_fr": "Engagement",
+        "coord": [
+          3,
+          5,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 76,
+        "label_fr": "Désengagement",
+        "coord": [
+          -5,
+          -3,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "motivation",
+        "terme_fr_norm": "motivation",
+        "ancre_86_id": 61,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 3.3125,
+        "py": 4.6875,
+        "pz": 5,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.708,
+          "a": 0.568,
+          "d": 0.604
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "Lassitude",
+        "terme_fr_norm": "lassitude",
+        "ancre_86_id": 76,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "chronicisation_thymique",
+        "px": -4.6875,
+        "py": -3.3125,
+        "pz": 5,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.792,
+          "a": -0.334,
+          "d": -0.548
+        }
+      },
+      "delta_v": 1.5
+    },
+    {
+      "pair_canon_id": "CANON_Z5_44",
+      "ordre_correspondance": 44,
+      "z": 5,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "COUVERT_EXACT",
+      "origine": "ISOMORPHE_582_EXACT",
+      "justification": "Paire isomorphe réciproque active (LEX_082), sélectionnée selon double couverture NRC-VAD, opposition de signe et |ΔV| maximal.",
+      "ancre_a": {
+        "id": 77,
+        "label_fr": "Optimisme",
+        "coord": [
+          6,
+          2,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 68,
+        "label_fr": "Pessimisme",
+        "coord": [
+          -2,
+          -6,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "jovialité",
+        "terme_fr_norm": "jovialité",
+        "ancre_86_id": 77,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "cible_therapeutique",
+        "px": 5.6875,
+        "py": 2.3125,
+        "pz": 5,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.963,
+          "a": 0.667,
+          "d": 0.2423
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "bouderie",
+        "terme_fr_norm": "bouderie",
+        "ancre_86_id": 68,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "specialisation_relationnelle",
+        "px": -2.3125,
+        "py": -5.6875,
+        "pz": 5,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.708,
+          "a": -0.667,
+          "d": -0.583
+        }
+      },
+      "delta_v": 1.671
+    },
+    {
+      "pair_canon_id": "CANON_Z5_45",
+      "ordre_correspondance": 45,
+      "z": 5,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_A5_N1",
+      "justification": "Appariement interne 582 réciproque exact en Z5 Ouverture↔Fermeture : défoulement ↔ oppression.",
+      "ancre_a": {
+        "id": 78,
+        "label_fr": "Ouverture",
+        "coord": [
+          5,
+          3,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 69,
+        "label_fr": "Fermeture",
+        "coord": [
+          -3,
+          -5,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "défoulement",
+        "terme_fr_norm": "défoulement",
+        "ancre_86_id": 78,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 4.6875,
+        "py": 3.3125,
+        "pz": 5,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": null,
+          "a": null,
+          "d": null
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "Oppression",
+        "terme_fr_norm": "oppression",
+        "ancre_86_id": 69,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "alerte_somatique",
+        "px": -3.3125,
+        "py": -4.6875,
+        "pz": 5,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.84,
+          "a": 0.346,
+          "d": 0.23
+        }
+      },
+      "delta_v": null
+    },
+    {
+      "pair_canon_id": "CANON_Z5_46",
+      "ordre_correspondance": 46,
+      "z": 5,
+      "type_symetrie": "Ti",
+      "type_symetrie_base86": "CONTROLATERAL_INVERSE_Ti",
+      "operateur_involutif": "(-Y,-X,Z)",
+      "statut_quota_k1": "A_COMPLETER_CANDIDAT",
+      "origine": "PAIRE_INTERNE_582_A5_N1",
+      "justification": "Divergence sur désespérance : appariement interne 582 réciproque exact en Z5 Espoir↔Désespoir : espérance ↔ détresse.",
+      "ancre_a": {
+        "id": 79,
+        "label_fr": "Espoir",
+        "coord": [
+          7,
+          1,
+          5
+        ]
+      },
+      "ancre_b": {
+        "id": 70,
+        "label_fr": "Désespoir",
+        "coord": [
+          -1,
+          -7,
+          5
+        ]
+      },
+      "satellite_a": {
+        "terme_fr": "espérance",
+        "terme_fr_norm": "espérance",
+        "ancre_86_id": 79,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "COMPLEMENT_Z05",
+        "modulateur_clinique": null,
+        "px": 6.6875,
+        "py": 1.3125,
+        "pz": 5,
+        "edge": "NE",
+        "nrc_vad": {
+          "v": 0.854,
+          "a": -0.366,
+          "d": 0.478
+        }
+      },
+      "satellite_b": {
+        "terme_fr": "Détresse",
+        "terme_fr_norm": "détresse",
+        "ancre_86_id": 70,
+        "present_dans_base_582": true,
+        "statut_bassin_source": "RAPATRIE_Z67",
+        "modulateur_clinique": "intensite_paroxystique",
+        "px": -1.3125,
+        "py": -6.6875,
+        "pz": 5,
+        "edge": "SW",
+        "nrc_vad": {
+          "v": -0.6655,
+          "a": -0.0477,
+          "d": -0.4355
+        }
+      },
+      "delta_v": 1.5195
+    }
+  ]
+}
