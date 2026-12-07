@@ -1,0 +1,1874 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "ATLAS_PROBABILISTE_HYBRIDE_LLM",
+  "statut_validation": "PRE_VALIDATION_HUMAINE",
+  "avertissement_heuristique": "Avertissement heuristique : cet atlas probabiliste hybride (LLM + NRC-VAD + FANCat + DIMA) est un support descriptif et exploratoire pré-validation humaine ; il ne constitue pas un instrument diagnostique ni une étiquette nosographique clinique.",
+  "calibration_empirique": {
+    "n_bassins_cibles_z35": 75,
+    "nrc_vad": {
+      "n_obs_peripherie": 381,
+      "r2_valence": 0.5669,
+      "r2_arousal": 0.2343,
+      "r2_dominance": 0.3913,
+      "sigma_v": 0.4476,
+      "sigma_a": 0.4674,
+      "sigma_d": 0.3619
+    },
+    "fancat": {
+      "n_obs_peripherie": 59,
+      "r2_valence": 0.5002,
+      "r2_arousal": 0.2915,
+      "sigma_v_norm": 0.4575,
+      "sigma_a_norm": 0.2831
+    },
+    "dima": {
+      "n_classes_distinctes": 82
+    }
+  },
+  "invariants": {
+    "total_entrees": 714,
+    "ancres": 86,
+    "ancres_sanctuarisees_z012": 11,
+    "satellites_z012": 0,
+    "satellites_582_existants": 496,
+    "nouveaux_affects_total": 132,
+    "nouveaux_affects_set4": 58,
+    "nouveaux_affects_llm": 74,
+    "nouveaux_avec_nrc_vad": 132,
+    "accord_cible_llm_top1_pct": 96.21,
+    "accord_cible_llm_top3_pct": 98.48,
+    "reclassements_proposes": 20,
+    "conserves_avec_nuance": 25,
+    "conserves_confirmes": 451,
+    "concordance_582_top1_pct": 90.93,
+    "concordance_582_top3_pct": 94.96,
+    "bassins_z35_total": 75,
+    "ancres_vides_avant": 8,
+    "ancres_vides_apres": 0,
+    "ancres_sous_4_satellites_apres": 0,
+    "sous_4_detail": [],
+    "min_satellites_z35_apres": 4,
+    "median_satellites_z35_apres": 6.0,
+    "max_satellites_z35_apres": 35,
+    "entropie_moyenne_satellites": 0.518,
+    "p_top1_moyenne_satellites": 0.384,
+    "max_l1_err": 0.0,
+    "collisions_lexicales": 0
+  },
+  "couverture_75_bassins": [
+    {
+      "ancre_86_id": 12,
+      "terme_fr": "Émoi",
+      "Z": 3,
+      "coord": [
+        0,
+        0,
+        3
+      ],
+      "subsector": "centralOperator",
+      "satellites_avant_582": 27,
+      "satellites_apres_atlas": 27,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.6053,
+      "entropie_moyenne": 0.4116
+    },
+    {
+      "ancre_86_id": 13,
+      "terme_fr": "Enthousiasme",
+      "Z": 3,
+      "coord": [
+        0,
+        4,
+        3
+      ],
+      "subsector": "axialControlPos",
+      "satellites_avant_582": 6,
+      "satellites_apres_atlas": 6,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 1,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.416,
+      "entropie_moyenne": 0.4636
+    },
+    {
+      "ancre_86_id": 14,
+      "terme_fr": "Ennui",
+      "Z": 3,
+      "coord": [
+        0,
+        -4,
+        3
+      ],
+      "subsector": "axialControlNeg",
+      "satellites_avant_582": 0,
+      "satellites_apres_atlas": 7,
+      "delta_satellites": 7,
+      "nb_ajouts_set4": 5,
+      "nb_ajouts_llm": 1,
+      "nb_reclasses_entrants": 1,
+      "p_top1_moyen": 0.5581,
+      "entropie_moyenne": 0.3446
+    },
+    {
+      "ancre_86_id": 15,
+      "terme_fr": "Crainte",
+      "Z": 3,
+      "coord": [
+        -4,
+        0,
+        3
+      ],
+      "subsector": "axialExpectationNeg",
+      "satellites_avant_582": 7,
+      "satellites_apres_atlas": 7,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.4514,
+      "entropie_moyenne": 0.4567
+    },
+    {
+      "ancre_86_id": 16,
+      "terme_fr": "Curiosité",
+      "Z": 3,
+      "coord": [
+        4,
+        0,
+        3
+      ],
+      "subsector": "axialExpectationPos",
+      "satellites_avant_582": 2,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 3,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 3,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.5334,
+      "entropie_moyenne": 0.4145
+    },
+    {
+      "ancre_86_id": 17,
+      "terme_fr": "Consternation",
+      "Z": 3,
+      "coord": [
+        -1,
+        3,
+        3
+      ],
+      "subsector": "lateralAgenticConfront",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 4,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.4943,
+      "entropie_moyenne": 0.4319
+    },
+    {
+      "ancre_86_id": 18,
+      "terme_fr": "Euphorie",
+      "Z": 3,
+      "coord": [
+        1,
+        3,
+        3
+      ],
+      "subsector": "lateralApproachSynergy",
+      "satellites_avant_582": 11,
+      "satellites_apres_atlas": 12,
+      "delta_satellites": 1,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 1,
+      "p_top1_moyen": 0.4759,
+      "entropie_moyenne": 0.4573
+    },
+    {
+      "ancre_86_id": 19,
+      "terme_fr": "Soulagement",
+      "Z": 3,
+      "coord": [
+        1,
+        -3,
+        3
+      ],
+      "subsector": "lateralSecondaryAccomm",
+      "satellites_avant_582": 2,
+      "satellites_apres_atlas": 6,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 1,
+      "nb_ajouts_llm": 3,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.5093,
+      "entropie_moyenne": 0.4033
+    },
+    {
+      "ancre_86_id": 20,
+      "terme_fr": "Chagrin",
+      "Z": 3,
+      "coord": [
+        -1,
+        -3,
+        3
+      ],
+      "subsector": "lateralAversiveDistress",
+      "satellites_avant_582": 9,
+      "satellites_apres_atlas": 11,
+      "delta_satellites": 2,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 2,
+      "p_top1_moyen": 0.4176,
+      "entropie_moyenne": 0.5018
+    },
+    {
+      "ancre_86_id": 21,
+      "terme_fr": "Panique",
+      "Z": 3,
+      "coord": [
+        -3,
+        1,
+        3
+      ],
+      "subsector": "lateralActiveContest",
+      "satellites_avant_582": 4,
+      "satellites_apres_atlas": 4,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3723,
+      "entropie_moyenne": 0.5351
+    },
+    {
+      "ancre_86_id": 22,
+      "terme_fr": "Effroi",
+      "Z": 3,
+      "coord": [
+        -3,
+        -1,
+        3
+      ],
+      "subsector": "lateralEpistemicClosure",
+      "satellites_avant_582": 9,
+      "satellites_apres_atlas": 9,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3929,
+      "entropie_moyenne": 0.5247
+    },
+    {
+      "ancre_86_id": 23,
+      "terme_fr": "Émerveillement",
+      "Z": 3,
+      "coord": [
+        3,
+        -1,
+        3
+      ],
+      "subsector": "lateralReceptiveAccomm",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 4,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.4571,
+      "entropie_moyenne": 0.4719
+    },
+    {
+      "ancre_86_id": 24,
+      "terme_fr": "Aplomb",
+      "Z": 3,
+      "coord": [
+        3,
+        1,
+        3
+      ],
+      "subsector": "lateralEpistemicMastery",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 3,
+      "nb_ajouts_llm": 1,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.4621,
+      "entropie_moyenne": 0.4693
+    },
+    {
+      "ancre_86_id": 25,
+      "terme_fr": "Exaspération",
+      "Z": 3,
+      "coord": [
+        -2,
+        2,
+        3
+      ],
+      "subsector": "diagonalAgenticConfront",
+      "satellites_avant_582": 24,
+      "satellites_apres_atlas": 25,
+      "delta_satellites": 1,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 1,
+      "p_top1_moyen": 0.4967,
+      "entropie_moyenne": 0.4386
+    },
+    {
+      "ancre_86_id": 26,
+      "terme_fr": "Détente",
+      "Z": 3,
+      "coord": [
+        2,
+        -2,
+        3
+      ],
+      "subsector": "diagonalAccommodation",
+      "satellites_avant_582": 11,
+      "satellites_apres_atlas": 10,
+      "delta_satellites": -1,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.5795,
+      "entropie_moyenne": 0.3723
+    },
+    {
+      "ancre_86_id": 27,
+      "terme_fr": "Attrait",
+      "Z": 3,
+      "coord": [
+        2,
+        2,
+        3
+      ],
+      "subsector": "diagonalSynergyPos",
+      "satellites_avant_582": 22,
+      "satellites_apres_atlas": 18,
+      "delta_satellites": -4,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.4606,
+      "entropie_moyenne": 0.471
+    },
+    {
+      "ancre_86_id": 28,
+      "terme_fr": "Retrait",
+      "Z": 3,
+      "coord": [
+        -2,
+        -2,
+        3
+      ],
+      "subsector": "diagonalSynergyNeg",
+      "satellites_avant_582": 9,
+      "satellites_apres_atlas": 9,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.4374,
+      "entropie_moyenne": 0.4658
+    },
+    {
+      "ancre_86_id": 29,
+      "terme_fr": "Réserve",
+      "Z": 4,
+      "coord": [
+        0,
+        0,
+        4
+      ],
+      "subsector": "centralOperator",
+      "satellites_avant_582": 12,
+      "satellites_apres_atlas": 12,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3275,
+      "entropie_moyenne": 0.6199
+    },
+    {
+      "ancre_86_id": 30,
+      "terme_fr": "Exaltation",
+      "Z": 4,
+      "coord": [
+        0,
+        6,
+        4
+      ],
+      "subsector": "axialControlPos",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 4,
+      "delta_satellites": 3,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 3,
+      "nb_reclasses_entrants": 1,
+      "p_top1_moyen": 0.4238,
+      "entropie_moyenne": 0.4774
+    },
+    {
+      "ancre_86_id": 31,
+      "terme_fr": "Langueur",
+      "Z": 4,
+      "coord": [
+        0,
+        -6,
+        4
+      ],
+      "subsector": "axialControlNeg",
+      "satellites_avant_582": 2,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 3,
+      "nb_ajouts_set4": 1,
+      "nb_ajouts_llm": 2,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3409,
+      "entropie_moyenne": 0.5179
+    },
+    {
+      "ancre_86_id": 32,
+      "terme_fr": "Doute",
+      "Z": 4,
+      "coord": [
+        -6,
+        0,
+        4
+      ],
+      "subsector": "axialExpectationNeg",
+      "satellites_avant_582": 9,
+      "satellites_apres_atlas": 9,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.2556,
+      "entropie_moyenne": 0.623
+    },
+    {
+      "ancre_86_id": 33,
+      "terme_fr": "Assurance",
+      "Z": 4,
+      "coord": [
+        6,
+        0,
+        4
+      ],
+      "subsector": "axialExpectationPos",
+      "satellites_avant_582": 3,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 2,
+      "nb_ajouts_set4": 1,
+      "nb_ajouts_llm": 1,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3752,
+      "entropie_moyenne": 0.5091
+    },
+    {
+      "ancre_86_id": 34,
+      "terme_fr": "Envie",
+      "Z": 4,
+      "coord": [
+        -2,
+        4,
+        4
+      ],
+      "subsector": "lateralAgenticConfront",
+      "satellites_avant_582": 2,
+      "satellites_apres_atlas": 12,
+      "delta_satellites": 10,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 3,
+      "nb_reclasses_entrants": 7,
+      "p_top1_moyen": 0.3307,
+      "entropie_moyenne": 0.5256
+    },
+    {
+      "ancre_86_id": 35,
+      "terme_fr": "Haine",
+      "Z": 4,
+      "coord": [
+        -1,
+        5,
+        4
+      ],
+      "subsector": "lateralAgenticConfront",
+      "satellites_avant_582": 25,
+      "satellites_apres_atlas": 25,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.4126,
+      "entropie_moyenne": 0.4891
+    },
+    {
+      "ancre_86_id": 36,
+      "terme_fr": "Amour",
+      "Z": 4,
+      "coord": [
+        1,
+        5,
+        4
+      ],
+      "subsector": "lateralApproachSynergy",
+      "satellites_avant_582": 15,
+      "satellites_apres_atlas": 14,
+      "delta_satellites": -1,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.442,
+      "entropie_moyenne": 0.4796
+    },
+    {
+      "ancre_86_id": 37,
+      "terme_fr": "Ferveur",
+      "Z": 4,
+      "coord": [
+        2,
+        4,
+        4
+      ],
+      "subsector": "lateralApproachSynergy",
+      "satellites_avant_582": 8,
+      "satellites_apres_atlas": 6,
+      "delta_satellites": -2,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.2516,
+      "entropie_moyenne": 0.5927
+    },
+    {
+      "ancre_86_id": 38,
+      "terme_fr": "Sérénité",
+      "Z": 4,
+      "coord": [
+        2,
+        -4,
+        4
+      ],
+      "subsector": "lateralSecondaryAccomm",
+      "satellites_avant_582": 5,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.2427,
+      "entropie_moyenne": 0.6143
+    },
+    {
+      "ancre_86_id": 39,
+      "terme_fr": "Plénitude",
+      "Z": 4,
+      "coord": [
+        1,
+        -5,
+        4
+      ],
+      "subsector": "lateralSecondaryAccomm",
+      "satellites_avant_582": 2,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 3,
+      "nb_ajouts_set4": 1,
+      "nb_ajouts_llm": 2,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3464,
+      "entropie_moyenne": 0.5318
+    },
+    {
+      "ancre_86_id": 40,
+      "terme_fr": "Honte",
+      "Z": 4,
+      "coord": [
+        -2,
+        -4,
+        4
+      ],
+      "subsector": "lateralAversiveDistress",
+      "satellites_avant_582": 22,
+      "satellites_apres_atlas": 22,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.371,
+      "entropie_moyenne": 0.5478
+    },
+    {
+      "ancre_86_id": 41,
+      "terme_fr": "Vide",
+      "Z": 4,
+      "coord": [
+        -1,
+        -5,
+        4
+      ],
+      "subsector": "lateralAversiveDistress",
+      "satellites_avant_582": 0,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 5,
+      "nb_ajouts_set4": 5,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3762,
+      "entropie_moyenne": 0.4887
+    },
+    {
+      "ancre_86_id": 42,
+      "terme_fr": "Anxiété",
+      "Z": 4,
+      "coord": [
+        -4,
+        2,
+        4
+      ],
+      "subsector": "lateralActiveContest",
+      "satellites_avant_582": 13,
+      "satellites_apres_atlas": 13,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.2532,
+      "entropie_moyenne": 0.6338
+    },
+    {
+      "ancre_86_id": 43,
+      "terme_fr": "Manque",
+      "Z": 4,
+      "coord": [
+        -5,
+        1,
+        4
+      ],
+      "subsector": "lateralActiveContest",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 1,
+      "nb_ajouts_llm": 3,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.2533,
+      "entropie_moyenne": 0.6265
+    },
+    {
+      "ancre_86_id": 44,
+      "terme_fr": "Mépris",
+      "Z": 4,
+      "coord": [
+        -5,
+        -1,
+        4
+      ],
+      "subsector": "lateralEpistemicClosure",
+      "satellites_avant_582": 7,
+      "satellites_apres_atlas": 9,
+      "delta_satellites": 2,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 2,
+      "p_top1_moyen": 0.3281,
+      "entropie_moyenne": 0.6084
+    },
+    {
+      "ancre_86_id": 45,
+      "terme_fr": "Défiance",
+      "Z": 4,
+      "coord": [
+        -4,
+        -2,
+        4
+      ],
+      "subsector": "lateralEpistemicClosure",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 4,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3474,
+      "entropie_moyenne": 0.5687
+    },
+    {
+      "ancre_86_id": 46,
+      "terme_fr": "Fierté",
+      "Z": 4,
+      "coord": [
+        4,
+        2,
+        4
+      ],
+      "subsector": "lateralEpistemicMastery",
+      "satellites_avant_582": 6,
+      "satellites_apres_atlas": 4,
+      "delta_satellites": -2,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3419,
+      "entropie_moyenne": 0.5813
+    },
+    {
+      "ancre_86_id": 47,
+      "terme_fr": "Épanouissement",
+      "Z": 4,
+      "coord": [
+        5,
+        1,
+        4
+      ],
+      "subsector": "lateralEpistemicMastery",
+      "satellites_avant_582": 9,
+      "satellites_apres_atlas": 9,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3249,
+      "entropie_moyenne": 0.5849
+    },
+    {
+      "ancre_86_id": 48,
+      "terme_fr": "Affection",
+      "Z": 4,
+      "coord": [
+        5,
+        -1,
+        4
+      ],
+      "subsector": "lateralReceptiveAccomm",
+      "satellites_avant_582": 37,
+      "satellites_apres_atlas": 35,
+      "delta_satellites": -2,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3673,
+      "entropie_moyenne": 0.545
+    },
+    {
+      "ancre_86_id": 49,
+      "terme_fr": "Admiration",
+      "Z": 4,
+      "coord": [
+        4,
+        -2,
+        4
+      ],
+      "subsector": "lateralReceptiveAccomm",
+      "satellites_avant_582": 0,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 5,
+      "nb_ajouts_set4": 3,
+      "nb_ajouts_llm": 2,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.386,
+      "entropie_moyenne": 0.546
+    },
+    {
+      "ancre_86_id": 50,
+      "terme_fr": "Frustration",
+      "Z": 4,
+      "coord": [
+        -3,
+        3,
+        4
+      ],
+      "subsector": "diagonalAgenticConfront",
+      "satellites_avant_582": 18,
+      "satellites_apres_atlas": 19,
+      "delta_satellites": 1,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 1,
+      "p_top1_moyen": 0.3367,
+      "entropie_moyenne": 0.5535
+    },
+    {
+      "ancre_86_id": 51,
+      "terme_fr": "Acceptation",
+      "Z": 4,
+      "coord": [
+        3,
+        -3,
+        4
+      ],
+      "subsector": "diagonalAccommodation",
+      "satellites_avant_582": 2,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 3,
+      "nb_ajouts_set4": 1,
+      "nb_ajouts_llm": 2,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.2963,
+      "entropie_moyenne": 0.5777
+    },
+    {
+      "ancre_86_id": 52,
+      "terme_fr": "Estime",
+      "Z": 4,
+      "coord": [
+        3,
+        3,
+        4
+      ],
+      "subsector": "diagonalSynergyPos",
+      "satellites_avant_582": 7,
+      "satellites_apres_atlas": 7,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3552,
+      "entropie_moyenne": 0.5696
+    },
+    {
+      "ancre_86_id": 53,
+      "terme_fr": "Rejet",
+      "Z": 4,
+      "coord": [
+        -3,
+        -3,
+        4
+      ],
+      "subsector": "diagonalSynergyNeg",
+      "satellites_avant_582": 10,
+      "satellites_apres_atlas": 10,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3355,
+      "entropie_moyenne": 0.5688
+    },
+    {
+      "ancre_86_id": 54,
+      "terme_fr": "Recul",
+      "Z": 5,
+      "coord": [
+        0,
+        0,
+        5
+      ],
+      "subsector": "centralOperator",
+      "satellites_avant_582": 9,
+      "satellites_apres_atlas": 9,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3686,
+      "entropie_moyenne": 0.6097
+    },
+    {
+      "ancre_86_id": 55,
+      "terme_fr": "Puissance",
+      "Z": 5,
+      "coord": [
+        0,
+        8,
+        5
+      ],
+      "subsector": "axialControlPos",
+      "satellites_avant_582": 6,
+      "satellites_apres_atlas": 6,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.396,
+      "entropie_moyenne": 0.5256
+    },
+    {
+      "ancre_86_id": 56,
+      "terme_fr": "Impuissance",
+      "Z": 5,
+      "coord": [
+        0,
+        -8,
+        5
+      ],
+      "subsector": "axialControlNeg",
+      "satellites_avant_582": 4,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 1,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 1,
+      "p_top1_moyen": 0.3139,
+      "entropie_moyenne": 0.5155
+    },
+    {
+      "ancre_86_id": 57,
+      "terme_fr": "Méfiance",
+      "Z": 5,
+      "coord": [
+        -8,
+        0,
+        5
+      ],
+      "subsector": "axialExpectationNeg",
+      "satellites_avant_582": 3,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 2,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 2,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.2538,
+      "entropie_moyenne": 0.5695
+    },
+    {
+      "ancre_86_id": 58,
+      "terme_fr": "Confiance",
+      "Z": 5,
+      "coord": [
+        8,
+        0,
+        5
+      ],
+      "subsector": "axialExpectationPos",
+      "satellites_avant_582": 8,
+      "satellites_apres_atlas": 6,
+      "delta_satellites": -2,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3127,
+      "entropie_moyenne": 0.5428
+    },
+    {
+      "ancre_86_id": 59,
+      "terme_fr": "Invulnérabilité",
+      "Z": 5,
+      "coord": [
+        1,
+        7,
+        5
+      ],
+      "subsector": "lateralApproachSynergy",
+      "satellites_avant_582": 0,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 5,
+      "nb_ajouts_set4": 5,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3633,
+      "entropie_moyenne": 0.4412
+    },
+    {
+      "ancre_86_id": 60,
+      "terme_fr": "Attachement",
+      "Z": 5,
+      "coord": [
+        2,
+        6,
+        5
+      ],
+      "subsector": "lateralApproachSynergy",
+      "satellites_avant_582": 5,
+      "satellites_apres_atlas": 4,
+      "delta_satellites": -1,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.2672,
+      "entropie_moyenne": 0.5889
+    },
+    {
+      "ancre_86_id": 61,
+      "terme_fr": "Engagement",
+      "Z": 5,
+      "coord": [
+        3,
+        5,
+        5
+      ],
+      "subsector": "lateralApproachSynergy",
+      "satellites_avant_582": 5,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3356,
+      "entropie_moyenne": 0.5118
+    },
+    {
+      "ancre_86_id": 62,
+      "terme_fr": "Désenchantement",
+      "Z": 5,
+      "coord": [
+        -2,
+        6,
+        5
+      ],
+      "subsector": "lateralAgenticConfront",
+      "satellites_avant_582": 0,
+      "satellites_apres_atlas": 6,
+      "delta_satellites": 6,
+      "nb_ajouts_set4": 1,
+      "nb_ajouts_llm": 4,
+      "nb_reclasses_entrants": 1,
+      "p_top1_moyen": 0.3657,
+      "entropie_moyenne": 0.4903
+    },
+    {
+      "ancre_86_id": 63,
+      "terme_fr": "Intolérance",
+      "Z": 5,
+      "coord": [
+        -3,
+        5,
+        5
+      ],
+      "subsector": "lateralAgenticConfront",
+      "satellites_avant_582": 0,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 5,
+      "nb_ajouts_set4": 5,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.4566,
+      "entropie_moyenne": 0.442
+    },
+    {
+      "ancre_86_id": 64,
+      "terme_fr": "Injustice",
+      "Z": 5,
+      "coord": [
+        -1,
+        7,
+        5
+      ],
+      "subsector": "lateralAgenticConfront",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 6,
+      "delta_satellites": 5,
+      "nb_ajouts_set4": 2,
+      "nb_ajouts_llm": 3,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3376,
+      "entropie_moyenne": 0.4615
+    },
+    {
+      "ancre_86_id": 65,
+      "terme_fr": "Quiétude",
+      "Z": 5,
+      "coord": [
+        3,
+        -5,
+        5
+      ],
+      "subsector": "lateralSecondaryAccomm",
+      "satellites_avant_582": 3,
+      "satellites_apres_atlas": 4,
+      "delta_satellites": 1,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 2,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.359,
+      "entropie_moyenne": 0.5048
+    },
+    {
+      "ancre_86_id": 66,
+      "terme_fr": "Sécurité",
+      "Z": 5,
+      "coord": [
+        2,
+        -6,
+        5
+      ],
+      "subsector": "lateralSecondaryAccomm",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 9,
+      "delta_satellites": 8,
+      "nb_ajouts_set4": 4,
+      "nb_ajouts_llm": 4,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.2972,
+      "entropie_moyenne": 0.5101
+    },
+    {
+      "ancre_86_id": 67,
+      "terme_fr": "Patience",
+      "Z": 5,
+      "coord": [
+        1,
+        -7,
+        5
+      ],
+      "subsector": "lateralSecondaryAccomm",
+      "satellites_avant_582": 0,
+      "satellites_apres_atlas": 4,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 4,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3931,
+      "entropie_moyenne": 0.4401
+    },
+    {
+      "ancre_86_id": 68,
+      "terme_fr": "Pessimisme",
+      "Z": 5,
+      "coord": [
+        -2,
+        -6,
+        5
+      ],
+      "subsector": "lateralAversiveDistress",
+      "satellites_avant_582": 6,
+      "satellites_apres_atlas": 6,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.2819,
+      "entropie_moyenne": 0.5593
+    },
+    {
+      "ancre_86_id": 69,
+      "terme_fr": "Fermeture",
+      "Z": 5,
+      "coord": [
+        -3,
+        -5,
+        5
+      ],
+      "subsector": "lateralAversiveDistress",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 5,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3983,
+      "entropie_moyenne": 0.487
+    },
+    {
+      "ancre_86_id": 70,
+      "terme_fr": "Désespoir",
+      "Z": 5,
+      "coord": [
+        -1,
+        -7,
+        5
+      ],
+      "subsector": "lateralAversiveDistress",
+      "satellites_avant_582": 7,
+      "satellites_apres_atlas": 6,
+      "delta_satellites": -1,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3117,
+      "entropie_moyenne": 0.5347
+    },
+    {
+      "ancre_86_id": 71,
+      "terme_fr": "Insécurité",
+      "Z": 5,
+      "coord": [
+        -6,
+        2,
+        5
+      ],
+      "subsector": "lateralActiveContest",
+      "satellites_avant_582": 3,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 2,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 2,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.287,
+      "entropie_moyenne": 0.5853
+    },
+    {
+      "ancre_86_id": 72,
+      "terme_fr": "Inquiétude",
+      "Z": 5,
+      "coord": [
+        -5,
+        3,
+        5
+      ],
+      "subsector": "lateralActiveContest",
+      "satellites_avant_582": 7,
+      "satellites_apres_atlas": 7,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.331,
+      "entropie_moyenne": 0.5387
+    },
+    {
+      "ancre_86_id": 73,
+      "terme_fr": "Impatience",
+      "Z": 5,
+      "coord": [
+        -7,
+        1,
+        5
+      ],
+      "subsector": "lateralActiveContest",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 2,
+      "nb_ajouts_llm": 2,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3178,
+      "entropie_moyenne": 0.5502
+    },
+    {
+      "ancre_86_id": 74,
+      "terme_fr": "Vulnérabilité",
+      "Z": 5,
+      "coord": [
+        -7,
+        -1,
+        5
+      ],
+      "subsector": "lateralEpistemicClosure",
+      "satellites_avant_582": 8,
+      "satellites_apres_atlas": 9,
+      "delta_satellites": 1,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 1,
+      "p_top1_moyen": 0.1791,
+      "entropie_moyenne": 0.6562
+    },
+    {
+      "ancre_86_id": 75,
+      "terme_fr": "Détachement",
+      "Z": 5,
+      "coord": [
+        -6,
+        -2,
+        5
+      ],
+      "subsector": "lateralEpistemicClosure",
+      "satellites_avant_582": 11,
+      "satellites_apres_atlas": 11,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3468,
+      "entropie_moyenne": 0.5593
+    },
+    {
+      "ancre_86_id": 76,
+      "terme_fr": "Désengagement",
+      "Z": 5,
+      "coord": [
+        -5,
+        -3,
+        5
+      ],
+      "subsector": "lateralEpistemicClosure",
+      "satellites_avant_582": 2,
+      "satellites_apres_atlas": 6,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 3,
+      "nb_ajouts_llm": 1,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3063,
+      "entropie_moyenne": 0.5585
+    },
+    {
+      "ancre_86_id": 77,
+      "terme_fr": "Optimisme",
+      "Z": 5,
+      "coord": [
+        6,
+        2,
+        5
+      ],
+      "subsector": "lateralEpistemicMastery",
+      "satellites_avant_582": 5,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.2501,
+      "entropie_moyenne": 0.5961
+    },
+    {
+      "ancre_86_id": 78,
+      "terme_fr": "Ouverture",
+      "Z": 5,
+      "coord": [
+        5,
+        3,
+        5
+      ],
+      "subsector": "lateralEpistemicMastery",
+      "satellites_avant_582": 2,
+      "satellites_apres_atlas": 7,
+      "delta_satellites": 5,
+      "nb_ajouts_set4": 3,
+      "nb_ajouts_llm": 2,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3459,
+      "entropie_moyenne": 0.5408
+    },
+    {
+      "ancre_86_id": 79,
+      "terme_fr": "Espoir",
+      "Z": 5,
+      "coord": [
+        7,
+        1,
+        5
+      ],
+      "subsector": "lateralEpistemicMastery",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 1,
+      "nb_ajouts_llm": 3,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3555,
+      "entropie_moyenne": 0.496
+    },
+    {
+      "ancre_86_id": 80,
+      "terme_fr": "Enchantement",
+      "Z": 5,
+      "coord": [
+        6,
+        -2,
+        5
+      ],
+      "subsector": "lateralReceptiveAccomm",
+      "satellites_avant_582": 8,
+      "satellites_apres_atlas": 8,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.4384,
+      "entropie_moyenne": 0.4867
+    },
+    {
+      "ancre_86_id": 81,
+      "terme_fr": "Tolérance",
+      "Z": 5,
+      "coord": [
+        5,
+        -3,
+        5
+      ],
+      "subsector": "lateralReceptiveAccomm",
+      "satellites_avant_582": 1,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 4,
+      "nb_ajouts_set4": 3,
+      "nb_ajouts_llm": 1,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3241,
+      "entropie_moyenne": 0.5261
+    },
+    {
+      "ancre_86_id": 82,
+      "terme_fr": "Justice",
+      "Z": 5,
+      "coord": [
+        7,
+        -1,
+        5
+      ],
+      "subsector": "lateralReceptiveAccomm",
+      "satellites_avant_582": 0,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 5,
+      "nb_ajouts_set4": 5,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.3401,
+      "entropie_moyenne": 0.5
+    },
+    {
+      "ancre_86_id": 83,
+      "terme_fr": "Insatisfaction",
+      "Z": 5,
+      "coord": [
+        -4,
+        4,
+        5
+      ],
+      "subsector": "diagonalAgenticConfront",
+      "satellites_avant_582": 10,
+      "satellites_apres_atlas": 10,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.4317,
+      "entropie_moyenne": 0.507
+    },
+    {
+      "ancre_86_id": 84,
+      "terme_fr": "Satisfaction",
+      "Z": 5,
+      "coord": [
+        4,
+        -4,
+        5
+      ],
+      "subsector": "diagonalAccommodation",
+      "satellites_avant_582": 4,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 1,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 1,
+      "p_top1_moyen": 0.236,
+      "entropie_moyenne": 0.6377
+    },
+    {
+      "ancre_86_id": 85,
+      "terme_fr": "Intérêt",
+      "Z": 5,
+      "coord": [
+        4,
+        4,
+        5
+      ],
+      "subsector": "diagonalSynergyPos",
+      "satellites_avant_582": 3,
+      "satellites_apres_atlas": 5,
+      "delta_satellites": 2,
+      "nb_ajouts_set4": 2,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.322,
+      "entropie_moyenne": 0.5239
+    },
+    {
+      "ancre_86_id": 86,
+      "terme_fr": "Désintérêt",
+      "Z": 5,
+      "coord": [
+        -4,
+        -4,
+        5
+      ],
+      "subsector": "diagonalSynergyNeg",
+      "satellites_avant_582": 8,
+      "satellites_apres_atlas": 8,
+      "delta_satellites": 0,
+      "nb_ajouts_set4": 0,
+      "nb_ajouts_llm": 0,
+      "nb_reclasses_entrants": 0,
+      "p_top1_moyen": 0.4331,
+      "entropie_moyenne": 0.5203
+    }
+  ],
+  "reclassements_proposes": [
+    {
+      "id_global": "CARTO_0345",
+      "terme_fr": "pitié",
+      "ancre_actuelle_id": 48,
+      "ancre_actuelle_label": "Affection",
+      "ancre_proposee_id": 20,
+      "ancre_proposee_label": "Chagrin",
+      "p_bassin_actuel": 0.0,
+      "p_bassin_propose": 0.6283,
+      "ratio_bayes": 29138846.56,
+      "entropie_H_norm": 0.3294,
+      "nrc_vad": [
+        -0.68,
+        -0.204,
+        -0.772
+      ],
+      "dima_classe": "Compassion",
+      "justification_llm": "La pitié porte une affliction compatissante impuissante face à la souffrance d'autrui (V=-0.68, D=-0.77, Chagrin -1,-3,3)."
+    },
+    {
+      "id_global": "CARTO_0521",
+      "terme_fr": "faiblesse",
+      "ancre_actuelle_id": 36,
+      "ancre_actuelle_label": "Amour",
+      "ancre_proposee_id": 74,
+      "ancre_proposee_label": "Vulnérabilité",
+      "p_bassin_actuel": 0.0,
+      "p_bassin_propose": 0.2813,
+      "ratio_bayes": 1334492.87,
+      "entropie_H_norm": 0.5391,
+      "nrc_vad": [
+        -0.7022,
+        -0.5835,
+        -0.8065
+      ],
+      "dima_classe": "Amour",
+      "justification_llm": "En psychologie affective (et NRC-VAD V=-0.70, D=-0.81), la faiblesse traduit une perte d'intégrité/vulnérabilité (-X, -Y) et non l'amour (+X, +Y)."
+    },
+    {
+      "id_global": "CARTO_0070",
+      "terme_fr": "pugnacité",
+      "ancre_actuelle_id": 58,
+      "ancre_actuelle_label": "Confiance",
+      "ancre_proposee_id": 34,
+      "ancre_proposee_label": "Envie",
+      "p_bassin_actuel": 0.0,
+      "p_bassin_propose": 0.2811,
+      "ratio_bayes": 981172.24,
+      "entropie_H_norm": 0.5233,
+      "nrc_vad": [
+        -0.611,
+        1.0,
+        1.0
+      ],
+      "dima_classe": null,
+      "justification_llm": "La pugnacité reflète une combativité offensive sous tension (V=-0.61, A=+1.0, D=+1.0 : Frustration/Puissance) plutôt qu'une confiance pure (Y=0)."
+    },
+    {
+      "id_global": "CARTO_0545",
+      "terme_fr": "suffisance",
+      "ancre_actuelle_id": 46,
+      "ancre_actuelle_label": "Fierté",
+      "ancre_proposee_id": 44,
+      "ancre_proposee_label": "Mépris",
+      "p_bassin_actuel": 0.0,
+      "p_bassin_propose": 0.3153,
+      "ratio_bayes": 210937.93,
+      "entropie_H_norm": 0.5807,
+      "nrc_vad": [
+        -0.667,
+        -0.4905,
+        0.101
+      ],
+      "dima_classe": null,
+      "justification_llm": "La suffisance ferme la révision épistémique et déprécie autrui (V=-0.67, Mépris -5,-1,4) plutôt que de relever de la fierté (+X)."
+    },
+    {
+      "id_global": "CARTO_0080",
+      "terme_fr": "témérité",
+      "ancre_actuelle_id": 58,
+      "ancre_actuelle_label": "Confiance",
+      "ancre_proposee_id": 30,
+      "ancre_proposee_label": "Exaltation",
+      "p_bassin_actuel": 0.0,
+      "p_bassin_propose": 0.4386,
+      "ratio_bayes": 161918.12,
+      "entropie_H_norm": 0.4976,
+      "nrc_vad": [
+        -0.2707,
+        0.7705,
+        -0.1285
+      ],
+      "dima_classe": null,
+      "justification_llm": "La témérité désigne un emballement d'action risquée à très forte activation (A=+0.77, V=-0.27 : Exaltation 0,+6,4) plus qu'une confiance épistémique pure."
+    },
+    {
+      "id_global": "CARTO_0544",
+      "terme_fr": "arrogance",
+      "ancre_actuelle_id": 46,
+      "ancre_actuelle_label": "Fierté",
+      "ancre_proposee_id": 44,
+      "ancre_proposee_label": "Mépris",
+      "p_bassin_actuel": 0.0,
+      "p_bassin_propose": 0.3773,
+      "ratio_bayes": 132456.08,
+      "entropie_H_norm": 0.5626,
+      "nrc_vad": [
+        -0.6905,
+        0.104,
+        0.37
+      ],
+      "dima_classe": null,
+      "justification_llm": "L'arrogance traduit une posture méprisante fermée à la révision (V=-0.69, -X, Z4 : Mépris) et non une fierté constructive."
+    },
+    {
+      "id_global": "CARTO_0339",
+      "terme_fr": "commisération",
+      "ancre_actuelle_id": 48,
+      "ancre_actuelle_label": "Affection",
+      "ancre_proposee_id": 20,
+      "ancre_proposee_label": "Chagrin",
+      "p_bassin_actuel": 0.0,
+      "p_bassin_propose": 0.5216,
+      "ratio_bayes": 98528.4,
+      "entropie_H_norm": 0.3935,
+      "nrc_vad": [
+        -0.333,
+        -0.667,
+        -0.458
+      ],
+      "dima_classe": "Compassion",
+      "justification_llm": "La commisération associe peine partagée et faible prise instrumentale (-X, -Y, Chagrin/Honte)."
+    },
+    {
+      "id_global": "CARTO_0172",
+      "terme_fr": "lubricité",
+      "ancre_actuelle_id": 27,
+      "ancre_actuelle_label": "Attrait",
+      "ancre_proposee_id": 34,
+      "ancre_proposee_label": "Envie",
+      "p_bassin_actuel": 0.0,
+      "p_bassin_propose": 0.335,
+      "ratio_bayes": 19777.36,
+      "entropie_H_norm": 0.4942,
+      "nrc_vad": [
+        -1.0,
+        0.857,
+        0.296
+      ],
+      "dima_classe": null,
+      "justification_llm": "Connotation normative fortement négative en lexique (V=-1.0, A=+0.86), traduisant une pulsion envahissante plus proche de l'Envie/Frustration que de l'Attrait."
+    },
+    {
+      "id_global": "CARTO_0171",
+      "terme_fr": "lasciveté",
+      "ancre_actuelle_id": 27,
+      "ancre_actuelle_label": "Attrait",
+      "ancre_proposee_id": 34,
+      "ancre_proposee_label": "Envie",
+      "p_bassin_actuel": 0.0,
+      "p_bassin_propose": 0.2787,
+      "ratio_bayes": 17126.0,
+      "entropie_H_norm": 0.549,
+      "nrc_vad": [
+        -0.714,
+        0.778,
+        -0.556
+      ],
+      "dima_classe": null,
+      "justification_llm": "Tonalité aversive marquée dans les normes lexicales (V=-0.71, A=+0.78), à réévaluer entre Attrait et Envie."
+    },
+    {
+      "id_global": "CARTO_0168",
+      "terme_fr": "concupiscence",
+      "ancre_actuelle_id": 27,
+      "ancre_actuelle_label": "Attrait",
+      "ancre_proposee_id": 34,
+      "ancre_proposee_label": "Envie",
+      "p_bassin_actuel": 0.0001,
+      "p_bassin_propose": 0.3988,
+      "ratio_bayes": 5518.46,
+      "entropie_H_norm": 0.4784,
+      "nrc_vad": [
+        -0.667,
+        1.0,
+        0.375
+      ],
+      "dima_classe": null,
+      "justification_llm": "Désir excessif à valence négative normative (V=-0.67, A=+1.0), relevant d'une tension d'acquisition (-X, +Y)."
+    },
+    {
+      "id_global": "CARTO_0585",
+      "terme_fr": "possessivité",
+      "ancre_actuelle_id": 60,
+      "ancre_actuelle_label": "Attachement",
+      "ancre_proposee_id": 34,
+      "ancre_proposee_label": "Envie",
+      "p_bassin_actuel": 0.0003,
+      "p_bassin_propose": 0.4027,
+      "ratio_bayes": 1247.29,
+      "entropie_H_norm": 0.4875,
+      "nrc_vad": [
+        -0.667,
+        -0.667,
+        0.583
+      ],
+      "dima_classe": null,
+      "justification_llm": "La possessivité manifeste une anxiété de perte et un contrôle jaloux (V=-0.67, -X, +Y : Envie/Insécurité) plutôt qu'un attachement confiant."
+    },
+    {
+      "id_global": "CARTO_0663",
+      "terme_fr": "Oppression",
+      "ancre_actuelle_id": 69,
+      "ancre_actuelle_label": "Fermeture",
+      "ancre_proposee_id": 62,
+      "ancre_proposee_label": "Désenchantement",
+      "p_bassin_actuel": 0.0005,
+      "p_bassin_propose": 0.3436,
+      "ratio_bayes": 662.81,
+      "entropie_H_norm": 0.4867,
+      "nrc_vad": [
+        -0.84,
+        0.346,
+        0.23
+      ],
+      "dima_classe": "Inquiéter",
+      "justification_llm": "Poids vécu d'une contrainte injuste (V=-0.84, A=+0.35, D=+0.23), oscillant entre Fermeture (-3,-5,5) et Injustice (-1,+7,5)."
+    },
+    {
+      "id_global": "CARTO_0166",
+      "terme_fr": "caprice",
+      "ancre_actuelle_id": 27,
+      "ancre_actuelle_label": "Attrait",
+      "ancre_proposee_id": 25,
+      "ancre_proposee_label": "Exaspération",
+      "p_bassin_actuel": 0.0012,
+      "p_bassin_propose": 0.43,
+      "ratio_bayes": 371.14,
+      "entropie_H_norm": 0.4486,
+      "nrc_vad": [
+        -0.289,
+        0.32,
+        -0.103
+      ],
+      "dima_classe": null,
+      "justification_llm": "Mouvement d'humeur changeant et frustratif (V=-0.29, A=+0.32), intermédiaire entre Attrait et Exaspération."
+    },
+    {
+      "id_global": "CARTO_0169",
+      "terme_fr": "convoitise",
+      "ancre_actuelle_id": 37,
+      "ancre_actuelle_label": "Ferveur",
+      "ancre_proposee_id": 34,
+      "ancre_proposee_label": "Envie",
+      "p_bassin_actuel": 0.0013,
+      "p_bassin_propose": 0.3357,
+      "ratio_bayes": 263.27,
+      "entropie_H_norm": 0.5319,
+      "nrc_vad": [
+        -0.75,
+        0.667,
+        -0.286
+      ],
+      "dima_classe": "Désir",
+      "justification_llm": "La convoitise exprime un désir possessif insatisfait tourné vers l'appropriation (Q2 Envie -2,+4,4) plutôt qu'une ferveur positive (Q1)."
+    },
+    {
+      "id_global": "CARTO_0163",
+      "terme_fr": "avidité",
+      "ancre_actuelle_id": 37,
+      "ancre_actuelle_label": "Ferveur",
+      "ancre_proposee_id": 34,
+      "ancre_proposee_label": "Envie",
+      "p_bassin_actuel": 0.0035,
+      "p_bassin_propose": 0.3913,
+      "ratio_bayes": 112.82,
+      "entropie_H_norm": 0.5035,
+      "nrc_vad": [
+        -0.654,
+        0.56,
+        0.056
+      ],
+      "dima_classe": "Désir",
+      "justification_llm": "L'avidité relève d'une frustration d'acquisition insatiable (-X, +Y, Z4 : Envie) plutôt que d'une ferveur partagée (+X)."
+    },
+    {
+      "id_global": "CARTO_0098",
+      "terme_fr": "démesure",
+      "ancre_actuelle_id": 30,
+      "ancre_actuelle_label": "Exaltation",
+      "ancre_proposee_id": 50,
+      "ancre_proposee_label": "Frustration",
+      "p_bassin_actuel": 0.0116,
+      "p_bassin_propose": 0.3075,
+      "ratio_bayes": 26.53,
+      "entropie_H_norm": 0.5126,
+      "nrc_vad": [
+        -0.667,
+        0.667,
+        0.944
+      ],
+      "dima_classe": null,
+      "justification_llm": "La démesure porte un excès incontrôlé à valence négative (V=-0.67, A=+0.67, D=+0.94 : Frustration/Intolérance) plutôt qu'une exaltation pure."
+    },
+    {
+      "id_global": "CARTO_0209",
+      "terme_fr": "distraction",
+      "ancre_actuelle_id": 26,
+      "ancre_actuelle_label": "Détente",
+      "ancre_proposee_id": 14,
+      "ancre_proposee_label": "Ennui",
+      "p_bassin_actuel": 0.034,
+      "p_bassin_propose": 0.5566,
+      "ratio_bayes": 16.38,
+      "entropie_H_norm": 0.361,
+      "nrc_vad": [
+        0.0,
+        -0.963,
+        -0.292
+      ],
+      "dima_classe": "Détendre",
+      "justification_llm": "La distraction (V=0.0, A=-0.96) correspond à un relâchement de focalisation proche de l'Ennui (0,-4,3) ou de la Détente."
+    },
+    {
+      "id_global": "CARTO_0467",
+      "terme_fr": "bonheur",
+      "ancre_actuelle_id": 65,
+      "ancre_actuelle_label": "Quiétude",
+      "ancre_proposee_id": 84,
+      "ancre_proposee_label": "Satisfaction",
+      "p_bassin_actuel": 0.0496,
+      "p_bassin_propose": 0.3553,
+      "ratio_bayes": 7.17,
+      "entropie_H_norm": 0.5953,
+      "nrc_vad": [
+        0.92,
+        0.464,
+        0.7
+      ],
+      "dima_classe": "Combler Bonheur",
+      "justification_llm": "Réorientation empirique bayésienne (NRC-VAD / FANCat / DIMA) depuis #65 (Quiétude) vers #84 (Satisfaction)."
+    },
+    {
+      "id_global": "CARTO_0065",
+      "terme_fr": "gaieté",
+      "ancre_actuelle_id": 13,
+      "ancre_actuelle_label": "Enthousiasme",
+      "ancre_proposee_id": 18,
+      "ancre_proposee_label": "Euphorie",
+      "p_bassin_actuel": 0.1803,
+      "p_bassin_propose": 0.4039,
+      "ratio_bayes": 2.24,
+      "entropie_H_norm": 0.4902,
+      "nrc_vad": [
+        0.9208,
+        0.5874,
+        0.194
+      ],
+      "dima_classe": "Humeur bonne",
+      "justification_llm": "Réorientation empirique bayésienne (NRC-VAD / FANCat / DIMA) depuis #13 (Enthousiasme) vers #18 (Euphorie)."
+    },
+    {
+      "id_global": "CARTO_0641",
+      "terme_fr": "Prostration",
+      "ancre_actuelle_id": 70,
+      "ancre_actuelle_label": "Désespoir",
+      "ancre_proposee_id": 56,
+      "ancre_proposee_label": "Impuissance",
+      "p_bassin_actuel": 0.1506,
+      "p_bassin_propose": 0.3065,
+      "ratio_bayes": 2.04,
+      "entropie_H_norm": 0.4768,
+      "nrc_vad": [
+        -0.667,
+        -1.0,
+        -0.667
+      ],
+      "dima_classe": "Apathie",
+      "justification_llm": "Réorientation empirique bayésienne (NRC-VAD / FANCat / DIMA) depuis #70 (Désespoir) vers #56 (Impuissance)."
+    }
+  ],
+  "livrables": {
+    "atlas_json": "config/probabilistic_llm_atlas.json",
+    "csv": "data/processed/base86_probabiliste_llm/cartograffect_atlas_probabiliste_llm.csv",
+    "xlsx": "data/processed/base86_probabiliste_llm/cartograffect_atlas_probabiliste_llm.xlsx",
+    "report_json": "reports/atlas_probabiliste_llm_base86.json",
+    "report_md": "reports/atlas_probabiliste_llm_base86.md"
+  }
+}

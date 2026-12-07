@@ -1,0 +1,36 @@
+participant_id,signal_timestamp,controllabilite_Y_cont,revisabilite_X_cont,horizon_objet_Z,terme_choisi_base86,intensite_subjective,contexte_code
+PART_EXEMPLE_01,2026-05-01T09:12:00,NS,NS,Z0,Point de Veille,1,repos_matin
+PART_EXEMPLE_01,2026-05-01T12:05:00,NS,NS,Z1,Surprise,6,imprevu_travail
+PART_EXEMPLE_01,2026-05-01T14:40:00,NS,-2.0,Z2,Peur,7,annonce_changement
+PART_EXEMPLE_01,2026-05-01T17:25:00,1.5,-1.5,Z2,Colère,7,obstacle_tache
+PART_EXEMPLE_01,2026-05-01T20:15:00,-1.5,1.5,Z2,Calme,3,retour_domicile
+PART_EXEMPLE_01,2026-05-02T09:30:00,NS,NS,Z0,Point de Veille,1,repos_matin
+PART_EXEMPLE_01,2026-05-02T12:18:00,2.0,2.0,Z2,Désir,6,projet_equipe
+PART_EXEMPLE_01,2026-05-02T15:05:00,1.5,1.5,Z3,Attrait,6,echanges_positifs
+PART_EXEMPLE_01,2026-05-02T18:10:00,NS,NS,Z3,Émoi,4,pause_reflexive
+PART_EXEMPLE_01,2026-05-02T20:45:00,NS,NS,Z2,Anticipation,2,soiree_calme
+PART_EXEMPLE_01,2026-05-03T08:55:00,NS,NS,Z0,Point de Veille,1,reveil_paisible
+PART_EXEMPLE_01,2026-05-03T11:40:00,NS,2.5,Z3,Curiosité,5,lecture_article
+PART_EXEMPLE_01,2026-05-03T14:22:00,1.0,2.8,Z3,Aplomb,4,presentation_reussie
+PART_EXEMPLE_01,2026-05-03T17:50:00,2.0,-2.0,Z4,Frustration,7,contrainte_budget
+PART_EXEMPLE_01,2026-05-03T21:05:00,-2.0,2.0,Z4,Acceptation,4,relecture_soiree
+PART_EXEMPLE_01,2026-05-04T09:15:00,-1.0,2.0,Z3,Émerveillement,5,promenade_parc
+PART_EXEMPLE_01,2026-05-04T12:30:00,NS,NS,Z3,Émoi,3,pause_midi
+PART_EXEMPLE_01,2026-05-04T15:45:00,NS,NS,Z2,Anticipation,2,travail_calme
+PART_EXEMPLE_01,2026-05-04T18:20:00,NS,NS,Z0,Point de Veille,1,detente_soir
+PART_EXEMPLE_01,2026-05-04T20:50:00,2.5,NS,Z2,Joie,6,appel_proche
+PART_EXEMPLE_01,2026-05-05T09:05:00,NS,NS,Z0,Point de Veille,1,repos_matin
+PART_EXEMPLE_01,2026-05-05T11:55:00,1.0,-2.5,Z3,Panique,8,urgence_delai
+PART_EXEMPLE_01,2026-05-05T14:35:00,1.2,-2.4,Z4,Anxiété,7,attente_retour
+PART_EXEMPLE_01,2026-05-05T17:40:00,NS,NS,Z4,Réserve,4,prise_de_recul
+PART_EXEMPLE_01,2026-05-05T20:30:00,NS,NS,Z3,Émoi,3,soiree_domicile
+PART_EXEMPLE_01,2026-05-06T09:20:00,NS,NS,Z2,Anticipation,2,matin_calme
+PART_EXEMPLE_01,2026-05-06T12:10:00,NS,NS,Z0,Point de Veille,1,dejeuner_calme
+PART_EXEMPLE_01,2026-05-06T15:15:00,-1.5,-1.5,Z3,Retrait,6,fatigue_reunion
+PART_EXEMPLE_01,2026-05-06T18:05:00,-2.4,1.2,Z4,Sérénité,3,marche_fin_journee
+PART_EXEMPLE_01,2026-05-06T20:55:00,1.0,2.8,Z5,Optimisme,5,bilan_semaine
+PART_EXEMPLE_01,2026-05-07T09:10:00,-2.0,2.0,Z5,Satisfaction,4,matin_serein
+PART_EXEMPLE_01,2026-05-07T12:25:00,NS,NS,Z5,Recul,2,pause_reflexive
+PART_EXEMPLE_01,2026-05-07T15:30:00,NS,NS,Z4,Réserve,2,lecture_calme
+PART_EXEMPLE_01,2026-05-07T18:15:00,NS,NS,Z3,Émoi,2,fin_journee
+PART_EXEMPLE_01,2026-05-07T20:40:00,NS,NS,Z2,Anticipation,1,repos_soir

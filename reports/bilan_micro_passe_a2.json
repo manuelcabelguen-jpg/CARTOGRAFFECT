@@ -1,0 +1,225 @@
+{
+  "micro_passe": "A2",
+  "statut_global": "GO_PASS",
+  "validation_status": "PENDING_HUMAN_REVIEW_BEFORE_A3",
+  "source_xlsx": "data/raw/CARTOGRAFFECT_BASE_REDUITE_CATEGORIELLE/CARTOGRAFFECT_BASE_REDUITE_CATEGORIELLE.xlsx",
+  "regles_a1": "config/rules_noise_filter_z05.json",
+  "regles_a2": "config/rules_repatriation_z67.json",
+  "regles_z01": "config/rules_reinject_z01.json",
+  "regles_z2": "config/rules_reinject_z2.json",
+  "reinjections_z01": {
+    "total": 10,
+    "conservation_subsector": 10,
+    "override_subsector": 0
+  },
+  "reinjections_z2": {
+    "total": 68,
+    "conservation_subsector": 52,
+    "override_subsector": 16
+  },
+  "base86_finale": {
+    "nb_actifs_a2": 582,
+    "dont_ancres_86": 86,
+    "dont_complements_z05": 376,
+    "dont_rapatries_z67": 120,
+    "repartition_z_86": {
+      "Z0": 1,
+      "Z1": 1,
+      "Z2": 9,
+      "Z3": 163,
+      "Z4": 242,
+      "Z5": 166
+    }
+  },
+  "reconciliation_z67": {
+    "source_z67_total": 177,
+    "rapatries_vers_base86": 120,
+    "quarantaine_non_affectif_z67": 6,
+    "archive_hors_clinique_z67": 51,
+    "total_reconcilie_z67": 177
+  },
+  "reconciliation_noyau_677": {
+    "actifs_a2": 582,
+    "quarantaine_totale": 44,
+    "archive_hors_clinique_z67": 51,
+    "total_reconcilie": 677
+  },
+  "repartition_modulateurs_cliniques": {
+    "alerte_somatique": 8,
+    "chronicisation_thymique": 36,
+    "cible_therapeutique": 19,
+    "inhibition_motrice": 11,
+    "intensite_paroxystique": 35,
+    "specialisation_relationnelle": 11
+  },
+  "exceptions_override_subsector": {
+    "total": 23,
+    "termes": [
+      "CARTO_0432:acrophobie",
+      "CARTO_0433:agoraphobie",
+      "CARTO_0434:arachnophobie",
+      "CARTO_0435:claustrophobie",
+      "CARTO_0436:hydrophobie",
+      "CARTO_0437:phobie",
+      "CARTO_0438:zoophobie",
+      "CARTO_0439:Angoisse",
+      "CARTO_0441:véhémence",
+      "CARTO_0442:Fureur",
+      "CARTO_0446:Terreur",
+      "CARTO_0448:aigreur",
+      "CARTO_0449:ombrage",
+      "CARTO_0450:Rancœur",
+      "CARTO_0452:ressentiment",
+      "CARTO_0453:rancune",
+      "CARTO_0454:acrimonie",
+      "CARTO_0460:excitabilité",
+      "CARTO_0470:Horreur",
+      "CARTO_0471:Contentement",
+      "CARTO_0474:Détresse",
+      "CARTO_0489:Sidération",
+      "CARTO_0491:stupeur"
+    ],
+    "extensions_a_valider": [
+      "CARTO_0471:Contentement->Satisfaction",
+      "CARTO_0474:Détresse->Désespoir"
+    ]
+  },
+  "comparaison_ancres_vides": {
+    "avant_a1_brut_z05": {
+      "nb_ancres_vides": 18,
+      "total_ancres": 86,
+      "taux_pct": 20.9
+    },
+    "apres_a1_clinique_z05": {
+      "nb_ancres_vides": 21,
+      "total_ancres": 86,
+      "taux_pct": 24.4
+    },
+    "apres_a2_clinique_base86": {
+      "nb_ancres_vides": 8,
+      "total_ancres_peuplables": 75,
+      "nb_ancres_canoniques_pures_z012": 11,
+      "ancres_canoniques_pures_z012": [
+        "Point de Veille",
+        "Surprise",
+        "Anticipation",
+        "Joie",
+        "Tristesse",
+        "Peur",
+        "Courage",
+        "Colère",
+        "Calme",
+        "Désir",
+        "Dégoût"
+      ],
+      "nb_ancres_prototypiques_pures_z2": 9,
+      "ancres_prototypiques_pures_z2": [
+        "Anticipation",
+        "Joie",
+        "Tristesse",
+        "Peur",
+        "Courage",
+        "Colère",
+        "Calme",
+        "Désir",
+        "Dégoût"
+      ],
+      "total_ancres": 86,
+      "taux_pct": 10.7
+    },
+    "gain_vs_brut_nb_ancres": 10,
+    "gain_vs_a1_nb_ancres": 13,
+    "ancres_nouvellement_peuplees_a2": [
+      "Panique",
+      "Aplomb",
+      "Retrait",
+      "Assurance",
+      "Défiance",
+      "Épanouissement",
+      "Puissance",
+      "Impuissance",
+      "Engagement",
+      "Injustice",
+      "Sécurité",
+      "Fermeture",
+      "Désespoir"
+    ],
+    "ancres_restant_vides_a2": [
+      "Ennui",
+      "Vide",
+      "Admiration",
+      "Invulnérabilité",
+      "Désenchantement",
+      "Intolérance",
+      "Patience",
+      "Justice"
+    ]
+  },
+  "audit_paires_involutives": {
+    "total_paires_complements": 134,
+    "par_perimetre_complements": {
+      "Z05_INTERNE": {
+        "PAIRE_ACTIVE_BASE86": 76,
+        "PAIRE_ORPHELINE_QUARANTAINE_A1": 25
+      },
+      "CROSS_Z5_Z67": {
+        "PAIRE_ACTIVE_BASE86": 15,
+        "PAIRE_ORPHELINE_ARCHIVEE": 4
+      },
+      "Z67_INTERNE": {
+        "PAIRE_ACTIVE_BASE86": 11,
+        "PAIRE_ARCHIVEE_HORS_CLINIQUE": 2,
+        "PAIRE_ORPHELINE_ARCHIVEE": 1
+      }
+    },
+    "totaux_complements": {
+      "PAIRE_ACTIVE_BASE86": 102,
+      "PAIRE_ARCHIVEE_HORS_CLINIQUE": 2,
+      "PAIRE_ORPHELINE_ARCHIVEE": 5,
+      "PAIRE_ORPHELINE_QUARANTAINE_A1": 25
+    },
+    "total_paires_l176_z67": 46,
+    "l176_ancres_z67_statuts": {
+      "PAIRE_ACTIVE_BASE86": 15,
+      "PAIRE_ARCHIVEE_HORS_CLINIQUE": 14,
+      "PAIRE_ORPHELINE_ARCHIVEE": 17
+    },
+    "total_ruptures_logguees": 47,
+    "ruptures_par_source": {
+      "12_Paires_Involutives_169": 30,
+      "L176_ANCRES_Z67": 17
+    },
+    "paires_actives_pointant_archive_ou_inexistant": 0
+  },
+  "go_nogo": {
+    "exactement_86_ancres_base86_valides": true,
+    "toutes_lignes_actives_z86_0_5_et_ancre_valide": true,
+    "toutes_lignes_rapatriees_z86_3_5_et_modulateur_valide": true,
+    "couronne_prototypique_z2_ancres_seules": true,
+    "socle_canonique_z012_ancres_seules": true,
+    "reinjections_z01_completes_et_tracees": true,
+    "zero_inhibition_motrice_y_positif": true,
+    "reinjections_z2_completes_et_tracees": true,
+    "conservation_subsector_sauf_override_documente": true,
+    "zero_4_restant_non_classe_dans_actifs_a2": true,
+    "reconciliation_exacte_177_z67": true,
+    "reconciliation_exacte_677_noyau": true,
+    "zero_paire_active_pointant_vers_archive_ou_inexistant": true,
+    "tous_liens_orphelins_casses_et_loggues": true,
+    "correspondances_46_coherentes_avec_actifs_a2": true,
+    "taux_ancres_vides_ameliore_apres_a2": true
+  },
+  "livrables": {
+    "base86_grille_active_a2_csv": "data/processed/base86_clinique/base86_grille_active_a2.csv",
+    "archive_hors_clinique_z67_csv": "data/processed/base86_clinique/archive_hors_clinique_z67.csv",
+    "quarantine_non_affectif_z67_csv": "data/processed/base86_clinique/quarantine_non_affectif_z67.csv",
+    "quarantine_non_affectif_a2_complet_csv": "data/processed/base86_clinique/quarantine_non_affectif_a2_complet.csv",
+    "correspondances_46_prototypes_a2_base86_csv": "data/processed/base86_clinique/correspondances_46_prototypes_a2_base86.csv",
+    "paires_involutives_a2_base86_csv": "data/processed/base86_clinique/paires_involutives_a2_base86.csv",
+    "paires_ancres_l176_z67_audit_csv": "data/processed/base86_clinique/paires_ancres_l176_z67_audit.csv",
+    "paires_involutives_ruptures_log_csv": "data/processed/base86_clinique/paires_involutives_ruptures_log.csv",
+    "base86_clinique_a2_sqlite": "data/processed/base86_clinique/base86_clinique_a2.sqlite",
+    "bilan_micro_passe_a2_json": "reports/bilan_micro_passe_a2.json",
+    "rapport_micro_passe_a2_md": "reports/rapport_micro_passe_a2.md"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "micro_passe": "A4",
+  "statut_global": "GO_PASS",
+  "license_data_and_tables": "CC BY-NC-SA 4.0 (usage recherche & clinique non commercial)",
+  "avertissement_clinique": "Support heuristique de granularité clinique et de cartographie affective (Z ∈ {0..5}). Ne constitue pas un instrument diagnostique.",
+  "sources_a3_dir": "data/processed/base86_clinique",
+  "rules_a2": "config/rules_repatriation_z67.json",
+  "effectifs": {
+    "noyau_source": 677,
+    "actifs_base86": 582,
+    "ancres_86": 86,
+    "complements_z05": 376,
+    "rapatries_z67": 120,
+    "rapatries_override_subsector": 23,
+    "quarantaine_totale": 44,
+    "archive_hors_clinique_z67": 51,
+    "modulateurs_set4_entrees": 70,
+    "modulateurs_set4_paires": 35,
+    "correspondances_46": 46,
+    "paires_lexicales_symetriques": 137,
+    "ancres_peuplees": 67,
+    "ancres_vides": 8,
+    "ancres_canoniques_pures_z012": 11,
+    "ancres_prototypiques_pures_z2": 9,
+    "ancres_peuplables": 75,
+    "couverture_bassins_pct": 89.3
+  },
+  "couverture_psychometrique": [
+    {
+      "categorie": "ANCRE_86",
+      "effectif": 86,
+      "nrc_vad_complet": 77,
+      "nrc_vad_pct": 89.5,
+      "fancat_complet": 21,
+      "fancat_pct": 24.4,
+      "union_normes": 78,
+      "union_normes_pct": 90.7,
+      "double_couverture": 20
+    },
+    {
+      "categorie": "COMPLEMENT_Z05",
+      "effectif": 376,
+      "nrc_vad_complet": 243,
+      "nrc_vad_pct": 64.6,
+      "fancat_complet": 26,
+      "fancat_pct": 6.9,
+      "union_normes": 243,
+      "union_normes_pct": 64.6,
+      "double_couverture": 26
+    },
+    {
+      "categorie": "RAPATRIE_Z67",
+      "effectif": 120,
+      "nrc_vad_complet": 98,
+      "nrc_vad_pct": 81.7,
+      "fancat_complet": 13,
+      "fancat_pct": 10.8,
+      "union_normes": 98,
+      "union_normes_pct": 81.7,
+      "double_couverture": 13
+    },
+    {
+      "categorie": "TOTAL_ACTIFS",
+      "effectif": 582,
+      "nrc_vad_complet": 418,
+      "nrc_vad_pct": 71.8,
+      "fancat_complet": 60,
+      "fancat_pct": 10.3,
+      "union_normes": 419,
+      "union_normes_pct": 72.0,
+      "double_couverture": 59
+    }
+  ],
+  "go_nogo": {
+    "exact_86_anchors": true,
+    "couronne_prototypique_z2_ancres_seules": true,
+    "socle_canonique_z012_ancres_seules": true,
+    "zero_inhibition_motrice_y_positif": true,
+    "zero_z6_z7_leakage": true,
+    "zero_non_affective_leakage": true,
+    "involution_base86_100pct": true,
+    "lexical_pairs_symmetry_100pct": true,
+    "conservation_677_exacte": true,
+    "modulateurs_70_et_journal_120": true,
+    "zero_legacy_conflict_strings": true,
+    "web_payload_and_search_index_ok": true
+  },
+  "livrables": {
+    "classeur_excel": "data/CARTOGRAFFECT_BASE_86_CLINIQUE.xlsx",
+    "payload_bassins_86_json": "exports/cartograffect_bassins_86.json",
+    "payload_bassins_86_sha256": "39c937d02b0d89f5561e419695b055b7574f765189da6d622e1294cd9f36a68d",
+    "search_index_86_json": "exports/search_index_86.json",
+    "search_index_86_sha256": "cb6d87ed4af285ff7017b8936280ebd24f2fc8d5157cb54839af98983af811cf"
+  }
+}

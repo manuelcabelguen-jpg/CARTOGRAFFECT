@@ -1,0 +1,106 @@
+{
+  "micro_passe": "A3",
+  "statut_global": "GO_PASS",
+  "source_xlsx": "data/raw/CARTOGRAFFECT_BASE_REDUITE_CATEGORIELLE/CARTOGRAFFECT_BASE_REDUITE_CATEGORIELLE.xlsx",
+  "regles_a1": "config/rules_noise_filter_z05.json",
+  "regles_a2": "config/rules_repatriation_z67.json",
+  "regles_z01": "config/rules_reinject_z01.json",
+  "regles_z2": "config/rules_reinject_z2.json",
+  "nb_actifs_a3": 582,
+  "repartition_statut_bassin": {
+    "ANCRE_86": 86,
+    "COMPLEMENT_Z05": 376,
+    "RAPATRIE_Z67": 120
+  },
+  "diagnostics_legacy_avant_a3": {
+    "noyau_z05_brut": {
+      "total": 500,
+      "CROISEMENT_INTER_GROUPES_A_ARBITRER": 52,
+      "COHERENT_MEME_GROUPE_POLE_IDENTIQUE_OU_AUTRE_SG": 10
+    },
+    "grille_active_a2": {
+      "total": 582,
+      "CROISEMENT_INTER_GROUPES_A_ARBITRER": 70,
+      "COHERENT_MEME_GROUPE_POLE_IDENTIQUE_OU_AUTRE_SG": 10
+    }
+  },
+  "bloc_a_symetrie_regulatrice": {
+    "involutivite_stricte_pct": 100.0,
+    "repartition_type_symetrie": {
+      "AUTO_DUAL_CENTRE": 54,
+      "AXIAL_INVERSION_CENTRALE": 67,
+      "CONTROLATERAL_DIRECT_Td": 142,
+      "CONTROLATERAL_INVERSE_Ti": 175,
+      "DIAGONAL_INVERSION_CENTRALE": 144
+    }
+  },
+  "bloc_b_repere_lexical": {
+    "nb_paires_lexicales_symetriques": 137,
+    "nb_lignes_avec_pair_id_lexical": 274,
+    "nb_liens_unidirectionnels_sans_pair_id": 79,
+    "nb_sans_antonyme_lexical": 229,
+    "repartition_alignement_geo_lexical": {
+      "ALIGNEMENT_ISOMORPHE": 97,
+      "AUTO_DUAL_CENTRE": 47,
+      "DIVERGENCE_SEMANTIQUE_DOCUMENTEE": 176,
+      "EXACT_LEXICON_86": 80,
+      "SANS_ANTONYME_LEXICAL": 182
+    },
+    "paires_symetriques_par_alignement": {
+      "ALIGNEMENT_ISOMORPHE": 42,
+      "DIVERGENCE_SEMANTIQUE_DOCUMENTEE": 55,
+      "EXACT_LEXICON_86": 40
+    }
+  },
+  "correspondances_46_base86": {
+    "total_correspondances": 46,
+    "repartition_type_symetrie": {
+      "AUTO_DUAL_CENTRE": 6,
+      "AXIAL_INVERSION_CENTRALE": 8,
+      "CONTROLATERAL_DIRECT_Td": 12,
+      "CONTROLATERAL_INVERSE_Ti": 12,
+      "DIAGONAL_INVERSION_CENTRALE": 8
+    },
+    "ponderation_vad_schema": "ANCRE_86:2.0|COMPLEMENT_Z05:1.0|RAPATRIE_Z67:0.5",
+    "somme_nb_bassin_86_poles": 582
+  },
+  "controle_valence_vad": {
+    "seuil_abs_valence": 0.15,
+    "repartition_coherence_valence_ancre": {
+      "ANCRE_CENTRALE_AUTO_DUALE": 32,
+      "COHERENT": 345,
+      "DISCORDANT": 22,
+      "NEUTRE_ABS_LT_015": 19,
+      "SANS_NRC_VALENCE": 164
+    },
+    "ancres_peripheriques_evaluables": 73,
+    "ancres_peripheriques_coherentes": 73,
+    "nb_discordances": 22
+  },
+  "go_nogo": {
+    "bloc_a_involutivite_stricte_100_pct": true,
+    "bloc_a_heritage_exact_ancre_86_et_lean4": true,
+    "bloc_b_paires_lexicales_100_pct_symetriques_et_internes": true,
+    "bloc_b_domaine_alignement_valide": true,
+    "correspondances_46_exactement_6_8_8_12_12": true,
+    "correspondances_46_somme_bassins_egale_actifs": true,
+    "couronne_prototypique_z2_ancres_seules": true,
+    "socle_canonique_z012_ancres_seules": true,
+    "zero_inhibition_motrice_y_positif": true,
+    "zero_occurrence_croisement_inter_groupes": true,
+    "zero_occurrence_coherent_meme_groupe_autre_sg": true,
+    "colonnes_ambigues_legacy_supprimees": true,
+    "preservation_vad_integrale": true,
+    "audit_vad_discordances_coherente": true
+  },
+  "livrables": {
+    "base86_grille_active_a3_csv": "data/processed/base86_clinique/base86_grille_active_a3.csv",
+    "lexicon_86_ancres_a3_csv": "data/processed/base86_clinique/lexicon_86_ancres_a3.csv",
+    "correspondances_46_base86_csv": "data/processed/base86_clinique/03_46_Correspondances_Base86.csv",
+    "paires_lexicales_symetriques_a3_csv": "data/processed/base86_clinique/paires_lexicales_symetriques_a3.csv",
+    "base86_clinique_a3_sqlite": "data/processed/base86_clinique/base86_clinique_a3.sqlite",
+    "audit_vad_discordances_csv": "reports/audit_vad_discordances.csv",
+    "bilan_micro_passe_a3_json": "reports/bilan_micro_passe_a3.json",
+    "rapport_micro_passe_a3_md": "reports/rapport_micro_passe_a3.md"
+  }
+}
