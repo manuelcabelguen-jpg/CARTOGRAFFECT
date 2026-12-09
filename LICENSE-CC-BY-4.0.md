@@ -14,10 +14,10 @@ Conformément aux standards ouverts **FAIR4RS**, **TOP** et **Nature Research** 
 1. **Textes, manuscrit, documentation et tables taxonomiques (`CC-BY-4.0`) :**
    La présente licence **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)** s'applique à l'ensemble des fichiers non logiciels du compendium **CARTOGRAFFECT** :
    - Le manuscrit théorique de référence (`docs/01-Article_Cartograffect.md`), les figures vectorielles (`docs/assets/`) et l'annexe exploratoire (`docs/02-Inventaire_176.md`) ;
-   - La documentation scientifique, épistémique et d'audit (`README.md`, `VALIDATION.md`, `FORMAL_AUDIT_PACK.md`, `DECISIONS_V3.md`, `DATA_PROVENANCE.md`, `docs/CONVERGENCE_MATRIX.md`, `extensions/*/EPISTEMIC_STATUS.md`, `extensions/lexicon/docs/`, `extensions/in_silico/articles/`) ;
+   - La documentation scientifique, épistémique et d'audit (`README.md`, `VALIDATION.md`, `FORMAL_AUDIT_PACK.md`, `DECISIONS_V3.md`, `DATA_PROVENANCE.md`, `docs/CONVERGENCE_MATRIX.md`, `extensions/*/EPISTEMIC_STATUS.md`, `extensions/in_silico/articles/`) ;
    - Les tables taxonomiques, fichiers `.tsv` et métadonnées dérivées propres au projet (hors données tierces non redistribuables listées dans [`DATA_PROVENANCE.md`](DATA_PROVENANCE.md)).
 2. **Code source, scripts et preuves formelles (`AGPL-3.0-or-later`) :**
-   L'ensemble du code source (`Cartograffect/`, `Cartograffect.lean`, `python/`, `scripts/`, `extensions/predictive_engine/`, `extensions/in_silico/` code, `extensions/lexicon/` code et modules `.lean`) est distribué **exclusivement** sous la licence libre approuvée OSI **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** — voir [`LICENSE`](LICENSE) et [`NOTICE`](NOTICE). Aucune clause non commerciale (`NC`) ne s'applique à aucun fichier de code source.
+   L'ensemble du code source (`Cartograffect/`, `Cartograffect.lean`, `python/`, `scripts/`, `extensions/predictive_engine/`, `extensions/in_silico/` code) est distribué **exclusivement** sous la licence libre approuvée OSI **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** — voir [`LICENSE`](LICENSE) et [`NOTICE`](NOTICE). Aucune clause non commerciale (`NC`) ne s'applique à aucun fichier de code source.
 
 ---
 

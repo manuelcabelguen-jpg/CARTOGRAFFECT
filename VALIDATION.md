@@ -60,13 +60,10 @@ Conformément à [`docs/01-Article_Cartograffect.md`](docs/01-Article_Cartograff
 
 ---
 
-## 4. Strate 1 — Extensions Exploratoires Subordonnées (`V3 = 0`)
+## 4. Visualiseur Tableau 1b 2D/3D & Strate 1 (`V3 = 0`)
 
-- **Modules Lean 4 géométriques (`extensions/lexicon/lean/`, 3 modules actifs, 10/10 théorèmes, `0 sorryAx`) :**
-  1. [`PolarityAntipodal3D.lean`](extensions/lexicon/lean/PolarityAntipodal3D.lean) (**4 / 4**) : équipartition `84/84` et invariance antipodale 3D sur les 168 prototypes périphériques.
-  2. [`AuditGeometricLexicalPlacement.lean`](extensions/lexicon/lean/AuditGeometricLexicalPlacement.lean) (**4 / 4**) : conformité $L_1$, parité paire et non-centralité du Corpus 2.
-  3. [`EmotionWheelsChallenge.lean`](extensions/lexicon/lean/EmotionWheelsChallenge.lean) (**2 / 2**) : involutivité par morceaux de la Rose des symétries et pureté combinatoire du Diamant 303 (toute constante statistique Python figée et l'ancien `SchererGRID.lean` ont été retirés et archivés dans [`archive/deprecated_synthetic_v2/`](archive/deprecated_synthetic_v2/)).
-- **Tables lexicales TSV historiques v2.1.0 :** Balisées dans [`extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md`](extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md) (ancien axe `Y` hybride, hors cœur normatif v3.0.0) ; provenance des corpus tiers non redistribuables documentée dans [`DATA_PROVENANCE.md`](DATA_PROVENANCE.md).
+- **Visualiseur canonique Tableau 1b 2D/3D (`exports/cartograffect_tableau1b_2d3d.html`, `exports/tableau1b_v3.json`, `scripts/build_tableau1b_viewer.py`) :** aligné à 100 % sur les `110` repères (`Z = 0..5`), `17` sous-secteurs Lean 4 et `8` paires antagonistes conjuguées du manuscrit (`docs/01-Article_Cartograffect.md`), vérifié par `4` tests unitaires (`tests/test_tableau1b_viewer.py`), avec **zéro corpus tiers externe**.
+- **Purge complète des tentatives lexicales antérieures :** `extensions/lexicon/`, `archive/deprecated_synthetic_v2/`, `python/raw_db_consolidation/` et `Base 86 / Atlas D4` (`DIMA`, `NRC-VAD`, `FANCat`, `GRID-24`) ont été intégralement retirés du dépôt ([`DATA_PROVENANCE.md`](DATA_PROVENANCE.md)).
 - **Simulations *in silico* (`extensions/in_silico/`) :** Environnement épinglé FAIR4RS (`pyproject.toml` `==` + `uv.lock`) ; Expériences 1–3 établissant uniquement la cohérence numérique/générative interne (`V3 = 0`) ; Expériences 4–5 DSM-5 / HiTOP isolées en quarantaine dans [`extensions/in_silico/exploratory_synthetic/`](extensions/in_silico/exploratory_synthetic/) (`SYNTHETIC EXPLORATORY ONLY — V3 = 0`).
 
 ---
@@ -82,4 +79,5 @@ Conformément à [`docs/01-Article_Cartograffect.md`](docs/01-Article_Cartograff
 | **Synchronisation métadonnées** | `python scripts/sync_metadata.py --check` | Parité `VERSION = 3.0.0`, compteurs `8 / 148 / 169` et SHA-256 `Lexicon176.lean` entre `VERSION`, `CITATION.cff`, `.zenodo.json`, `manifest.json` et `pyproject.toml` | ✅ PASS |
 | **Contrat d'export web déterministe** | `python scripts/export_site_payload.py --check` | Validation croisée déterministe du payload JSON v3.0.0 (`schema=2.0`, `version=3.0.0`, `AGPL-3.0-or-later` / `CC-BY-4.0`) | ✅ PASS |
 | **Garde-fou de cohérence globale** | `python scripts/check_consistency.py --strict` | 7 catégories : SemVer `3.0.0`, intégrité Lean 4, séparation physique OSI / CC-BY-4.0 (0 NC dans le code), FAIR4RS (`==`, `uv.lock`, `DATA_PROVENANCE.md`), cloisonnement épistémique, Zéro-Fuite et contrat web | ✅ PASS |
-| **Tests adversariaux des gardes** | `python -m unittest scripts/test_check_consistency.py -v` | Non-régression complète des gardes, injection de fautes (`sorry`/`native_decide`, clause NC, fuite locale, A4-Sanctuaire) et comportement `[SKIP]` sur corpus tiers absents | ✅ PASS |
+| **Visualiseur Tableau 1b 2D/3D** | `python scripts/build_tableau1b_viewer.py --check` & `python -m unittest discover -s tests -v` | Déterminisme et parité 110/110 (`Z = 0..5`, 17 sous-secteurs, 0 corpus tiers) | ✅ PASS |
+| **Tests adversariaux des gardes** | `python -m unittest scripts/test_check_consistency.py -v` | Non-régression complète des gardes, injection de fautes (`sorry`/`native_decide`, clause NC, fuite locale, A4-Sanctuaire) et blocage des corpus tiers purgés | ✅ PASS |

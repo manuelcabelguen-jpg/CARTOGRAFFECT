@@ -738,12 +738,13 @@ def _check_strate0_integrity(
         cat.ok("0 doublon Lexicon176.lean hors Cartograffect/")
 
     for retired in (
-        "extensions/lexicon/lean/SchererGRID.lean",
-        "extensions/lexicon/src/grid_cpm_integration.py",
+        "extensions/lexicon",
+        "archive/deprecated_synthetic_v2",
+        "python/raw_db_consolidation",
     ):
-        if (root / retired).is_file():
-            cat.fail(f"Artefact synthétique retiré encore présent hors archive/ : {retired}")
-    cat.ok("0 artefact synthétique retiré (SchererGRID.lean / grid_cpm_integration.py) hors archive/")
+        if (root / retired).exists() and any((root / retired).rglob("*")):
+            cat.fail(f"Ancien pipeline lexical purgé encore présent : {retired}")
+    cat.ok("0 ancien pipeline DIMA/NRC/FAN (extensions/lexicon, archive, raw_db_consolidation)")
 
     # Audit statique Lean 4 actif hors commentaires et littéraux
     lean_suites: list[tuple[str, list[Path]]] = [
@@ -757,13 +758,6 @@ def _check_strate0_integrity(
             [canon_ext_path] if canon_ext_path.is_file() else [],
         ),
     ]
-    strate1_lean_paths = sorted(
-        (root / "extensions/lexicon/lean").rglob("*.lean")
-        if (root / "extensions/lexicon/lean").is_dir()
-        else []
-    )
-    if strate1_lean_paths:
-        lean_suites.append(("Lean 4 Strate 1 (extensions/lexicon/lean)", strate1_lean_paths))
 
     for suite_name, paths in lean_suites:
         if not paths:
@@ -954,14 +948,12 @@ def _check_zenodo_cff_spdx(
         root / "Cartograffect",
         root / "python",
         root / "scripts",
+        root / "tests",
         root / "extensions/predictive_engine",
         root / "extensions/in_silico/pyproject.toml",
         root / "extensions/in_silico/src",
         root / "extensions/in_silico/experiments",
         root / "extensions/in_silico/tests",
-        root / "extensions/lexicon/lean",
-        root / "extensions/lexicon/src",
-        root / "extensions/lexicon/scripts",
     )
     code_suffixes = frozenset({".lean", ".py", ".js", ".toml"})
     code_nc_hits: list[str] = []
@@ -976,13 +968,6 @@ def _check_zenodo_cff_spdx(
         for path in files:
             rel = path.relative_to(root).as_posix()
             scanned_code += 1
-            if NC_LICENSE_PATTERN.search(_read_text(path)):
-                code_nc_hits.append(rel)
-    lex_dir = root / "extensions/lexicon"
-    if lex_dir.is_dir():
-        for path in sorted(lex_dir.glob("*.py")):
-            scanned_code += 1
-            rel = path.relative_to(root).as_posix()
             if NC_LICENSE_PATTERN.search(_read_text(path)):
                 code_nc_hits.append(rel)
 
@@ -1036,8 +1021,6 @@ def _check_epistemic_compartmentalization(root: Path) -> CategoryResult:
         "DECISIONS_V3.md",
         "FORMAL_AUDIT_PACK.md",
         "DATA_PROVENANCE.md",
-        "extensions/lexicon/EPISTEMIC_STATUS.md",
-        "extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md",
         "extensions/in_silico/EPISTEMIC_STATUS.md",
         "extensions/predictive_engine/EPISTEMIC_STATUS.md",
         "docs/CONVERGENCE_MATRIX.md",
@@ -1101,7 +1084,6 @@ def _check_epistemic_compartmentalization(root: Path) -> CategoryResult:
         "docs/CONVERGENCE_MATRIX.md",
         "docs/01-Article_Cartograffect.md",
         "docs/02-Inventaire_176.md",
-        "extensions/lexicon/EPISTEMIC_STATUS.md",
         "extensions/in_silico/EPISTEMIC_STATUS.md",
         "extensions/predictive_engine/EPISTEMIC_STATUS.md",
     )
@@ -1244,6 +1226,28 @@ def _check_tracked_results_json(
         cat.fail(f"Impossible de lister les résultats JSON suivis : {git_error}")
         return cat
 
+    t1b_json_path = root / "exports/tableau1b_v3.json"
+    t1b_html_path = root / "exports/cartograffect_tableau1b_2d3d.html"
+    if not t1b_json_path.is_file():
+        cat.fail("Fichier requis Tableau 1b manquant : exports/tableau1b_v3.json")
+    else:
+        try:
+            t1b_parsed = json.loads(_read_text(t1b_json_path))
+            t1b_hits = _find_windows_paths_in_json(t1b_parsed)
+            if t1b_hits:
+                cat.fail(f"Chemin(s) Windows dans exports/tableau1b_v3.json : {t1b_hits[:5]}")
+            elif t1b_parsed.get("total_landmarks") != 110 or t1b_parsed.get("subsectors_count") != 17:
+                cat.fail("exports/tableau1b_v3.json compteurs invalides (attendu 110 repères, 17 sous-secteurs).")
+            else:
+                cat.ok("exports/tableau1b_v3.json valide (110 repères, 17 sous-secteurs, 0 chemin Windows)")
+        except json.JSONDecodeError as exc:
+            cat.fail(f"JSON invalide dans exports/tableau1b_v3.json : {exc}")
+
+    if not t1b_html_path.is_file() or not _read_text(t1b_html_path).strip():
+        cat.fail("Visualiseur autonome manquant ou vide : exports/cartograffect_tableau1b_2d3d.html")
+    else:
+        cat.ok("exports/cartograffect_tableau1b_2d3d.html présent et non vide")
+
     json_rels = sorted(
         rel for rel in tracked_files
         if rel.startswith("extensions/in_silico/results/") and rel.endswith(".json")
@@ -1337,6 +1341,7 @@ def _check_site_payload_contract(
     s0_man = manifest_data.get("strate_0_core", {})
     annex_pay = payload.get("exploratory_annexes", {}).get("lexicon_176", {})
     annex_man = manifest_data.get("exploratory_annexes", {}).get("lexicon_176", {})
+    t1b_pay = payload.get("tableau_1b_explorer", {})
     lic_pay = payload.get("licenses", {})
     lic_man = manifest_data.get("licenses", {})
     ai_pay = payload.get("ai_disclosure", {})
@@ -1344,6 +1349,9 @@ def _check_site_payload_contract(
 
     checks = [
         (payload.get("schema_version") == "2.0", f"schema_version={payload.get('schema_version')!r} != '2.0'"),
+        (t1b_pay.get("states_count") == 110, f"tableau_1b_explorer.states_count={t1b_pay.get('states_count')!r} != 110"),
+        (t1b_pay.get("subsectors_count") == 17, f"tableau_1b_explorer.subsectors_count={t1b_pay.get('subsectors_count')!r} != 17"),
+        (t1b_pay.get("third_party_corpora") == [], "tableau_1b_explorer.third_party_corpora must be empty"),
         (ids_pay.get("cipo_registration") == "1233199", f"cipo_registration={ids_pay.get('cipo_registration')!r} != '1233199'"),
         (rel.get("version") == version, f"release.version={rel.get('version')!r} != '{version}'"),
         (rel.get("tag") == f"v{version}", f"release.tag={rel.get('tag')!r} != 'v{version}'"),

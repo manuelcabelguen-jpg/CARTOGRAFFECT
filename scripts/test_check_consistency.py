@@ -44,22 +44,22 @@ REQUIRED_COPY_PATHS = (
     "docs/CONVERGENCE_MATRIX.md",
     "extensions/predictive_engine/EPISTEMIC_STATUS.md",
     "extensions/predictive_engine/PredictiveEngineCanonical.lean",
-    "extensions/lexicon/EPISTEMIC_STATUS.md",
-    "extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md",
     "extensions/in_silico/EPISTEMIC_STATUS.md",
     "extensions/in_silico/pyproject.toml",
     "extensions/in_silico/uv.lock",
     "extensions/in_silico/data/lexicon_176.json",
+    "exports/tableau1b_v3.json",
+    "exports/cartograffect_tableau1b_2d3d.html",
     "python/cartograffect_predictive_engine.py",
     "python/test_predictive_engine.py",
+    "scripts/build_tableau1b_viewer.py",
     "scripts/check_consistency.py",
-    "scripts/sync_metadata.py",
     "scripts/export_site_payload.py",
+    "scripts/sync_metadata.py",
 )
 
 REQUIRED_COPY_DIRS = (
     "Cartograffect",
-    "extensions/lexicon/lean",
     "rocq/theories",
     "agda/src",
     "dafny/src",
@@ -301,7 +301,9 @@ class TestCheckConsistencyGuardrails(unittest.TestCase):
             self.assertEqual(payload["strate_0_core"]["python_unit_tests_count"], 11)
             self.assertEqual(payload["strate_0_core"]["predictions_count"], 5)
             self.assertEqual(payload["exploratory_annexes"]["lexicon_176"]["states_count"], 176)
-            self.assertEqual(payload["strate_1_extensions"]["lexicon"]["theorems_verified"], 10)
+            self.assertEqual(payload["tableau_1b_explorer"]["states_count"], 110)
+            self.assertEqual(payload["tableau_1b_explorer"]["subsectors_count"], 17)
+            self.assertEqual(payload["tableau_1b_explorer"]["third_party_corpora"], [])
             self.assertEqual(payload["licenses"]["code_spdx"], "AGPL-3.0-or-later")
             self.assertEqual(payload["licenses"]["docs_and_data_spdx"], "CC-BY-4.0")
             self.assertFalse(payload["licenses"]["non_commercial_clauses_in_code"])
@@ -336,35 +338,22 @@ class TestCheckConsistencyGuardrails(unittest.TestCase):
             zpath.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             self._assert_check_fails_on_category(repo, "zenodo_cff_spdx")
 
-    def test_missing_third_party_datasets_skip_gracefully(self) -> None:
-        """Vérifie le comportement [SKIP] propre lorsque NRC-VAD/DIMA/FANCat sont absents."""
-        lex_dir = REPO_ROOT / "extensions" / "lexicon"
-        if not (lex_dir / "NRC-VAD-Lexicon-v2.1.txt").exists():
-            proc = _run_script(lex_dir / "02_prefilter_nrc.py", cwd=lex_dir)
-            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-            self.assertIn("[SKIP]", proc.stdout)
-            self.assertIn("DATA_PROVENANCE.md", proc.stdout)
+    def test_purged_third_party_pipelines_absent_and_blocked(self) -> None:
+        """Vérifie l'absence des anciens dossiers DIMA/NRC/FAN et le blocage d'un brut tiers injecté."""
+        for retired in ("extensions/lexicon", "archive/deprecated_synthetic_v2", "python/raw_db_consolidation"):
+            self.assertFalse((REPO_ROOT / retired).exists(), f"Dossier purgé encore présent : {retired}")
 
-        # Vérifie load_dima_tables et load_fancat_table sur répertoire vide
         with tempfile.TemporaryDirectory() as tmp:
-            code = (
-                f"import sys; sys.path.insert(0, {str(lex_dir)!r}); "
-                "import dima_mapping as dm; "
-                "d = dm.load_dima_tables('missing1.xlsx', 'missing2.xlsx'); "
-                "f = dm.load_fancat_table('missing_fan.xlsx'); "
-                "assert len(d) == 0 and len(f) == 0"
+            repo = _make_temp_repo(Path(tmp))
+            raw_file = repo / "NRC-VAD-Lexicon-v2.1.txt"
+            raw_file.write_text("joy\t0.9\t0.7\t0.8\n", encoding="utf-8")
+            subprocess.run(
+                ["git", "-C", str(repo), "-c", "core.autocrlf=false", "-c", "core.safecrlf=false", "add", "NRC-VAD-Lexicon-v2.1.txt"],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
             )
-            proc = subprocess.run(
-                [sys.executable, "-c", code],
-                cwd=tmp,
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                check=False,
-            )
-            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-            self.assertIn("[SKIP]", proc.stdout)
+            self._assert_check_fails_on_category(repo, "zero_leak_zenodo_hygiene")
 
 
 if __name__ == "__main__":
