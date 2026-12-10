@@ -27,9 +27,9 @@ with zero non-commercial (NC) restriction on any code or v3.0.0 artifact:
    - extensions/predictive_engine/PredictiveEngineCanonical.lean
    - python/ (cartograffect_predictive_engine.py, test_predictive_engine.py)
    - scripts/ (sync_metadata.py, export_site_payload.py, check_consistency.py,
-     test_check_consistency.py)
+     test_check_consistency.py, build_tableau1b_viewer.py), tests/test_tableau1b_viewer.py,
+     and exports/cartograffect_tableau1b_2d3d.html (interactive Tableau 1b 2D/3D viewer)
    - extensions/in_silico/ (Python package, simulation scripts, tests, pyproject.toml)
-   - extensions/lexicon/ (Python scripts and active Lean 4 geometric modules)
 
    Licensed exclusively under the GNU Affero General Public License v3.0 or later
    (SPDX-License-Identifier: AGPL-3.0-or-later). See LICENSE.
@@ -40,19 +40,19 @@ with zero non-commercial (NC) restriction on any code or v3.0.0 artifact:
      docs/CONVERGENCE_MATRIX.md, docs/assets/
    - Root & extension documentation (README.md, VALIDATION.md, FORMAL_AUDIT_PACK.md,
      DECISIONS_V3.md, DATA_PROVENANCE.md, CHANGELOG.md, EPISTEMIC_STATUS.md,
-     ARCHIVE_V2_HYBRID_Y_WARNING.md, extensions/lexicon/docs/,
      extensions/in_silico/articles/)
-   - Project-authored taxonomic tables and derived TSV/JSON summaries
+   - Project-authored taxonomic tables and normative Tableau 1b JSON
+     (exports/tableau1b_v3.json)
 
    Licensed under the Creative Commons Attribution 4.0 International License
    (SPDX-License-Identifier: CC-BY-4.0), aligned with Nature / TOP / FAIR4RS
    open-science standards. See LICENSE-CC-BY-4.0.md.
 
-3. Frozen v2.1.0 archival directories & third-party datasets:
+3. Frozen v2.1.0 archival directories & retired third-party datasets:
    - Legacy secondary-prover directories (rocq/, agda/, dafny/, smt/, tla/) are
      preserved read-only from the frozen v2.1.0 snapshot (archived tag v2.1.0).
-   - Non-redistributable third-party datasets (NRC-VAD v2.1, DIMA, FANCat) are
-     excluded from Git tracking and documented in DATA_PROVENANCE.md and
-     extensions/lexicon/THIRD_PARTY_NOTICES.md.
+   - Previous exploratory third-party lexical pipelines (NRC-VAD v2.1, DIMA, FANCat)
+     have been completely purged from the repository; provenance and withdrawal
+     records are documented in DATA_PROVENANCE.md.
 
 Contact: manuelcabelguen@gmail.com

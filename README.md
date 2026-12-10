@@ -14,7 +14,7 @@ Conformément aux quatre arbitrages irréversibles verrouillés dans [`DECISIONS
 
 > **Consolidation pré-release v3.0.0 ([`DECISIONS_V3.md`](DECISIONS_V3.md) · [`FORMAL_AUDIT_PACK.md`](FORMAL_AUDIT_PACK.md)) :** (1) bijection exacte $2 \times 2$ de Rolls (2014) (`Rew+`, `Rew−`, `Pun+`, `Pun−`, strictement bornée à `Z = 2`, dissociée du renforcement négatif skinnerien) et prototype **Calme** `(+1, -1, 2)` ; (2) géométrie en couches planes à surface remplie $|x| + |y| \le R(Z)$ avec iso-activation radiale $A \in (0, 1]$ (`A = 1` formalisant la frontière de capacité certifiée en Lean 4 par $|x| + |y| = 2z - 2$) ; (3) correspondance exacte 1-à-1 entre les 17 `FunctionalSubsector` Lean 4 (`contralateral_swaps_amplitudes`, `contralateral_group_bindings`) et les 8 paires antagonistes conjuguées (`A1, A2, D1, D2` et `L1, L2, L3, L4`) + centre fixe `(0, 0, Z)` du Tableau 1b (échange $|X| \leftrightarrow |Y|$ découplé de $A' = A$).
 
-> **English Overview:** This repository hosts the **CARTOGRAFFECT (`v3.0.0`)** Research Compendium. Centered on **Lean 4 (`v4.35.0`, Lake `5.0.0`, zero external dependencies — `Init` only, `warningAsError := true`)** as the single reference formal prover, the normative core (`Cartograffect/`) spans **8 normative modules** certifying **148 substantial theorems** (**169 exported declarations**, **21 auxiliary lemmas**, **8 pillar theorems**, **0 `sorryAx`**, **0 `native_decide`**, **0 custom axioms**), paired with the dedicated canonical extension `extensions/predictive_engine/PredictiveEngineCanonical.lean` (**16 own theorems `C1..C16` + 5 auxiliaries `CE1..CE5` = 21 declarations**) and an exact-integer isomorphic Python predictive engine (`python/cartograffect_predictive_engine.py`, **11 unit tests**). Exploratory annexes (`Cartograffect/Lexicon176.lean`, `docs/02-Inventaire_176.md`, Strate 1 `extensions/lexicon/` and `extensions/in_silico/`, and the frozen v2.1.0 multi-prover archive) are kept strictly separated outside the normative core.
+> **English Overview:** This repository hosts the **CARTOGRAFFECT (`v3.0.0`)** Research Compendium. Centered on **Lean 4 (`v4.35.0`, Lake `5.0.0`, zero external dependencies — `Init` only, `warningAsError := true`)** as the single reference formal prover, the normative core (`Cartograffect/`) spans **8 normative modules** certifying **148 substantial theorems** (**169 exported declarations**, **21 auxiliary lemmas**, **8 pillar theorems**, **0 `sorryAx`**, **0 `native_decide`**, **0 custom axioms**), paired with the dedicated canonical extension `extensions/predictive_engine/PredictiveEngineCanonical.lean` (**16 own theorems `C1..C16` + 5 auxiliaries `CE1..CE5` = 21 declarations**), an exact-integer isomorphic Python predictive engine (`python/cartograffect_predictive_engine.py`, **11 unit tests**), and the canonical interactive **Tableau 1b 2D/3D Explorer** (`exports/cartograffect_tableau1b_2d3d.html`, **110 landmarks across `Z = 0..5`**, zero external lexical corpora). Exploratory annexes (`Cartograffect/Lexicon176.lean`, `docs/02-Inventaire_176.md`, Strate 1 `extensions/in_silico/`, and the frozen v2.1.0 multi-prover archive) are kept strictly separated outside the normative core. All previous exploratory third-party lexical attempts (`DIMA`, `NRC-VAD`, `FANCat`, `Base 86`, `GRID-24`) have been completely purged.
 
 ---
 
@@ -67,6 +67,7 @@ Alignée sur la section correspondante de [`docs/01-Article_Cartograffect.md`](d
 | **Total cœur normatif** | **8 modules normatifs Lean 4** | **169** | **148** *(+21 aux.)* | **`0 sorryAx`, `0 native_decide`, `0` axiome *ad hoc* — audité dans [`Cartograffect/AuditTests.lean`](Cartograffect/AuditTests.lean)** |
 | **Extension canonique** | [`extensions/predictive_engine/PredictiveEngineCanonical.lean`](extensions/predictive_engine/PredictiveEngineCanonical.lean) | **21** | **16** *(+5 aux.)* | Assemblage typé des boucles, pas-à-pas strict 2a (`C1..C16` + `CE1..CE5`), `0` import de `Lexicon176` |
 | **Moteur Python exact** | [`python/cartograffect_predictive_engine.py`](python/cartograffect_predictive_engine.py) & [`python/test_predictive_engine.py`](python/test_predictive_engine.py) | — | **11 tests** | Jumeau numérique exact en Python (Options 1A, 2a, 3b, fondation `Z = 2`, `z_max = 5` par défaut) |
+| **Visualiseur Tableau 1b 2D/3D** | [`exports/cartograffect_tableau1b_2d3d.html`](exports/cartograffect_tableau1b_2d3d.html), [`exports/tableau1b_v3.json`](exports/tableau1b_v3.json) & [`scripts/build_tableau1b_viewer.py`](scripts/build_tableau1b_viewer.py) | — | **4 tests (`110` repères)** | Visualiseur interactif 2D (SVG) + 3D (Canvas) 100 % normatif v3.0.0 (`Z = 0..5`, 17 sous-secteurs, 8 paires conjuguées, zéro corpus tiers) |
 | **Manuscrit & Figures** | [`docs/01-Article_Cartograffect.md`](docs/01-Article_Cartograffect.md), [`docs/assets/moteur_predictif_canonique.html`](docs/assets/moteur_predictif_canonique.html), [`docs/assets/moteur_predictif_article.svg`](docs/assets/moteur_predictif_article.svg) | — | **5 prédictions (P1–P5)** | Profondeur continue `Z ∈ [0, 5]`, discrétisation canonique `Z ∈ {0, 1, 2}` |
 
 > **Transparence axiomatique (`#print axioms`) :** `84` des `169` déclarations exportées du cœur normatif mobilisent l'axiome classique standard `Classical.choice` du noyau Lean 4 (notamment via le solveur linéaire `omega`). En conséquence, **aucun théorème dépendant de `Classical.choice` n'est qualifié de « constructif »** ; la ventilation exacte (`[none]`, `[propext]`, `[propext, Quot.sound]`, `[propext, Classical.choice, Quot.sound]`) est publiée dans [`FORMAL_AUDIT_PACK.md`](FORMAL_AUDIT_PACK.md).
@@ -74,10 +75,7 @@ Alignée sur la section correspondante de [`docs/01-Article_Cartograffect.md`](d
 ### 2. Annexes Exploratoires & Satellites Strate 1 (Hors Cœur Normatif v3.0.0)
 
 - **Annexe combinatoire 176 entrées (`Z = 0..7`) :** [`Cartograffect/Lexicon176.lean`](Cartograffect/Lexicon176.lean) et [`docs/02-Inventaire_176.md`](docs/02-Inventaire_176.md) sont classés **séparément comme annexe exploratoire hors cœur normatif** (aucun des 8 modules normatifs ni `PredictiveEngineCanonical.lean` n'importe `Lexicon176`).
-- **Satellite lexical Strate 1 ([`extensions/lexicon/`](extensions/lexicon/)) :**
-  - 3 modules Lean 4 géométriques actifs (**10/10 théorèmes géométriques, `0 sorryAx`, `0` constante statistique Python codée en dur** : `PolarityAntipodal3D.lean`, `AuditGeometricLexicalPlacement.lean`, `EmotionWheelsChallenge.lean`) ; l'ancien module `SchererGRID.lean` et les scripts synthétiques GRID-24 / CPM-142 (`grid_cpm_integration.py`, etc.) ont été retirés et archivés dans [`archive/deprecated_synthetic_v2/`](archive/deprecated_synthetic_v2/).
-  - Les tables lexicales TSV historiques (`CARTOGRAFFECT_Full_Dictionary_MultiStrata.tsv`, `nrc_llm_classified.tsv`, `nrc_candidates_filtered.tsv`) sont explicitement balisées comme archives v2.1.0 sous ancien axe `Y` hybride dans [`extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md`](extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md).
-  - La provenance, les licences et les instructions SHA-256 des corpus tiers non redistribuables (`NRC-VAD-Lexicon-v2.1.txt`, `DIMA_GROUPE_*.xlsx`, `FANCatdatabaseRevisee.xlsx`) sont documentées dans [`DATA_PROVENANCE.md`](DATA_PROVENANCE.md).
+- **Purge complète des tentatives lexicales tierces (`DIMA`, `NRC-VAD`, `FANCat`, `Base 86`, `GRID-24`) :** Les anciens pipelines exploratoires externes (`extensions/lexicon/`, `archive/deprecated_synthetic_v2/`, `python/raw_db_consolidation/`, `Base 86 / Atlas D4`) ont été intégralement retirés du dépôt. La traçabilité et le retrait de ces corpus sont consignés dans [`DATA_PROVENANCE.md`](DATA_PROVENANCE.md).
 - **Satellite *in silico* Strate 1 ([`extensions/in_silico/`](extensions/in_silico/)) :**
   - Dépendances exactement épinglées (`==`) dans [`extensions/in_silico/pyproject.toml`](extensions/in_silico/pyproject.toml) et [`extensions/in_silico/requirements.txt`](extensions/in_silico/requirements.txt) avec lockfile reproductible [`extensions/in_silico/uv.lock`](extensions/in_silico/uv.lock) (standard FAIR4RS).
   - Expériences 1 à 3 : tests de cohérence numérique/générative interne *in silico* (`V3 = 0`) ; Expériences 4–5 DSM-5 / HiTOP isolées en quarantaine dans [`extensions/in_silico/exploratory_synthetic/`](extensions/in_silico/exploratory_synthetic/) (`SYNTHETIC EXPLORATORY ONLY — V3 = 0`).
@@ -98,7 +96,11 @@ lake env lean extensions/predictive_engine/PredictiveEngineCanonical.lean
 # 3. Suite unitaire du moteur prédictif Python exact (11 tests)
 python -m unittest discover -s python -v
 
-# 4. Gardes d'intégrité, métadonnées et contrat web déterministe
+# 4. Visualiseur canonique Tableau 1b 2D/3D (déterminisme & 4 tests unitaires)
+python scripts/build_tableau1b_viewer.py --check
+python -m unittest discover -s tests -v
+
+# 5. Gardes d'intégrité, métadonnées et contrat web déterministe
 python scripts/sync_metadata.py --check
 python scripts/export_site_payload.py --check
 python scripts/check_consistency.py --strict
@@ -112,11 +114,11 @@ python -m unittest scripts/test_check_consistency.py -v
 - **[`FORMAL_AUDIT_PACK.md`](FORMAL_AUDIT_PACK.md)** : Dossier d'audit exhaustif v3.0.0 (Top 8 piliers, 148 théorèmes substantiels / 169 exportés, 16 + 5 `PredictiveEngineCanonical`, sorties `#print axioms` brutes).
 - **[`DECISIONS_V3.md`](DECISIONS_V3.md)** : Verrouillage des 4 arbitrages architecturaux irréversibles de la refonte v3.0.0 (Options 1A, 2a, 3b et périmètre `Z ∈ [0, 5]`).
 - **[`VALIDATION.md`](VALIDATION.md)** : Synthèse globale de vérification formelle, logicielle et computationnelle v3.0.0.
-- **[`DATA_PROVENANCE.md`](DATA_PROVENANCE.md)** : Provenance FAIR4RS, licences d'origine et vérification SHA-256 des corpus tiers non redistribuables.
+- **[`DATA_PROVENANCE.md`](DATA_PROVENANCE.md)** : Traçabilité FAIR4RS et purge complète des corpus tiers antérieurs (`NRC-VAD`, `DIMA`, `FANCat`).
+- **[`exports/cartograffect_tableau1b_2d3d.html`](exports/cartograffect_tableau1b_2d3d.html)** : Visualiseur autonome Tableau 1b 2D/3D (`Z = 0..5`, 110 repères, zéro corpus tiers).
 - **[`docs/01-Article_Cartograffect.md`](docs/01-Article_Cartograffect.md)** : Manuscrit théorique de référence v3.0.0.
 - **[`docs/02-Inventaire_176.md`](docs/02-Inventaire_176.md)** : Annexe exploratoire combinatoire à 176 entrées (`Z = 0..7`, hors cœur normatif).
 - **[`docs/CONVERGENCE_MATRIX.md`](docs/CONVERGENCE_MATRIX.md)** : Matrice de gouvernance épistémique Strate 0 / Strate 1.
-- **[`extensions/lexicon/EPISTEMIC_STATUS.md`](extensions/lexicon/EPISTEMIC_STATUS.md)** & **[`extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md`](extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md)** : Charte Strate 1 lexicale et avertissement d'archive sur les tables TSV v2.1.0.
 - **[`extensions/in_silico/EPISTEMIC_STATUS.md`](extensions/in_silico/EPISTEMIC_STATUS.md)** : Charte Strate 1 des simulations Active Inference (`V3 = 0`).
 - **[`extensions/predictive_engine/EPISTEMIC_STATUS.md`](extensions/predictive_engine/EPISTEMIC_STATUS.md)** : Charte de l'extension formelle `PredictiveEngineCanonical.lean`.
 - **[`CHANGELOG.md`](CHANGELOG.md)** & **[`manifest.json`](manifest.json)** : Historique SemVer (`3.0.0`) et carte de traçabilité machine-lisible.
@@ -129,8 +131,8 @@ Copyright (C) 2025-2026 Manuel Cabelguen — Enregistrement de droit d'auteur au
 
 À compter de la version **3.0.0**, le dépôt applique une **séparation physique stricte par type de fichier**, sans aucune clause non commerciale (`NC`) dans le code source ni dans les artefacts v3.0.0 :
 
-- **Code source, scripts et preuves formelles (`Cartograffect/`, `Cartograffect.lean`, `python/`, `scripts/`, `extensions/` code & `.lean`) :** distribués **exclusivement** sous licence libre approuvée OSI **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** — voir [`LICENSE`](LICENSE).
-- **Textes, manuscrit (`docs/`), documentation et tables taxonomiques :** distribués sous **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)** (standard Nature / TOP / FAIR4RS) — voir [`LICENSE-CC-BY-4.0.md`](LICENSE-CC-BY-4.0.md) et [`NOTICE`](NOTICE).
+- **Code source, scripts et preuves formelles (`Cartograffect/`, `Cartograffect.lean`, `python/`, `scripts/`, `tests/`, `exports/cartograffect_tableau1b_2d3d.html`, `extensions/` code & `.lean`) :** distribués **exclusivement** sous licence libre approuvée OSI **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)** — voir [`LICENSE`](LICENSE).
+- **Textes, manuscrit (`docs/`), documentation et tables taxonomiques (`exports/tableau1b_v3.json`) :** distribués sous **Creative Commons Attribution 4.0 International (`CC-BY-4.0`)** (standard Nature / TOP / FAIR4RS) — voir [`LICENSE-CC-BY-4.0.md`](LICENSE-CC-BY-4.0.md) et [`NOTICE`](NOTICE).
 
 ---
 

@@ -334,46 +334,47 @@ def build_site_payload(root: Path) -> dict[str, Any]:
                 f"Déclaration IA incomplète dans docs/01-Article_Cartograffect.md (marqueur absent : {marker!r})."
             )
 
-    # 5. Strate 1 Extensions (délimitation épistémique stricte)
+    # 5. Visualiseur Tableau 1b & Strate 1 Extensions (délimitation épistémique stricte)
+    t1b_manifest = manifest.get("tableau_1b_explorer", {})
+    t1b_html = str(t1b_manifest.get("html_path", "exports/cartograffect_tableau1b_2d3d.html"))
+    t1b_json = str(t1b_manifest.get("json_path", "exports/tableau1b_v3.json"))
+    t1b_builder = str(t1b_manifest.get("builder_script", "scripts/build_tableau1b_viewer.py"))
+    if not (resolved / t1b_html).is_file():
+        raise FileNotFoundError(f"Visualiseur Tableau 1b manquant : {t1b_html}")
+    if not (resolved / t1b_json).is_file():
+        raise FileNotFoundError(f"Données Tableau 1b manquantes : {t1b_json}")
+    t1b_data = _load_json(resolved / t1b_json, t1b_json)
+    if int(t1b_data.get("total_landmarks", 0)) != 110 or int(t1b_data.get("subsectors_count", 0)) != 17:
+        raise ValueError(
+            f"Invariants Tableau 1b invalides dans {t1b_json} : "
+            f"total_landmarks={t1b_data.get('total_landmarks')}, subsectors={t1b_data.get('subsectors_count')}"
+        )
+
+    tableau_1b_explorer = {
+        "status": str(t1b_manifest.get("status", "canonical_interactive_visualizer_v3")),
+        "html_path": t1b_html,
+        "json_path": t1b_json,
+        "builder_script": t1b_builder,
+        "states_count": int(t1b_data["total_landmarks"]),
+        "subsectors_count": int(t1b_data["subsectors_count"]),
+        "conjugate_pairs_count": int(t1b_data.get("conjugate_pairs_count", 8)),
+        "strata_range": str(t1b_manifest.get("strata_range", "Z in {0..5}")),
+        "third_party_corpora": list(t1b_data.get("third_party_corpora", [])),
+    }
+
     s1 = manifest.get("strate_1_extensions", {})
-    lex_ext = s1.get("lexicon", {})
     insilico_ext = s1.get("in_silico", {})
-    lex_status_file = str(lex_ext.get("epistemic_status_file", "extensions/lexicon/EPISTEMIC_STATUS.md"))
     insilico_status_file = str(
         insilico_ext.get("epistemic_status_file", "extensions/in_silico/EPISTEMIC_STATUS.md")
     )
-    archive_warning_file = str(
-        lex_ext.get("archive_warning_file", "extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md")
-    )
-    if not (resolved / lex_status_file).is_file():
-        raise FileNotFoundError(f"Charte Strate 1 manquante : {lex_status_file}")
     if not (resolved / insilico_status_file).is_file():
         raise FileNotFoundError(f"Charte Strate 1 manquante : {insilico_status_file}")
-    if not (resolved / archive_warning_file).is_file():
-        raise FileNotFoundError(f"Avertissement archive v2 manquant : {archive_warning_file}")
 
     predictions_tested = [str(p) for p in insilico_ext.get("predictions_tested", [])]
     experiments = list(insilico_ext.get("experiments", []))
     quarantined_experiments = list(insilico_ext.get("quarantined_synthetic_experiments", []))
 
     strate_1_extensions = {
-        "lexicon": {
-            "path": str(lex_ext.get("path", "extensions/lexicon")),
-            "status": str(lex_ext.get("status", "exploratory_subordinate")),
-            "epistemic_status_file": lex_status_file,
-            "archive_warning_file": archive_warning_file,
-            "data_provenance_file": str(lex_ext.get("data_provenance_file", "DATA_PROVENANCE.md")),
-            "theorems_verified": int(lex_ext.get("theorems_verified", 10)),
-            "sorry_count": int(lex_ext.get("sorry_count", 0)),
-            "lean_challenges_count": len(lex_ext.get("lean_challenges", [])),
-            "summary": (
-                "Audit lexical et géométrique exploratoire de Strate 1 "
-                "(3 modules actifs dans extensions/lexicon/lean/, 10/10 théorèmes géométriques Lean 4, "
-                "0 sorry, 0 constante statistique Python codée en dur ; banc GEW 3.0 / Plutchik sans "
-                "surcharges manuelles avec H2 et H4 rapportées comme non corroborées ; tables TSV v2.1.0 "
-                "signalées comme archive historique sous ancien axe Y hybride)."
-            ),
-        },
         "in_silico": {
             "path": str(insilico_ext.get("path", "extensions/in_silico")),
             "status": str(insilico_ext.get("status", "exploratory_subordinate")),
@@ -472,6 +473,7 @@ def build_site_payload(root: Path) -> dict[str, Any]:
                 "sha256": actual_sha256,
             }
         },
+        "tableau_1b_explorer": tableau_1b_explorer,
         "strate_1_extensions": strate_1_extensions,
         "ai_disclosure": {
             "author_ownership": (

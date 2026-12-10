@@ -119,26 +119,20 @@
       "strata_range": "Z in {0, ..., 7}"
     }
   },
+  "tableau_1b_explorer": {
+    "status": "canonical_interactive_visualizer_v3",
+    "html_path": "exports/cartograffect_tableau1b_2d3d.html",
+    "json_path": "exports/tableau1b_v3.json",
+    "builder_script": "scripts/build_tableau1b_viewer.py",
+    "tests_path": "tests/test_tableau1b_viewer.py",
+    "source_manuscript": "docs/01-Article_Cartograffect.md",
+    "states_count": 110,
+    "subsectors_count": 17,
+    "conjugate_pairs_count": 8,
+    "strata_range": "Z in {0..5}",
+    "third_party_corpora": []
+  },
   "strate_1_extensions": {
-    "lexicon": {
-      "path": "extensions/lexicon",
-      "epistemic_status_file": "extensions/lexicon/EPISTEMIC_STATUS.md",
-      "archive_warning_file": "extensions/lexicon/ARCHIVE_V2_HYBRID_Y_WARNING.md",
-      "data_provenance_file": "DATA_PROVENANCE.md",
-      "status": "exploratory_subordinate",
-      "canonical_reference": "Cartograffect/Lexicon176.lean",
-      "theorems_verified": 10,
-      "sorry_count": 0,
-      "lean_challenges": [
-        "extensions/lexicon/lean/EmotionWheelsChallenge.lean",
-        "extensions/lexicon/lean/PolarityAntipodal3D.lean",
-        "extensions/lexicon/lean/AuditGeometricLexicalPlacement.lean"
-      ],
-      "key_scripts": [
-        "extensions/lexicon/01_build_ref176.py",
-        "extensions/lexicon/src/validate_emotion_wheels.py"
-      ]
-    },
     "in_silico": {
       "path": "extensions/in_silico",
       "epistemic_status_file": "extensions/in_silico/EPISTEMIC_STATUS.md",
