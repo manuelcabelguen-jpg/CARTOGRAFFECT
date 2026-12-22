@@ -60,6 +60,7 @@ from scripts.build_base86_viewer_html import (  # noqa: E402
 )
 
 WIN_PATH_RE = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:[/\\]")
+USER_LEAK_TOKEN = "dr" + "cab"
 RADIAL_TOKENS = ("A_ring", "beta_EI", "ei_regime")
 
 
@@ -262,7 +263,7 @@ def test_determinism_xlsx_hygiene_and_fair4rs_skip(
     ):
         txt = p.read_text(encoding="utf-8")
         assert not WIN_PATH_RE.search(txt), f"Chemin Windows détecté dans {p}"
-        assert "drcab" not in txt.lower(), f"Identifiant utilisateur détecté dans {p}"
+        assert USER_LEAK_TOKEN not in txt.lower(), f"Identifiant utilisateur détecté dans {p}"
         for tok in RADIAL_TOKENS:
             assert tok not in txt, f"Jeton radial obsolète {tok} dans {p}"
 

@@ -46,6 +46,7 @@ from scripts.build_base86_viewer_html import (  # noqa: E402
 from scripts.decouple_antagonism_base86 import antagonist_point  # noqa: E402
 
 WIN_PATH_RE = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:[/\\]")
+USER_LEAK_TOKEN = "dr" + "cab"
 RADIAL_TOKENS = ("A_ring", "beta_EI", "ei_regime")
 
 
@@ -100,7 +101,7 @@ def test_audit_csv_completeness_and_quotas() -> None:
             }
             assert r["terme_A_k1"] and r["terme_B_k1"]
     assert not WIN_PATH_RE.search(txt)
-    assert "drcab" not in txt.lower()
+    assert USER_LEAK_TOKEN not in txt.lower()
     for tok in RADIAL_TOKENS:
         assert tok not in txt
 

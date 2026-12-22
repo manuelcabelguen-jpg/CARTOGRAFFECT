@@ -32,6 +32,9 @@ from dyadic_sub_anchors import (  # noqa: E402
     classify_lexical_audit_flag,
 )
 
+USER_LEAK_TOKEN = "dr" + "cab"
+LOCAL_LEAK_RE = re.compile(r"[A-Za-z]:[/\\]|" + USER_LEAK_TOKEN)
+
 
 def test_audit_reports_exist_and_cover_all_z3_z4_z5_pairs() -> None:
     assert DEFAULT_OUT_MD.is_file()
@@ -123,5 +126,5 @@ def test_bijection_zero_duplicates_and_strict_non_destructive_determinism(tmp_pa
     assert "Orbite Z3_LAT_1_3" in md_text
     assert "ne constitue pas un instrument diagnostique" in md_text
     assert "Accommodation" not in md_text
-    assert not re.search(r"[A-Za-z]:[/\\]|drcab", md_text)
-    assert not re.search(r"[A-Za-z]:[/\\]|drcab", js1.read_text(encoding="utf-8"))
+    assert not LOCAL_LEAK_RE.search(md_text)
+    assert not LOCAL_LEAK_RE.search(js1.read_text(encoding="utf-8"))

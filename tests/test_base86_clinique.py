@@ -71,6 +71,7 @@ from scripts.repatriate_z67_base86 import (  # noqa: E402
 BASSINS_JSON_PATH = DEFAULT_EXPORTS_DIR / "cartograffect_bassins_86.json"
 SEARCH_INDEX_JSON_PATH = DEFAULT_EXPORTS_DIR / "search_index_86.json"
 BILAN_A4_JSON_PATH = REPO_ROOT / "reports" / "bilan_micro_passe_a4.json"
+USER_LEAK_TOKEN = "dr" + "cab"
 
 
 def _read_sheet_dicts(wb: openpyxl.Workbook, sheet_name: str) -> tuple[list[str], list[dict[str, Any]]]:
@@ -637,7 +638,7 @@ def test_no_radial_ie_artifacts_or_fields(workbook: openpyxl.Workbook) -> None:
     assert viewer_path.is_file(), f"Visualiseur HTML manquant : {viewer_path}"
     viewer_txt = viewer_path.read_text(encoding="utf-8")
     assert not re.search(r"(?<![A-Za-z0-9_])[A-Za-z]:[/\\]", viewer_txt), "Chemin local Windows détecté dans le viewer"
-    assert "drcab" not in viewer_txt.lower(), "Identifiant local détecté dans le viewer"
+    assert USER_LEAK_TOKEN not in viewer_txt.lower(), "Identifiant local détecté dans le viewer"
     for forbidden_tok in (
         "A_ring",
         "beta_EI",
@@ -746,7 +747,7 @@ def test_audit_symetrie_parallele_vs_central_determinism(tmp_path: Path) -> None
     for p in (ref_json, ref_md):
         txt = p.read_text(encoding="utf-8")
         assert not win_path_re.search(txt), f"Chemin local détecté dans {p.name}"
-        assert "drcab" not in txt.lower(), f"Identifiant local détecté dans {p.name}"
+        assert USER_LEAK_TOKEN not in txt.lower(), f"Identifiant local détecté dans {p.name}"
 
     assert build_parallel_vs_central_audit(
         bassins_json=tmp_path / "absent.json",
@@ -783,7 +784,7 @@ def test_antonym_catalog_a5_coverage_and_determinism(tmp_path: Path) -> None:
         assert hashlib.sha256(ref_p.read_bytes()).hexdigest() == res1["hashes"][h_key]
         txt = ref_p.read_text(encoding="utf-8")
         assert not re.search(r"(?<![A-Za-z0-9_])[A-Za-z]:[/\\]", txt), f"Chemin local détecté dans {ref_p.name}"
-        assert "drcab" not in txt.lower(), f"Identifiant local détecté dans {ref_p.name}"
+        assert USER_LEAK_TOKEN not in txt.lower(), f"Identifiant local détecté dans {ref_p.name}"
 
     payload = json.loads(DEFAULT_A5_JSON_OUT.read_text(encoding="utf-8"))
     summary = payload["resume"]

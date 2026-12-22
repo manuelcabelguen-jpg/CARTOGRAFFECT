@@ -53,6 +53,7 @@ from scripts.simulate_normothymie_profiles import (  # noqa: E402
 )
 
 WIN_PATH_RE = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:[/\\]")
+USER_LEAK_TOKEN = "dr" + "cab"
 RADIAL_TOKENS = ("A_ring", "beta_EI", "ei_regime")
 ESM_TEMPLATE_PATH = REPO_ROOT / "data" / "templates" / "esm_normothymie_template.csv"
 ESM_PROTOCOL_PATH = REPO_ROOT / "docs" / "protocole_esm_base86.md"
@@ -330,7 +331,7 @@ def test_deliverables_hygiene_and_non_diagnostic_governance(
     for p in (DEFAULT_OUT_MD, DEFAULT_OUT_JSON, ESM_TEMPLATE_PATH, ESM_PROTOCOL_PATH):
         txt = p.read_text(encoding="utf-8")
         assert not WIN_PATH_RE.search(txt), f"Chemin Windows détecté dans {p}"
-        assert "drcab" not in txt.lower(), f"Identifiant utilisateur détecté dans {p}"
+        assert USER_LEAK_TOKEN not in txt.lower(), f"Identifiant utilisateur détecté dans {p}"
         for tok in RADIAL_TOKENS:
             assert tok not in txt, f"Jeton radial obsolète {tok} dans {p}"
 
