@@ -1989,6 +1989,168 @@ def secteur_dominant_xy(x: int, y: int) -> Optional[str]:
 # 7. DÉMONSTRATION ET VÉRIFICATION EXÉCUTABLE
 # =============================================================================
 
+# =============================================================================
+# 7. CINÉTIQUE BI-ÉCHELLE ALLOSTATIQUE — OPTION A2-β (v3.1.0)
+#    Miroir entier exact de `Cartograffect/AllostaticKinetics.lean`
+# =============================================================================
+
+
+@dataclass(frozen=True)
+class ParametresCinetiqueAllostatique:
+    """
+    Paramètres entiers exacts de la cinétique allostatique bi-échelle Option A2-β
+    (miroir exact de `AllostaticKineticsParams` dans `Cartograffect/AllostaticKinetics.lean`).
+    """
+    half_scale: int = 500
+    lambda_l: int = 800
+    m_max: int = 1000
+    eta_rec: int = 100
+    w_xy: int = 1
+    w_z: int = 2
+    w_charge: int = 1
+
+    def __post_init__(self) -> None:
+        if self.half_scale <= 0:
+            raise ValueError(f"half_scale doit être > 0 (reçu : {self.half_scale}).")
+        s = 2 * self.half_scale
+        if not (0 < self.lambda_l < s):
+            raise ValueError(f"lambda_l doit vérifier 0 < lambda_l < {s} (reçu : {self.lambda_l}).")
+        for nom in ("m_max", "eta_rec", "w_xy", "w_z", "w_charge"):
+            val = getattr(self, nom)
+            if val <= 0:
+                raise ValueError(f"{nom} doit être > 0 (reçu : {val}).")
+
+    @property
+    def echelle_s(self) -> int:
+        return 2 * self.half_scale
+
+    @property
+    def borne_charge_allostatique(self) -> int:
+        """Borne supérieure exacte L_max = floor(S * M_max / (S - lambda_l))."""
+        s = self.echelle_s
+        return (s * self.m_max) // (s - self.lambda_l)
+
+
+@dataclass(frozen=True)
+class EtatCinetiqueAllostatique:
+    """État cinétique couplant `(X, Y, Z)` aux observables `(M_t aiguë, L_t cumulée)`."""
+    coord_noyau: Tuple[int, int, int] = (0, 0, 0)
+    couplage_ac: Tuple[int, int] = (0, 0)
+    mobilisation_aigue: int = 0
+    charge_allostatique_cumulee: int = 0
+
+
+class CinetiqueAllostatique:
+    """
+    Moteur cinétique entier exact Option A2-β (`M_t` aiguë + `L_t` charge cumulée),
+    strictement découplé du placement `(X, Y, Z)` et isomorphe à `Cartograffect/AllostaticKinetics.lean`.
+    """
+
+    def __init__(self, params: Optional[ParametresCinetiqueAllostatique] = None) -> None:
+        self.params: ParametresCinetiqueAllostatique = params or ParametresCinetiqueAllostatique()
+
+    @staticmethod
+    def distance_l1(p: Tuple[int, int, int], q: Tuple[int, int, int]) -> int:
+        return abs(q[0] - p[0]) + abs(q[1] - p[1])
+
+    @staticmethod
+    def saut_vertical(p: Tuple[int, int, int], q: Tuple[int, int, int]) -> int:
+        return abs(q[2] - p[2])
+
+    @staticmethod
+    def nombre_charges(ac: Tuple[int, int]) -> int:
+        _valider_modalites(*ac)
+        return (1 if ac[0] == -1 else 0) + (1 if ac[1] == -1 else 0)
+
+    @staticmethod
+    def est_veille(p: Tuple[int, int, int]) -> bool:
+        return p == (0, 0, 0)
+
+    def vitesse_transition(self, p: Tuple[int, int, int], q: Tuple[int, int, int]) -> int:
+        k = self.params
+        return k.w_xy * self.distance_l1(p, q) + k.w_z * self.saut_vertical(p, q)
+
+    def mobilisation_aigue(
+        self,
+        p_prec: Tuple[int, int, int],
+        p_cour: Tuple[int, int, int],
+        ac_cour: Tuple[int, int],
+        pi_eps: int,
+    ) -> int:
+        if pi_eps < 0:
+            raise ValueError(f"pi_eps doit être >= 0 (reçu : {pi_eps}).")
+        k = self.params
+        return pi_eps * (self.vitesse_transition(p_prec, p_cour) + k.w_charge * self.nombre_charges(ac_cour))
+
+    def bonus_recuperation(
+        self,
+        p_cour: Tuple[int, int, int],
+        ac_prec: Tuple[int, int],
+        ac_cour: Tuple[int, int],
+    ) -> int:
+        if self.est_veille(p_cour) or compter_resolutions_actives(ac_prec, ac_cour) > 0:
+            return self.params.eta_rec
+        return 0
+
+    def prochaine_charge_allostatique(
+        self,
+        charge: int,
+        p_prec: Tuple[int, int, int],
+        p_cour: Tuple[int, int, int],
+        ac_prec: Tuple[int, int],
+        ac_cour: Tuple[int, int],
+        pi_eps: int,
+    ) -> int:
+        if charge < 0:
+            raise ValueError(f"charge doit être >= 0 (reçu : {charge}).")
+        k = self.params
+        m_cap = min(self.mobilisation_aigue(p_prec, p_cour, ac_cour, pi_eps), k.m_max)
+        bonus = self.bonus_recuperation(p_cour, ac_prec, ac_cour)
+        return max(0, (k.lambda_l * charge) // k.echelle_s + m_cap - bonus)
+
+    def pas_cinetique(
+        self,
+        etat: EtatCinetiqueAllostatique,
+        coord_suiv: Tuple[int, int, int],
+        ac_suiv: Tuple[int, int],
+        pi_eps: int,
+    ) -> EtatCinetiqueAllostatique:
+        if not est_valide_noyau_affectif(*coord_suiv):
+            raise ValueError(f"Coordonnée invalide pour le Noyau affectif : {coord_suiv}.")
+        m_next = self.mobilisation_aigue(etat.coord_noyau, coord_suiv, ac_suiv, pi_eps)
+        l_next = self.prochaine_charge_allostatique(
+            etat.charge_allostatique_cumulee,
+            etat.coord_noyau,
+            coord_suiv,
+            etat.couplage_ac,
+            ac_suiv,
+            pi_eps,
+        )
+        return EtatCinetiqueAllostatique(
+            coord_noyau=coord_suiv,
+            couplage_ac=ac_suiv,
+            mobilisation_aigue=m_next,
+            charge_allostatique_cumulee=l_next,
+        )
+
+    def pas_recuperation_veille(self, charge: int) -> int:
+        return self.prochaine_charge_allostatique(
+            charge, (0, 0, 0), (0, 0, 0), (0, 0), (0, 0), 0
+        )
+
+    def simuler_trajectoire(
+        self,
+        etat_initial: EtatCinetiqueAllostatique,
+        etapes: Sequence[Tuple[Tuple[int, int, int], Tuple[int, int], int]],
+    ) -> List[EtatCinetiqueAllostatique]:
+        historique: List[EtatCinetiqueAllostatique] = []
+        etat = etat_initial
+        for coord_suiv, ac_suiv, pi_eps in etapes:
+            etat = self.pas_cinetique(etat, coord_suiv, ac_suiv, pi_eps)
+            historique.append(etat)
+        return historique
+
+
 if __name__ == "__main__":
     print("=== 1. RÉGIME CANONIQUE LIBRE (epsilon = 0, tau(s) = V(s)/p) ===")
     moteur_libre = MoteurPredictifCartograffect(ParametresMoteur.canonique_libre(0.8), seed=42)
