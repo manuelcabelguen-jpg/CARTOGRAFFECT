@@ -47,8 +47,8 @@ Formalise et certifie :
    décroissance stricte `V(dst) < V(src)` sur toute transition non triviale de résolution active
    (`ε = 0, χ = 0, δ = 0`) et séparation signée exacte sur `ℤ` d'avec l'extinction passive ;
 4. **Ponts v3.0 vers `RollsContingency` et `TaxonomicState` (Options 1A & 4)** :
-   contingences de Rolls (`Rew±/Pun±`) bornées exclusivement à `Z = 2` (sans relèvement en `Z ≥ 3`) et indépendance du
-   canal autonome `A ≥ 0` (`autonomousActivation`).
+   contingences de Rolls (`Rew±/Pun±`) bornées exclusivement à `Z = 2` (sans relèvement en `Z ≥ 3`) et invariance vis-à-vis de
+   la mobilisation allostatique transversale (`allostaticMobilization`).
 -/
 
 /-!
@@ -734,8 +734,8 @@ theorem canonical_project_z2_contingency_bound
     exact hne2
 
 /-- Toute projection d'un domaine attentionnel produit un état taxonomique terminal valide,
-    strictement disjoint du `Point de Veille` (`stratum ≠ .z0_pointDeVeille`), indépendant du canal
-    autonome `a : Nat` (`A ≥ 0`, Option 1A), et rattaché aux régimes discrets normatifs `0..5` ssi `d.z ≤ 5`. -/
+    strictement disjoint du `Point de Veille` (`stratum ≠ .z0_pointDeVeille`), invariant vis-à-vis de la
+    mobilisation allostatique transversale `a : Nat` (Option 1A), et rattaché aux régimes discrets normatifs `0..5` ssi `d.z ≤ 5`. -/
 theorem canonical_attentional_domain_to_taxonomy_coherent
     (d : AttentionalPossibilityDomain) (piA piC a : Nat) :
     let st : CoreAffectState := ⟨projectAttentionalDomain d piA piC, projectAttentionalDomain_valid d piA piC⟩
@@ -744,7 +744,7 @@ theorem canonical_attentional_domain_to_taxonomy_coherent
     let ap := ts.matrix.antagonist.point
     isValidCoreAffect cp ∧
     isValidCoreAffect ap ∧
-    ts.matrix.autonomousActivation = a ∧
+    ts.matrix.allostaticMobilization = a ∧
     ts.stratum ≠ .z0_pointDeVeille ∧
     (d.z ≤ 5 ↔ ts.stratum ≠ .zExploratoryExtension d.z) ∧
     ts.subsector.toTaxonomicGroup = ts.group ∧

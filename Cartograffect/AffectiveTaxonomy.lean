@@ -102,37 +102,37 @@ def classifyTaxonomicGroup (p : CoreAffectPoint) : TaxonomicGroup :=
   else
     if p.y > 0 then .diagonalAgenticConfront else .diagonalSynergyNeg
 
--- Source : DECISIONS_V3 (Option 1A — Symétrie sémantique totale sur Y− et canal autonome indépendant A ≥ 0)
+-- Source : DECISIONS_V3 (Option 1A — Symétrie sémantique totale sur Y− et mobilisation allostatique transversale)
 /--
 Les 17 sous-secteurs fonctionnels affinant la partition de `(X, Y)` en croisant la dominance
 d'axe (`|Y| > |X|` vs `|X| > |Y|`) et la polarité de chaque coordonnée conformément à l'Option 1A :
 - `(X < 0, Y > 0)` est restreint à l'affrontement agentique (`diagonalAgenticConfront`,
   `lateralAgenticConfront`, `lateralActiveContest` : Colère, Frustration, Hostilité, Révolte) ;
 - les états aversifs à faible contrôle perçu (`Angoisse`, `Terreur`, `Horreur`, `Détresse`)
-  résident en `(X < 0, Y < 0)` avec activation autonome `A` élevée (`lateralAversiveDistress`, `lateralEpistemicClosure`) ;
+  résident en `(X < 0, Y < 0)` à forte mobilisation allostatique (`lateralAversiveDistress`, `lateralEpistemicClosure`) ;
 - `(X > 0, Y < 0)` code exclusivement l'accommodation / contrôle secondaire face à une limite
   objective d'action (`diagonalAccommodation`, `lateralSecondaryAccomm`, `lateralReceptiveAccomm` :
   Calme, Acceptation, Lâcher-prise), tandis que la sécurité/maîtrise apaisée
-  (`Sécurité`, `Plénitude`, `Sérénité` hors limite d'action) réside en `Y ≥ 0` avec `A` bas.
+  (`Sécurité`, `Plénitude`, `Sérénité` hors limite d'action) réside en `Y ≥ 0` à faible mobilisation allostatique.
 -/
 inductive FunctionalSubsector where
   | centralOperator         -- X = 0, Y = 0 (Opérateurs centraux de suspens)
   | axialControlPos         -- X = 0, Y > 0 (Contrôle positif pur ; Z=2 : Joie)
   | axialControlNeg         -- X = 0, Y < 0 (Contrôle négatif pur ; Z=2 : Tristesse)
-  | axialExpectationPos     -- X > 0, Y = 0 (Attente positive pure ; Z=2 : Courage, Sécurité/Sérénité apaisée à A bas)
+  | axialExpectationPos     -- X > 0, Y = 0 (Attente positive pure ; Z=2 : Courage, Sécurité/Sérénité apaisée à faible mob.)
   | axialExpectationNeg     -- X < 0, Y = 0 (Attente négative pure ; Z=2 : Peur)
   | diagonalSynergyPos      -- X = Y > 0 (Z=2 : Désir, maîtrise instrumentale)
   | diagonalSynergyNeg      -- X = Y < 0 (Z=2 : Dégoût, rejet aversif à faible contrôle)
   | diagonalAgenticConfront -- X = -Y < 0 (Z=2 : Colère, Frustration — affrontement agentique équilibré)
   | diagonalAccommodation   -- X = -Y > 0 (Z=2 : Calme, Acceptation — accommodation face à une limite d'action)
-  | lateralApproachSynergy  -- Y > |X|, X > 0 (Engagement instrumental favorable ; Plénitude/Sécurité active à A bas)
+  | lateralApproachSynergy  -- Y > |X|, X > 0 (Engagement instrumental favorable ; Plénitude/Sécurité active à faible mob.)
   | lateralAgenticConfront  -- Y > |X|, X < 0 (Affrontement agentique à contrôle dominant : Hostilité, Révolte)
   | lateralSecondaryAccomm  -- Y < -|X|, X > 0 (Accommodation / contrôle secondaire à limite d'action dominante : Lâcher-prise)
-  | lateralAversiveDistress -- Y < -|X|, X < 0 (Faible contrôle aversif : Angoisse/Terreur/Horreur/Détresse [A haut], Désespoir/Résignation [A bas])
-  | lateralEpistemicMastery -- X > |Y|, Y > 0 (Ouverture épistémique maîtrisée : Aplomb, Fierté, Sérénité maîtrisée à A bas)
+  | lateralAversiveDistress -- Y < -|X|, X < 0 (Faible contrôle aversif : Angoisse/Terreur/Horreur/Détresse [mob. forte], Désespoir/Résignation [mob. faible])
+  | lateralEpistemicMastery -- X > |Y|, Y > 0 (Ouverture épistémique maîtrisée : Aplomb, Fierté, Sérénité maîtrisée à faible mob.)
   | lateralReceptiveAccomm  -- X > |Y|, Y < 0 (Accommodation réceptive face à une limite d'action : Admiration, Consentement)
   | lateralActiveContest    -- X < -|Y|, Y > 0 (Menace épistémique sous maintien d'action : Contestation, Rancœur active)
-  | lateralEpistemicClosure -- X < -|Y|, Y < 0 (Fermeture épistémique à faible contrôle : Effroi/Sidération [A haut], Méfiance repliée [A bas])
+  | lateralEpistemicClosure -- X < -|Y|, Y < 0 (Fermeture épistémique à faible contrôle : Effroi/Sidération [mob. forte], Méfiance repliée [mob. faible])
   deriving DecidableEq, Repr, Inhabited
 
 /-- Classification fonctionnelle fine de toute coordonnée `(X, Y)`. -/
@@ -467,7 +467,7 @@ theorem classifySubsector_determines_valence (x y : Int) :
 
 /--
 Entrée terminale de la Taxonomie affective (`TaxonomicState`), intégrant l'état de la
-Matrice affective (`AffectiveMatrixState` muni du canal autonome `autonomousActivation`),
+Matrice affective (`AffectiveMatrixState` muni de l'amplitude transversale `allostaticMobilization`),
 son régime discret de strate (`TaxonomicStratum`), sa typologie géométrique (`GeometryType`),
 son groupe fonctionnel d'orientation (`TaxonomicGroup`), son sous-secteur fonctionnel
 (`FunctionalSubsector`), ainsi que ceux de son antagoniste régulateur statique.
@@ -499,11 +499,11 @@ instance : Inhabited TaxonomicState where
 
 /--
 Pipeline fonctionnel complet de bout en bout (`PredictiveEngine` → `CoreAffect` →
-`AffectiveMatrix` → `AffectiveTaxonomy`), transmettant le canal d'activation autonome
-`s.autonomousActivation` (`A ≥ 0`) indépendamment de la projection `(X, Y, Z)` (Option 1A).
+`AffectiveMatrix` → `AffectiveTaxonomy`), transmettant l'amplitude de mobilisation allostatique
+`s.allostaticMobilization` indépendamment de la projection `(X, Y, Z)` (Option 1A).
 -/
 def runCartograffectPipeline (s : PredictiveEngineState) : TaxonomicState :=
-  evaluateTaxonomy (evaluateMatrix (evaluateCoreAffect s) s.autonomousActivation)
+  evaluateTaxonomy (evaluateMatrix (evaluateCoreAffect s) s.allostaticMobilization)
 
 /--
 Prédicat de cohérence intégrale d'un état taxonomique `ts` vis-à-vis d'un état initial `s`
@@ -512,8 +512,8 @@ du Moteur prédictif (Option 1A) :
 2. Son antagoniste statique est `antagonistPoint`, respecte `isValidCoreAffect`, appartient à la
    même strate `Z` et conserve le rayon `|X| + |Y|`.
 3. Les pôles vécus, le régime d'interaction, la valence, la strate, la géométrie et les
-   sous-secteurs sont exactement transduits, tandis que le canal d'activation autonome
-   `ts.matrix.autonomousActivation` reproduit `s.autonomousActivation` indépendamment de `(X, Y)`.
+   sous-secteurs sont exactement transduits, tandis que l'amplitude de mobilisation transversale
+   `ts.matrix.allostaticMobilization` reproduit `s.allostaticMobilization` indépendamment de `(X, Y)`.
 4. Le groupe d'orientation de la position et celui de son antagoniste satisfont de manière
    unique le prédicat de partition `matchesTaxonomicGroup`.
 -/
@@ -528,7 +528,7 @@ def isCoherentTerminalState (s : PredictiveEngineState) (ts : TaxonomicState) : 
   ts.matrix.controlPole = transduceControl ts.matrix.core.point.y ∧
   ts.matrix.energyRegime = computeEnergyRegime ts.matrix.core.point.x ts.matrix.core.point.y ∧
   ts.matrix.valence = computeHedonicPolarity ts.matrix.core.point.x ts.matrix.core.point.y ∧
-  ts.matrix.autonomousActivation = s.autonomousActivation ∧
+  ts.matrix.allostaticMobilization = s.allostaticMobilization ∧
   ts.stratum = classifyStratum ts.matrix.core.point.z ∧
   ts.geometry = ts.matrix.core.point.classifyGeometry ∧
   ts.subsector = classifySubsector ts.matrix.core.point.x ts.matrix.core.point.y ∧
@@ -541,7 +541,7 @@ def isCoherentTerminalState (s : PredictiveEngineState) (ts : TaxonomicState) : 
 THÉORÈME MAÎTRE (`end_to_end_coherence`) :
 Tout état initial du Moteur prédictif (`s : PredictiveEngineState`) traverse de manière
 déterministe le Noyau affectif et la Matrice affective pour aboutir à un unique état
-terminal cohérent dans `TaxonomicState`, découplant strictement le canal autonome `A ≥ 0`
+terminal cohérent dans `TaxonomicState`, dissociant strictement la mobilisation allostatique transversale
 des coordonnées `(X, Y)` tout en certifiant les invariants géométriques et antagonistes.
 -/
 theorem end_to_end_coherence (s : PredictiveEngineState) :
@@ -551,7 +551,7 @@ theorem end_to_end_coherence (s : PredictiveEngineState) :
   refine ⟨runCartograffectPipeline s, ?_, ?_⟩
   · refine ⟨rfl, ?_, rfl, ?_, ?_, ?_, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, ?_, ?_, ?_⟩
     · exact (evaluateCoreAffect s).h_valid
-    · exact (evaluateMatrix (evaluateCoreAffect s) s.autonomousActivation).antagonist.h_valid
+    · exact (evaluateMatrix (evaluateCoreAffect s) s.allostaticMobilization).antagonist.h_valid
     · exact antagonistPoint_preserves_z (projectToCoreAffect s)
     · exact antagonistPoint_preserves_displacementSum (projectToCoreAffect s)
     · exact classifyTaxonomicGroup_correct (projectToCoreAffect s)
@@ -574,13 +574,13 @@ theorem end_to_end_coherence (s : PredictiveEngineState) :
 
 /--
 Réalisation conjointe découplée de toute position géométriquement valide `p` et de tout
-niveau d'activation autonome `a : Nat` (`A ≥ 0`) dans le pipeline complet (Option 1A).
+amplitude `a : Nat` de mobilisation allostatique transversale dans le pipeline complet (Option 1A).
 -/
-theorem pipeline_decouples_point_and_activation (p : CoreAffectPoint) (a : Nat)
+theorem pipeline_dissociates_point_and_mobilization (p : CoreAffectPoint) (a : Nat)
     (h : isValidCoreAffect p) :
     ∃ s : PredictiveEngineState,
       (runCartograffectPipeline s).matrix.core.point = p ∧
-      (runCartograffectPipeline s).matrix.autonomousActivation = a := by
+      (runCartograffectPipeline s).matrix.allostaticMobilization = a := by
   have hsurj := projectToCoreAffect_surjective p h a
   exact ⟨witnessEngineForPoint p a, hsurj.1, hsurj.2⟩
 

@@ -78,7 +78,7 @@ alias compté en double (`lateral_reachable` et `all176Entries_reachable_by_engi
 #print axioms deployCouplingWithPrecision_budget_conservation
 #print axioms dual_engaged_yields_diagonal_z2_precision
 #print axioms symmetric_precision_never_lateral
-#print axioms projectToCoreAffect_independent_of_activation
+#print axioms projectToCoreAffect_invariant_under_mobilization
 #print axioms projectToCoreAffect_surjective
 #print axioms engineStep_canonical_trajectory
 #print axioms engineStep_surprise_to_crown
@@ -113,7 +113,7 @@ alias compté en double (`lateral_reachable` et `all176Entries_reachable_by_engi
 #print axioms transferUnitXtoY_preserves_sum
 #print axioms transferUnitYtoX_preserves_sum
 #print axioms antagonistPoint_inverts_hedonic_polarity
-#print axioms autonomousActivation_decoupled_from_core
+#print axioms allostaticMobilization_decoupled_from_core
 #print axioms evaluateMatrix_core_antagonist_independent
 #print axioms mapping_independent_antagonist_invariants
 
@@ -133,7 +133,7 @@ alias compté en double (`lateral_reachable` et `all176Entries_reachable_by_engi
 #print axioms matchesSubsector_toHedonicPolarity
 #print axioms classifySubsector_determines_valence
 #print axioms end_to_end_coherence
-#print axioms pipeline_decouples_point_and_activation
+#print axioms pipeline_dissociates_point_and_mobilization
 
 -- 5. Module `Cartograffect.AffectiveDynamics` (13 théorèmes exportés)
 #print axioms isValidCoreAffectB_iff
@@ -232,18 +232,18 @@ alias compté en double (`lateral_reachable` et `all176Entries_reachable_by_engi
 #eval (runCartograffectPipeline default).stratum
 #eval (runCartograffectPipeline default).group
 
-/-- 2. Évaluation d'un écart saillant sous le seuil attentionnel avec canal autonome A = 7 : Surprise (0, 0, 1) -/
+/-- 2. Évaluation d'un écart saillant sous le seuil attentionnel à mobilisation allostatique élevée (7) : Surprise (0, 0, 1) -/
 def sampleSurpriseEngine : PredictiveEngineState := {
   discrepancy          := { magnitude := 5, sensoryThreshold := 2, resorptionThreshold := 1, h_hysteresis := by decide }
   perceptive           := { controleGradient := .pos }
   subjective           := { attenteGradient := .neg, descendingSuspension := false }
   attentional          := { allocatedPrecision := 1, engagementThreshold := 3, persistenceDepth := 0 }
-  autonomousActivation := 7
+  allostaticMobilization := 7
 }
 
 #eval (runCartograffectPipeline sampleSurpriseEngine).matrix.core.point
 #eval (runCartograffectPipeline sampleSurpriseEngine).stratum
-#eval (runCartograffectPipeline sampleSurpriseEngine).matrix.autonomousActivation
+#eval (runCartograffectPipeline sampleSurpriseEngine).matrix.allostaticMobilization
 
 /-- 3. Option 1A : Couplage engagé (A-, C+) à Z = 2 : Colère (-1, +1, 2) [affrontement agentique] et son antagoniste Calme (+1, -1, 2) [accommodation] -/
 def sampleColereEngine : PredictiveEngineState := {
@@ -251,7 +251,7 @@ def sampleColereEngine : PredictiveEngineState := {
   perceptive           := { controleGradient := .pos }
   subjective           := { attenteGradient := .neg, descendingSuspension := true }
   attentional          := { allocatedPrecision := 5, engagementThreshold := 3, persistenceDepth := 0 }
-  autonomousActivation := 9
+  allostaticMobilization := 9
 }
 
 #eval (runCartograffectPipeline sampleColereEngine).matrix.core.point
@@ -262,7 +262,7 @@ def sampleColereEngine : PredictiveEngineState := {
 #eval (runCartograffectPipeline sampleColereEngine).antagonistSubsector
 #eval (runCartograffectPipeline sampleColereEngine).matrix.energyRegime
 #eval (runCartograffectPipeline sampleColereEngine).matrix.valence
-#eval (runCartograffectPipeline sampleColereEngine).matrix.autonomousActivation
+#eval (runCartograffectPipeline sampleColereEngine).matrix.allostaticMobilization
 
 /-- 4. Suspension descendante R5 et trajectoire pas-à-pas `engineStep` -/
 def sampleNeutralSuspendedEngine : PredictiveEngineState := {
@@ -299,30 +299,30 @@ def sampleVeilleStepStart : PredictiveEngineState := {
 #eval (dissipationStep ⟨-1, 1, 2⟩, dissipationStep (dissipationStep ⟨-1, 1, 2⟩))
 #eval (dissipationStep ⟨-1, 3, 3⟩, dissipationStep (dissipationStep ⟨-1, 3, 3⟩), Nat.repeat dissipationStep 3 ⟨-1, 3, 3⟩)
 
-/-- 6. Option 1A : Position latérale `(-1, 3, 3)` (affrontement agentique à contrôle dominant, `sectorControlPos`) et `(-1, -3, 3)` (détresse aversive à faible contrôle et A haut, `sectorControlNeg`) -/
+/-- 6. Option 1A : Position latérale `(-1, 3, 3)` (affrontement agentique à contrôle dominant, `sectorControlPos`) et `(-1, -3, 3)` (détresse aversive à faible contrôle et forte mobilisation allostatique, `sectorControlNeg`) -/
 def sampleAgenticLateralEngine : PredictiveEngineState := {
   discrepancy          := { magnitude := 6, sensoryThreshold := 2, resorptionThreshold := 1, h_hysteresis := by decide }
   perceptive           := { controleGradient := .pos }
   subjective           := { attenteGradient := .neg, descendingSuspension := true }
   attentional          := { allocatedPrecision := 5, engagementThreshold := 3, persistenceDepth := 1, precisionA := 1, precisionC := 3 }
-  autonomousActivation := 8
+  allostaticMobilization := 8
 }
 
-def sampleAversiveLowControlHighA : PredictiveEngineState := {
+def sampleAversiveLowControlHighMob : PredictiveEngineState := {
   discrepancy          := { magnitude := 6, sensoryThreshold := 2, resorptionThreshold := 1, h_hysteresis := by decide }
   perceptive           := { controleGradient := .neg }
   subjective           := { attenteGradient := .neg, descendingSuspension := true }
   attentional          := { allocatedPrecision := 5, engagementThreshold := 3, persistenceDepth := 1, precisionA := 1, precisionC := 3 }
-  autonomousActivation := 10
+  allostaticMobilization := 10
 }
 
 #eval (runCartograffectPipeline sampleAgenticLateralEngine).matrix.core.point
 #eval (runCartograffectPipeline sampleAgenticLateralEngine).group
 #eval (runCartograffectPipeline sampleAgenticLateralEngine).subsector
-#eval (runCartograffectPipeline sampleAversiveLowControlHighA).matrix.core.point
-#eval (runCartograffectPipeline sampleAversiveLowControlHighA).group
-#eval (runCartograffectPipeline sampleAversiveLowControlHighA).subsector
-#eval (runCartograffectPipeline sampleAversiveLowControlHighA).matrix.autonomousActivation
+#eval (runCartograffectPipeline sampleAversiveLowControlHighMob).matrix.core.point
+#eval (runCartograffectPipeline sampleAversiveLowControlHighMob).group
+#eval (runCartograffectPipeline sampleAversiveLowControlHighMob).subsector
+#eval (runCartograffectPipeline sampleAversiveLowControlHighMob).matrix.allostaticMobilization
 
 -- 7. Option 3b : Asymétrie P2 du noyau `canonicalDepthKernel` (instabilité axiale en Charge négative uniquement)
 #eval (canonicalDepthKernel.weight ⟨-2, 0, 2⟩ ⟨-2, 2, 3⟩,
@@ -342,7 +342,7 @@ def sampleAversiveLowControlHighA : PredictiveEngineState := {
        attractorMembership ⟨1, -3, 3⟩ .diagonalAccommodation,
        classifyTaxonomicGroup ⟨1, -3, 3⟩)
 
-/-- 9. Indépendance de `core`, `antagonist` et `autonomousActivation` vis-à-vis de `PhenomenologicalMapping` -/
+/-- 9. Indépendance de `core`, `antagonist` et `allostaticMobilization` vis-à-vis de `PhenomenologicalMapping` -/
 def invertedPhenomenologicalMapping : PhenomenologicalMapping := {
   expectationFn := fun x =>
     if x < 0 then .epistemicDischarge else if x > 0 then .epistemicCharge else .epistemicNeutral

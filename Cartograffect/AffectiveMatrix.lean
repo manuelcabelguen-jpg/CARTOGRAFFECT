@@ -37,7 +37,7 @@ Traduction vécue (hypothèse de correspondance) du pôle computationnel sur l'A
 - `pragmaticCharge`    (Y < 0) : faible contrôlabilité instrumentale perçue face à une limite objective d'action.
 - `pragmaticNeutral`   (Y = 0) : absence de contribution polarisée propre sur la dimension instrumentale.
 - `pragmaticDischarge` (Y > 0) : contrôlabilité instrumentale perçue élevée (capacité d'agir sur la situation).
-L'activation physiologique / mobilisation allostatique est externalisée dans le canal autonome `A ≥ 0`.
+L'activation vécue qualifie transversalement l'amplitude de mobilisation allostatique sans constituer une coordonnée ni un canal formel supplémentaire.
 -/
 inductive LivedControlPole : Type where
   | pragmaticCharge    : LivedControlPole
@@ -47,7 +47,7 @@ inductive LivedControlPole : Type where
 
 -- Source : Document 1, §6 & DECISIONS_V3 (Option 1A — Symétrie sémantique totale sur Y−)
 /-- Régime d'interaction fonctionnelle du couplage entre Attente (X) et Contrôle instrumental (Y),
-    découplé du canal d'activation autonome `A ≥ 0`. -/
+    dissocié de l'amplitude transversale de mobilisation allostatique. -/
 inductive EnergyRegime where
   | neutralBasal           -- X = 0 ∧ Y = 0 (Point de Veille / Opérateurs centraux)
   | axialPure              -- (X = 0 ∧ Y ≠ 0) ∨ (X ≠ 0 ∧ Y = 0)
@@ -94,7 +94,7 @@ abbrev computeValence (x y : Int) : HedonicPolarity :=
   computeHedonicPolarity x y
 
 -- ============================================================================
--- THÉORÈMES ASSOCIÉS À LA POLARITÉ HÉDONIQUE ET AU CANAL AUTONOME (OPTION 1A)
+-- THÉORÈMES ASSOCIÉS À LA POLARITÉ HÉDONIQUE ET À LA MOBILISATION TRANSVERSALE (OPTION 1A)
 -- ============================================================================
 
 /-- L'inversion de la polarité hédonique est strictement involutive. -/
@@ -654,13 +654,13 @@ theorem transferUnitYtoX_preserves_sum (p : CoreAffectPoint) :
   · dsimp; omega
   · rfl
 
--- Source : Document 1, §6 & DECISIONS_V3 (Option 1A — Canal d'activation autonome indépendant `A ≥ 0`)
+-- Source : Document 1, §6 & DECISIONS_V3 (Option 1A — Contrôlabilité instrumentale stricte Y et mobilisation transversale)
 /--
 État complet de la Matrice affective (`AffectiveMatrixState`), couplant un état certifié
 du Noyau affectif (`CoreAffectState`) à sa transduction phénoménologique (pôles vécus,
-régime d'interaction, polarité hédonique / valence), à un canal autonome d'activation
-physiologique / allostatique `autonomousActivation : Nat` (`A ≥ 0`, strictement indépendant
-des coordonnées `(X, Y)`) et à son antagoniste régulateur géométrique certifié.
+régime d'interaction, polarité hédonique / valence), à l'indicateur scalaire de mobilisation
+allostatique transversale `allostaticMobilization : Nat` (sans constituer une coordonnée
+spatiale ni un canal formel supplémentaire) et à son antagoniste régulateur certifié.
 -/
 structure AffectiveMatrixState where
   core                 : CoreAffectState
@@ -668,14 +668,14 @@ structure AffectiveMatrixState where
   controlPole          : LivedControlPole
   energyRegime         : EnergyRegime
   valence              : HedonicPolarity
-  autonomousActivation : Nat
+  allostaticMobilization : Nat
   antagonist           : CoreAffectState
 
 -- Source : Résolution R3 & Option 1A (Paramétrisation formelle des hypothèses de correspondance phénoménologique)
 /--
 Structure encapsulant explicitement les conventions d'interprétation phénoménologique (R3) :
 isole les trois règles de transduction vécue des coordonnées (`expectationFn`, `controlFn`,
-`valenceFn`) des lois géométriques du Noyau et du canal autonome `autonomousActivation`.
+`valenceFn`) des lois géométriques du Noyau et de l'amplitude transversale `allostaticMobilization`.
 -/
 structure PhenomenologicalMapping where
   expectationFn : Int → LivedExpectationPole
@@ -694,12 +694,12 @@ instance : Inhabited PhenomenologicalMapping where
 -- Source : Document 1, §6 & Option 1A
 /--
 Opérateur de transduction projetant tout état valide du Noyau affectif (`CoreAffectState`)
-et tout niveau du canal d'activation autonome `autonomousActivation : Nat` (`A ≥ 0`)
+et toute amplitude de mobilisation allostatique transversale `allostaticMobilization : Nat`
 dans un état complet de la Matrice affective (`AffectiveMatrixState`), paramétré par une
 instance explicite de correspondance phénoménologique `mapping` (par défaut `canonicalMapping`).
 -/
 def evaluateMatrix (cs : CoreAffectState)
-    (autonomousActivation : Nat := 0)
+    (allostaticMobilization : Nat := 0)
     (mapping : PhenomenologicalMapping := canonicalMapping) : AffectiveMatrixState :=
   let p := cs.point
   { core                 := cs
@@ -707,7 +707,7 @@ def evaluateMatrix (cs : CoreAffectState)
     controlPole          := mapping.controlFn p.y
     energyRegime         := computeEnergyRegime p.x p.y
     valence              := mapping.valenceFn p.x p.y
-    autonomousActivation := autonomousActivation
+    allostaticMobilization := allostaticMobilization
     antagonist           := {
       point   := antagonistPoint p
       h_valid := antagonistPoint_preserves_validity p cs.h_valid
@@ -771,15 +771,15 @@ theorem antagonistPoint_inverts_hedonic_polarity (p : CoreAffectPoint) :
         rfl
 
 /--
-Orthogonalité fonctionnelle du canal d'activation autonome `A ≥ 0` (Option 1A) :
-Pour tout état valide `cs : CoreAffectState` et tous niveaux autonomes `a1 a2 : Nat`,
+Invariance fonctionnelle du Noyau vis-à-vis de la mobilisation allostatique transversale (Option 1A) :
+Pour tout état valide `cs : CoreAffectState` et toutes amplitudes de mobilisation `a1 a2 : Nat`,
 `evaluateMatrix` réalise indépendamment `a1` et `a2` tout en laissant strictement invariants
 les coordonnées du Noyau, la valence, les pôles vécus et l'antagoniste géométrique.
 -/
-theorem autonomousActivation_decoupled_from_core
+theorem allostaticMobilization_decoupled_from_core
     (cs : CoreAffectState) (a1 a2 : Nat) (mapping : PhenomenologicalMapping) :
-    (evaluateMatrix cs a1 mapping).autonomousActivation = a1 ∧
-    (evaluateMatrix cs a2 mapping).autonomousActivation = a2 ∧
+    (evaluateMatrix cs a1 mapping).allostaticMobilization = a1 ∧
+    (evaluateMatrix cs a2 mapping).allostaticMobilization = a2 ∧
     (evaluateMatrix cs a1 mapping).core = (evaluateMatrix cs a2 mapping).core ∧
     (evaluateMatrix cs a1 mapping).valence = (evaluateMatrix cs a2 mapping).valence ∧
     (evaluateMatrix cs a1 mapping).controlPole = (evaluateMatrix cs a2 mapping).controlPole ∧
@@ -787,23 +787,23 @@ theorem autonomousActivation_decoupled_from_core
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /--
-Théorème 10 (Indépendance structurale de l'état de Noyau, du régime d'interaction, du canal
-autonome et de l'antagoniste vis-à-vis du choix de `PhenomenologicalMapping`, R3) :
+Théorème 10 (Indépendance structurale de l'état de Noyau, du régime d'interaction, de la mobilisation
+allostatique et de l'antagoniste vis-à-vis du choix de `PhenomenologicalMapping`, R3) :
 Deux interprétations phénoménologiques arbitraires `m1` et `m2` produisent exactement
-le même état du Noyau `core`, le même régime d'interaction, la même activation autonome
+le même état du Noyau `core`, le même régime d'interaction, la même amplitude de mobilisation
 et le même antagoniste régulateur.
 -/
 theorem evaluateMatrix_core_antagonist_independent
     (cs : CoreAffectState) (a : Nat) (m1 m2 : PhenomenologicalMapping) :
     (evaluateMatrix cs a m1).core = (evaluateMatrix cs a m2).core ∧
     (evaluateMatrix cs a m1).energyRegime = (evaluateMatrix cs a m2).energyRegime ∧
-    (evaluateMatrix cs a m1).autonomousActivation = (evaluateMatrix cs a m2).autonomousActivation ∧
+    (evaluateMatrix cs a m1).allostaticMobilization = (evaluateMatrix cs a m2).allostaticMobilization ∧
     (evaluateMatrix cs a m1).antagonist = (evaluateMatrix cs a m2).antagonist :=
   ⟨rfl, rfl, rfl, rfl⟩
 
 /--
 Théorème 11 (Indépendance complète des invariants géométriques et antagonistes vis-à-vis
-du `PhenomenologicalMapping` choisi et du canal autonome `a`, R3 & Option 1A).
+du `PhenomenologicalMapping` choisi et de la mobilisation allostatique `a`, R3 & Option 1A).
 -/
 theorem mapping_independent_antagonist_invariants
     (cs : CoreAffectState) (a : Nat) (mapping : PhenomenologicalMapping) :

@@ -79,7 +79,7 @@ SIGMA_XY_LIKERT: float = 0.25    # ~0.88 point Likert sur échelle 1-7 couvrant 
 SIGMA_A_LIKERT: float = 0.14     # ~0.98 point Likert sur échelle 1-7 couvrant [0, 1]
 MISSING_MCAR_RATE: float = 0.10  # 10 % de données manquantes MCAR
 MOTOR_LAPSE_RATE: float = 0.05   # 5 % de bruit moteur / lapses décisionnels
-A_MIN_FLOOR: float = 0.15        # Plancher d'activation autonome en surface intérieure (A > 0)
+A_MIN_FLOOR: float = 0.15        # Plancher de mobilisation allostatique en surface intérieure (A > 0)
 DEPTH_INERTIA_SLOPE: float = 0.25  # Inertie hiérarchique fixe centrée à Z_ref = 2 (P3)
 DISCHARGE_DISSIPATION: float = 0.72  # Relaxation vers Veille des pôles positifs (Option 3b)
 
