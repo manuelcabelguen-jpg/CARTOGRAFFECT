@@ -101,7 +101,19 @@
       "predictions_count": 5,
       "continuous_depth_range": "Z in [0, 5]",
       "canonical_discretization": "Z in {0, 1, 2}",
-      "canonical_states_count": 11
+      "canonical_states_count": 11,
+      "editorial_workflow": "Workflow C (bi-registre)",
+      "register_role": "Strate 3b — Article compagnon formel (docs/01-Article_Cartograffect.md, Zenodo Code 10.5281/zenodo.23833938, miroir web article.html)",
+      "clinical_preprint_strate_3a": {
+        "role": "Strate 3a — Article clinique principal (Zenodo 10.5281/zenodo.24022795)",
+        "doi": "10.5281/zenodo.24022795",
+        "math_density_cap_per_1000_words": 7.0
+      },
+      "rolls_references": [
+        "Rolls (2005)",
+        "Rolls (2014)",
+        "Rolls (2025) — DOI: 10.3390/brainsci15050507"
+      ]
     },
     "python_isomorphic_engine": {
       "engine_path": "python/cartograffect_predictive_engine.py",
@@ -163,6 +175,58 @@
         "extensions/in_silico/exploratory_synthetic/05_dsm5_full_nosology.py"
       ],
       "results_summary": "extensions/in_silico/results/exp01_statistics.json"
+    },
+    "base86_normothymie": {
+      "status": "active_post_v3_clinical_operationalization_V3_eq_0",
+      "epistemic_scope": "V3 = 0 (no human clinical data collected; heuristic non-diagnostic operationalization on L1 geometry Z in {0..5})",
+      "anchors_count": 86,
+      "strata_range": "Z in {0..5}",
+      "esm_protocol": "docs/protocole_esm_base86.md",
+      "esm_template": "data/templates/esm_normothymie_template.csv",
+      "metrics_module": "python/normothymie_metrics.py",
+      "export_metadata_config": "config/base86_export_metadata.json",
+      "mesh_config": "config/normothymic_mesh_k1.json",
+      "data_provenance_file": "DATA_PROVENANCE.md",
+      "key_tests": [
+        "tests/test_base86_clinique.py",
+        "tests/test_normothymic_mesh_k1.py",
+        "tests/test_normothymie_dynamics.py"
+      ],
+      "licensing_three_perimeters": {
+        "code_and_scripts": "AGPL-3.0-or-later (0 non-commercial clause)",
+        "protocols_and_templates": "CC-BY-4.0 (0 non-commercial clause)",
+        "third_party_derived_exports": "Non-commercial research and clinical scope strictly restricted to Base 86 derived exports incorporating NRC-VAD v2.1, FANCat, or DIMA; see licenses.base86_third_party_derived_exports_policy and DATA_PROVENANCE.md (0 NC in normative core, code, or Strate 1 web)."
+      }
+    }
+  },
+  "v3_locked_arbitrations": {
+    "s1_licenses_three_perimeters": {
+      "own_texts_and_tables": "CC-BY-4.0 (0 NC)",
+      "code_scripts_and_lean4": "AGPL-3.0-or-later (0 NC)",
+      "base86_third_party_derived_exports": "Scoped exclusively to derived exports incorporating NRC-VAD v2.1, FANCat, or DIMA under upstream terms documented in DATA_PROVENANCE.md and licenses.base86_third_party_derived_exports_policy (0 NC in normative core, code, or Strate 1)."
+    },
+    "s4_b2_taxonomy_counts": {
+      "active_chain": "11 ⊂ 86 ⊂ 246 (+ 176 exploratory annex outside normative core; 198 Voie A deprecated)",
+      "canonical_lean4_states": 11,
+      "canonical_integer_taxonomy_states": 86,
+      "active_web_voie_b_states": 246,
+      "active_web_voie_b_pairs": 120,
+      "exploratory_annex_lexicon176_states": 176,
+      "deprecated_voie_a_states": 198
+    },
+    "s6_allostatic_mobilization": {
+      "option": "Option A1 (v3.0.0)",
+      "lean_field": "allostaticMobilization : Nat",
+      "python_field": "mobilisation_allostatique",
+      "decoupled_from_xyz": true,
+      "kinetic_derivation_deferred": "Option A2 (v3.1)"
+    },
+    "s7_rolls_and_editorial": {
+      "rolls_citation": "Rolls, 2014, 2025 (with Rolls, 2005 in bibliography; DOI 2025: 10.3390/brainsci15050507)",
+      "editorial_workflow": "Workflow C (bi-registre)",
+      "strate_3a_clinical_zenodo_doi": "10.5281/zenodo.24022795",
+      "strate_3b_formal_companion_path": "docs/01-Article_Cartograffect.md",
+      "strate_3b_formal_zenodo_code_doi": "10.5281/zenodo.23833938"
     }
   },
   "identifiers": {

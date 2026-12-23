@@ -35,6 +35,7 @@ SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LEAN_ENTRY_RE = re.compile(r'⟨"([^"]+)",\s*⟨(-?\d+),\s*(-?\d+),\s*(\d+)⟩⟩')
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+NC_CLAUSE_RE = re.compile(r"CC[- ]?BY[- ]?N" + r"C[- ]?SA", re.IGNORECASE)
 
 
 def _configure_stdio() -> None:
@@ -310,6 +311,17 @@ def build_site_payload(root: Path) -> dict[str, Any]:
             f"Invariants manuscrit invalides : predictions={predictions_count}, canonical_states={canonical_states_count}."
         )
 
+    editorial_workflow = str(manuscript_meta.get("editorial_workflow", "")).strip()
+    register_role = str(manuscript_meta.get("register_role", "")).strip()
+    clinical_preprint_3a = manuscript_meta.get("clinical_preprint_strate_3a", {})
+    rolls_references = [str(r) for r in manuscript_meta.get("rolls_references", [])]
+    if editorial_workflow != "Workflow C (bi-registre)":
+        raise ValueError(f"manuscript.editorial_workflow invalide : {editorial_workflow!r}")
+    if not isinstance(clinical_preprint_3a, dict) or clinical_preprint_3a.get("doi") != zenodo_article_doi:
+        raise ValueError(f"manuscript.clinical_preprint_strate_3a invalide : {clinical_preprint_3a!r}")
+    if not any("2014" in r for r in rolls_references) or not any("2025" in r for r in rolls_references):
+        raise ValueError(f"manuscript.rolls_references incomplet : {rolls_references!r}")
+
     # 4b. Annexe exploratoire Lexicon176 (hors cœur normatif)
     annex_lex = manifest.get("exploratory_annexes", {}).get("lexicon_176", {})
     actual_sha256 = hashlib.sha256(lexicon_path.read_bytes()).hexdigest()
@@ -356,6 +368,33 @@ def build_site_payload(root: Path) -> dict[str, Any]:
     experiments = list(insilico_ext.get("experiments", []))
     quarantined_experiments = list(insilico_ext.get("quarantined_synthetic_experiments", []))
 
+    base86_ext = s1.get("base86_normothymie", {})
+    b86_anchors = int(base86_ext.get("anchors_count", 0))
+    if b86_anchors != 86:
+        raise ValueError(f"strate_1_extensions.base86_normothymie.anchors_count={b86_anchors} != 86.")
+    b86_protocol = str(base86_ext.get("esm_protocol", "docs/protocole_esm_base86.md"))
+    b86_metrics = str(base86_ext.get("metrics_module", "python/normothymie_metrics.py"))
+    b86_export_cfg = str(base86_ext.get("export_metadata_config", "config/base86_export_metadata.json"))
+    for b86_rel in (b86_protocol, b86_metrics, b86_export_cfg):
+        if not (resolved / b86_rel).is_file():
+            raise FileNotFoundError(f"Artefact Base 86 / Normothymie manquant : {b86_rel}")
+
+    v3_arb = manifest.get("v3_locked_arbitrations", {})
+    s4_b2 = v3_arb.get("s4_b2_taxonomy_counts", {})
+    s6_arb = v3_arb.get("s6_allostatic_mobilization", {})
+    s7_arb = v3_arb.get("s7_rolls_and_editorial", {})
+    if s4_b2.get("active_web_voie_b_states") != 246 or s4_b2.get("canonical_integer_taxonomy_states") != 86:
+        raise ValueError(f"v3_locked_arbitrations.s4_b2_taxonomy_counts invalide : {s4_b2!r}")
+    if s6_arb.get("python_field") != "mobilisation_allostatique" or s6_arb.get("decoupled_from_xyz") is not True:
+        raise ValueError(f"v3_locked_arbitrations.s6_allostatic_mobilization invalide : {s6_arb!r}")
+    if s7_arb.get("editorial_workflow") != "Workflow C (bi-registre)":
+        raise ValueError(f"v3_locked_arbitrations.s7_rolls_and_editorial invalide : {s7_arb!r}")
+    if (
+        s7_arb.get("strate_3a_clinical_zenodo_doi") != zenodo_article_doi
+        or s7_arb.get("strate_3b_formal_zenodo_code_doi") != zenodo_code_doi
+    ):
+        raise ValueError(f"DOIs Workflow C incohérents dans s7_rolls_and_editorial : {s7_arb!r}")
+
     strate_1_extensions = {
         "lexicon": {
             "path": str(lex_ext.get("path", "extensions/lexicon")),
@@ -395,6 +434,26 @@ def build_site_payload(root: Path) -> dict[str, Any]:
                 "SYNTHETIC EXPLORATORY ONLY, V3 = 0), strictement subordonné à la Strate 0."
             ),
         },
+        "base86_normothymie": {
+            "status": str(base86_ext.get("status", "active_post_v3_clinical_operationalization_V3_eq_0")),
+            "epistemic_scope": str(base86_ext.get("epistemic_scope", "")),
+            "anchors_count": b86_anchors,
+            "strata_range": str(base86_ext.get("strata_range", "Z in {0..5}")),
+            "esm_protocol": b86_protocol,
+            "esm_template": str(base86_ext.get("esm_template", "data/templates/esm_normothymie_template.csv")),
+            "metrics_module": b86_metrics,
+            "export_metadata_config": b86_export_cfg,
+            "mesh_config": str(base86_ext.get("mesh_config", "config/normothymic_mesh_k1.json")),
+            "data_provenance_file": str(base86_ext.get("data_provenance_file", "DATA_PROVENANCE.md")),
+            "key_tests": [str(t) for t in base86_ext.get("key_tests", [])],
+            "licensing_three_perimeters": dict(base86_ext.get("licensing_three_perimeters", {})),
+            "summary": (
+                "Chantier actif Base 86 / Normothymie (86 ancres L1 sur Z in {0..5}, V3 = 0 donnée "
+                "humaine collectée) : protocole ESM pré-collecte, module d'indicateurs dynamiques "
+                "normothymie_metrics.py et délimitation juridique S1 en 3 périmètres (0 clause NC dans "
+                "le cœur normatif, le code et Strate 1 ; voir DATA_PROVENANCE.md)."
+            ),
+        },
     }
 
     # 6. Licences (séparation physique OSI / CC-BY-4.0, zéro clause NC)
@@ -418,7 +477,7 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         raise ValueError("manifest.json licenses.physical_separation_policy manquant.")
 
     tag = f"v{version}"
-    return {
+    payload_obj: dict[str, Any] = {
         "schema_version": "2.0",
         "release": {
             "version": version,
@@ -460,6 +519,10 @@ def build_site_payload(root: Path) -> dict[str, Any]:
             "canonical_discretization": str(manuscript_meta.get("canonical_discretization", "Z in {0, 1, 2}")),
             "canonical_states_count": canonical_states_count,
             "predictions_count": predictions_count,
+            "editorial_workflow": editorial_workflow,
+            "register_role": register_role,
+            "clinical_preprint_strate_3a": dict(clinical_preprint_3a),
+            "rolls_references": rolls_references,
             "author_affiliation": author_affiliation,
             "legacy_v2_1_archived_provers": list(s0.get("legacy_v2_1_archived_provers", [])),
         },
@@ -473,6 +536,12 @@ def build_site_payload(root: Path) -> dict[str, Any]:
             }
         },
         "strate_1_extensions": strate_1_extensions,
+        "v3_locked_arbitrations": {
+            "s1_licenses_three_perimeters": dict(v3_arb.get("s1_licenses_three_perimeters", {})),
+            "s4_b2_taxonomy_counts": dict(s4_b2),
+            "s6_allostatic_mobilization": dict(s6_arb),
+            "s7_rolls_and_editorial": dict(s7_arb),
+        },
         "ai_disclosure": {
             "author_ownership": (
                 "L'architecture conceptuelle, la psychologie affective, les arbitrages taxonomiques "
@@ -508,9 +577,26 @@ def build_site_payload(root: Path) -> dict[str, Any]:
             "code_license": "GNU AGPLv3 (AGPL-3.0-or-later)",
             "docs_and_taxonomy_license": "Creative Commons Attribution 4.0 International (CC-BY-4.0)",
             "physical_separation_policy": separation_policy,
+            "three_perimeters_summary": (
+                "3-perimeter S1 separation: (1) CC-BY-4.0 for project-authored texts, manuscript, figures, "
+                "and taxonomic tables (0 NC); (2) AGPL-3.0-or-later for source code, scripts, and Lean 4 "
+                "proofs (0 NC); (3) Base 86 derived exports incorporating third-party corpora (NRC-VAD v2.1, "
+                "FANCat, DIMA) are scoped under upstream non-commercial research/clinical terms documented "
+                "in DATA_PROVENANCE.md (0 NC in normative core, code, or Strate 1 web)."
+            ),
             "non_commercial_clauses_in_code": False,
         },
     }
+
+    # Garde-fou anti-fuite NC hors changelog_highlights (compatibilité stricte Strate 1 / compendium_payload.js)
+    payload_without_changelog = json.loads(json.dumps(payload_obj, ensure_ascii=False))
+    payload_without_changelog["release"]["changelog_highlights"] = []
+    if NC_CLAUSE_RE.search(json.dumps(payload_without_changelog, ensure_ascii=False)):
+        raise ValueError(
+            "Clause non commerciale (NC) littérale interdite dans site-payload.json hors changelog_highlights."
+        )
+
+    return payload_obj
 
 
 def serialize_payload(payload: dict[str, Any]) -> str:

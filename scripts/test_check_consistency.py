@@ -42,6 +42,8 @@ REQUIRED_COPY_PATHS = (
     "docs/01-Article_Cartograffect.md",
     "docs/02-Inventaire_176.md",
     "docs/CONVERGENCE_MATRIX.md",
+    "docs/protocole_esm_base86.md",
+    "config/base86_export_metadata.json",
     "extensions/predictive_engine/EPISTEMIC_STATUS.md",
     "extensions/predictive_engine/PredictiveEngineCanonical.lean",
     "extensions/lexicon/EPISTEMIC_STATUS.md",
@@ -51,6 +53,7 @@ REQUIRED_COPY_PATHS = (
     "extensions/in_silico/uv.lock",
     "extensions/in_silico/data/lexicon_176.json",
     "python/cartograffect_predictive_engine.py",
+    "python/normothymie_metrics.py",
     "python/test_predictive_engine.py",
     "scripts/check_consistency.py",
     "scripts/sync_metadata.py",
@@ -302,9 +305,28 @@ class TestCheckConsistencyGuardrails(unittest.TestCase):
             self.assertEqual(payload["strate_0_core"]["predictions_count"], 5)
             self.assertEqual(payload["exploratory_annexes"]["lexicon_176"]["states_count"], 176)
             self.assertEqual(payload["strate_1_extensions"]["lexicon"]["theorems_verified"], 10)
+            b86 = payload["strate_1_extensions"]["base86_normothymie"]
+            self.assertEqual(b86["anchors_count"], 86)
+            self.assertEqual(b86["strata_range"], "Z in {0..5}")
+            arb = payload["v3_locked_arbitrations"]
+            self.assertEqual(arb["s4_b2_taxonomy_counts"]["active_web_voie_b_states"], 246)
+            self.assertEqual(arb["s4_b2_taxonomy_counts"]["canonical_integer_taxonomy_states"], 86)
+            self.assertEqual(arb["s6_allostatic_mobilization"]["python_field"], "mobilisation_allostatique")
+            self.assertTrue(arb["s6_allostatic_mobilization"]["decoupled_from_xyz"])
+            self.assertIn("Rolls, 2014, 2025", arb["s7_rolls_and_editorial"]["rolls_citation"])
+            self.assertEqual(arb["s7_rolls_and_editorial"]["editorial_workflow"], "Workflow C (bi-registre)")
+            self.assertEqual(arb["s7_rolls_and_editorial"]["strate_3a_clinical_zenodo_doi"], "10.5281/zenodo.24022795")
+            self.assertEqual(arb["s7_rolls_and_editorial"]["strate_3b_formal_zenodo_code_doi"], "10.5281/zenodo.23833938")
             self.assertEqual(payload["licenses"]["code_spdx"], "AGPL-3.0-or-later")
             self.assertEqual(payload["licenses"]["docs_and_data_spdx"], "CC-BY-4.0")
             self.assertFalse(payload["licenses"]["non_commercial_clauses_in_code"])
+            payload_no_chg = json.loads(bytes_a.decode("utf-8"))
+            payload_no_chg["release"]["changelog_highlights"] = []
+            nc_tok = "CC" + " BY-" + "NC-SA"
+            nc_tok_hy = "CC-" + "BY-" + "NC-SA"
+            serialized_no_chg = json.dumps(payload_no_chg, ensure_ascii=False)
+            self.assertNotIn(nc_tok.lower(), serialized_no_chg.lower())
+            self.assertNotIn(nc_tok_hy.lower(), serialized_no_chg.lower())
 
     def test_fault_site_payload_manifest_mismatch(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
