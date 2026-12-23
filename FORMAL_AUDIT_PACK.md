@@ -522,4 +522,51 @@ lake build
 lake env lean Cartograffect/AuditTests.lean
 lake env lean extensions/predictive_engine/PredictiveEngineCanonical.lean
 python -m unittest discover -s python -v
+python -m pytest -q
+node scripts/export_taxonomy_voie_b_246.js --check
+python scripts/build_tableau1b_viewer.py --check
+python scripts/check_consistency.py --strict
 ```
+
+---
+
+## 7. Extensions Vérifiées `v3.1.0` (Hors des 8 modules normatifs cœur `148/169`)
+
+Conformément aux arbitrages `Q1`–`Q3` (`DECISIONS_V3.md`), les 8 modules normatifs cœur (`148` substantiels / `169` exportés) demeurent **strictement inchangés**. Les deux extensions ci-dessous sont auditées en Phase 1B de `Cartograffect/AuditTests.lean` (`194` lignes `#print axioms` au total : `169` cœur + `11` + `14`, **`0 sorryAx`**, **`0 native_decide`**, `warningAsError := true`).
+
+### 7.1. `Cartograffect/AllostaticKinetics.lean` — Cinétique bi-échelle Option A2-β (`11` déclarations exportées)
+
+| # | Fichier : Ligne | Identifiant Lean 4 | Propriété certifiée | Axiomes (`#print axioms`) |
+|---:|:---|:---|:---|:---|
+| A1 | `Cartograffect/AllostaticKinetics.lean:185` | `kinetics_preserves_core_projection` | Invariance stricte de la projection `(X, Y, Z)` et de `isValidCoreAffect` | `[propext, Classical.choice, Quot.sound]` |
+| A2 | `Cartograffect/AllostaticKinetics.lean:196` | `kinetics_preserves_antagonist` | Invariance de l'antagoniste, de la valence et du pôle de Contrôle | `[propext, Classical.choice, Quot.sound]` |
+| A3 | `Cartograffect/AllostaticKinetics.lean:209` | `acuteMobilization_zero_at_veille_rest` | Nullité exacte de `M_t` au repos `Veille → Veille` | `[propext]` |
+| A4 | `Cartograffect/AllostaticKinetics.lean:216` | `acuteMobilization_monotone_in_piEps` | Monotonie de `M_t` en précision ascendante `piEps` | `[none]` |
+| A5 | `Cartograffect/AllostaticKinetics.lean:228` | `acute_vs_cumulated_dissociation` | Témoin exact en `(-1, -3, 3)` : crise aiguë `(120, 120)` vs épuisement `(2, 1602)` | `[propext, Classical.choice, Quot.sound]` |
+| A6 | `Cartograffect/AllostaticKinetics.lean:243` | `allostaticLoad_bounded` | Borne invariante exacte `L_t ≤ floor(S * M_max / (S - λ_L))` (`5000` par défaut) | `[propext, Classical.choice, Quot.sound]` |
+| A7 | `Cartograffect/AllostaticKinetics.lean:288` | `veille_recovery_strictly_decreases` | Décroissance stricte de `L_t` à `Veille` pour tout `L_t > 0` | `[propext, Classical.choice, Quot.sound]` |
+| A8 | `Cartograffect/AllostaticKinetics.lean:299` | `veille_recovery_fixed_iff` | Unicité du point fixe basal `L = 0` | `[propext, Classical.choice, Quot.sound]` |
+| A9 | `Cartograffect/AllostaticKinetics.lean:320` | `veille_recovery_reaches_zero` | Convergence en temps fini vers `L = 0` (≤ `L_0` pas) | `[propext, Classical.choice, Quot.sound]` |
+| A10 | `Cartograffect/AllostaticKinetics.lean:341` | `veille_recovery_monotone` | Monotonie de la récupération tonique à `Veille` | `[propext, Classical.choice, Quot.sound]` |
+| A11 | `Cartograffect/AllostaticKinetics.lean:349` | `active_resolution_beats_passive_on_load` | Avantage strict de la résolution active sur l'extinction passive sur `L_{t+1}` | `[propext, Classical.choice, Quot.sound]` |
+
+### 7.2. `Cartograffect/TaxonomyVoieB246.lean` — Chaîne `S4-b2` `11 ⊂ 86 ⊂ 246` (`14` déclarations exportées)
+
+Auto-généré de manière déterministe depuis `extensions/tableau1b/tableau1b_data.js` (resynchronisé depuis `01_SITE_WEB/js/tableau1b_data.js`, `Audace` en `Z = 3 (2, 0)`, zéro corpus tiers, zéro clause NC, zéro duplication JSON dans `exports/`) :
+
+| # | Fichier : Ligne | Identifiant Lean 4 | Propriété certifiée | Axiomes (`#print axioms`) |
+|---:|:---|:---|:---|:---|
+| B1 | `Cartograffect/TaxonomyVoieB246.lean:484` | `centres_card` | `6` opérateurs centraux (`Z = 0..5`) | `[none]` |
+| B2 | `Cartograffect/TaxonomyVoieB246.lean:485` | `pairsVoieB_card` | `120` paires antagonistes Voie B | `[none]` |
+| B3 | `Cartograffect/TaxonomyVoieB246.lean:488` | `canon11_card` | Fondation canonique : `11` états (`Z ∈ {0, 1, 2}`) | `[none]` |
+| B4 | `Cartograffect/TaxonomyVoieB246.lean:490` | `canon86_card` | Taxonomie canonique entière : `86` états (`CANON86`) | `[none]` |
+| B5 | `Cartograffect/TaxonomyVoieB246.lean:492` | `voieB_card` | Taxonomie étendue Voie B : `246` états (`Z = 0..5`) | `[none]` |
+| B6 | `Cartograffect/TaxonomyVoieB246.lean:495` | `inclusion_chain_11_86_246` | Inclusion stricte vérifiée `11 ⊂ 86 ⊂ 246` | `[none]` |
+| B7 | `Cartograffect/TaxonomyVoieB246.lean:502` | `antagonist_involutive_voieB` | Involution exacte de l'antagoniste par morceaux sur les `120` paires | `[propext, Classical.choice, Quot.sound]` |
+| B8 | `Cartograffect/TaxonomyVoieB246.lean:510` | `l1_within_ring_voieB` | Borne exacte `|x| + |y| ≤ 2Z − 2` sur les `120` paires | `[none]` |
+| B9 | `Cartograffect/TaxonomyVoieB246.lean:517` | `all_den_div_8_voieB` | Tous les dénominateurs divisent `8` (`{1, 2, 4, 8}`) | `[none]` |
+| B10 | `Cartograffect/TaxonomyVoieB246.lean:524` | `zero_barycentre_voieB` | Barycentre entier nul exact sur `Z ∈ {2, 3, 4, 5}` | `[propext, Classical.choice, Quot.sound]` |
+| B11 | `Cartograffect/TaxonomyVoieB246.lean:533` | `d4_full_group_closed_of_generators` | Lemme général : clôture sous `(-x, y)` et `(y, x)` ⇒ clôture `D_4` complète | `[none]` |
+| B12 | `Cartograffect/TaxonomyVoieB246.lean:552` | `d4_generators_closed_voieB` | Clôture effective des générateurs `D_4` sur `Z ∈ {2, 3, 4, 5}` | `[propext, Classical.choice, Quot.sound]` |
+| B13 | `Cartograffect/TaxonomyVoieB246.lean:569` | `labels_voieB_card` | Cardinalité exacte des libellés (`246`) | `[propext, Quot.sound]` |
+| B14 | `Cartograffect/TaxonomyVoieB246.lean:578` | `labels_voieB_unique` | Unicité deux à deux des `246` libellés (`Nodup`, témoin trié sans `native_decide`) | `[propext, Classical.choice, Quot.sound]` |

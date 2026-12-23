@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
   "compendium": "CARTOGRAFFECT Research Compendium",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "release_date": "2026-12-23",
   "single_source_of_truth": {
     "version_file": "VERSION",
@@ -47,6 +47,28 @@
       "exported_declarations": 21,
       "sorry_count": 0,
       "native_decide_count": 0
+    },
+    "allostatic_kinetics_extension": {
+      "path": "Cartograffect/AllostaticKinetics.lean",
+      "python_tests_path": "python/test_allostatic_kinetics.py",
+      "option": "Option A2-beta",
+      "exported_declarations": 11,
+      "python_unit_tests_count": 6,
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "feedback_on_rho_kappa": false
+    },
+    "taxonomy_voie_b_246_extension": {
+      "path": "Cartograffect/TaxonomyVoieB246.lean",
+      "source_js_path": "extensions/tableau1b/tableau1b_data.js",
+      "generator_script": "scripts/export_taxonomy_voie_b_246.js",
+      "tests_path": "tests/test_taxonomy_voie_b_246.py",
+      "exported_declarations": 14,
+      "states_count": 246,
+      "inclusion_chain": "11 subset 86 subset 246",
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "third_party_corpora": []
     },
     "provers": [
       {
@@ -186,11 +208,13 @@
       "inclusion_formula": "11 subset 86 subset 246 (+ 176 exploratory annex; 198 deprecated Voie A historical projection)"
     },
     "s6_allostatic_mobilization": {
-      "option": "Option A1 (v3.0.x)",
-      "lean_field": "allostaticMobilization : Nat",
+      "option": "Option A2-beta (v3.1.0)",
+      "core_a1_lean_field": "allostaticMobilization : Nat",
+      "a2_lean_extension": "Cartograffect/AllostaticKinetics.lean",
       "python_field": "mobilisation_allostatique",
+      "python_kinetics_class": "CinetiqueAllostatique",
       "decoupled_from_xyz": true,
-      "kinetic_derivation_deferred_to": "Option A2 (v3.1)"
+      "feedback_extension_deferred_to": "Option A2-gamma (post-Study 1)"
     },
     "s7_rolls_and_editorial": {
       "rolls_citation": "Rolls, 2014, 2025",

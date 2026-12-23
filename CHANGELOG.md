@@ -5,6 +5,16 @@ All notable changes to the **CARTOGRAFFECT** Research Compendium are documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-23
+
+### Added (Arbitrations N3 Q1–Q3 — Free Core Extensions, Strate 3a v3.0.0 Preserved)
+- **Option A2-β Bi-Scale Allostatic Kinetics (`Cartograffect/AllostaticKinetics.lean` + Python `CinetiqueAllostatique`)**: added a dedicated verified canonical extension (`Init` only, `0 sorryAx`, `0 native_decide`, `11` exported theorems) deriving transversal acute mobilization `M_t` (transition velocity, ascending precision `piEps`, active charge count) and bounded cumulated allostatic load `L_t` (fatigue/inertia, finite-time recovery at `Veille`, active resolution beating passive extinction) without adding any spatial coordinate or independent channel; Option A2-γ (`L_t` feedback on `ρ, κ`) remains deferred post-Study 1 (`V3 = 0`).
+- **Voie B Taxonomy Lattice Formal Verification (`Cartograffect/TaxonomyVoieB246.lean`, `S4-b2`)**: added a deterministic JS-to-Lean generator (`scripts/export_taxonomy_voie_b_246.js`) resynced from `01_SITE_WEB/js/tableau1b_data.js` (`Audace` at `Z=3 (2,0)`, zero duplicated JSON in `exports/`, zero third-party corpora, zero NC clause) certifying the contractual chain `11 ⊂ 86 ⊂ 246`, pairwise uniqueness of all `246` labels, exact involution, `L1 ≤ 2Z - 2`, zero barycentre, and full `D_4` closure on `Z ∈ {2, 3, 4, 5}` (`14` exported theorems).
+
+### Changed
+- **Normative Core Integrity & Major-Level SemVer Decoupling (`3.x`)**: preserved the `8` normative core modules strictly unchanged at `148` substantial / `169` exported theorems and the frozen clinical preprint at `v3.0.0` (`10.5281/zenodo.25551357`), updating `check_consistency.py`, `sync_metadata.py`, `export_site_payload.py`, and `test_check_consistency.py` to accept same-major `3.x` software releases paired with manuscript `3.0.0`.
+- **Tableau 1b Terminology Hygiene**: replaced the two residual `"canal autonome A"` / `"autonomous channel A"` strings in `scripts/build_tableau1b_viewer.py` (and regenerated `exports/tableau1b_v3.json` / `exports/cartograffect_tableau1b_2d3d.html`) with transversal allostatic mobilization phrasing.
+
 ## [3.0.1] - 2026-12-23
 
 ### Changed & Aligned (Arbitrations N3 A1 + B1 + C1)
@@ -95,6 +105,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial Lean 4 formalization of the CARTOGRAFFECT 176-state L1 affective taxonomy, core 17 founding theorems, and dual licensing (`AGPL-3.0-or-later` / `CC BY-NC-SA 4.0`).
 
+[3.1.0]: https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/compare/v3.0.1...v3.1.0
+[3.0.1]: https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/compare/v2.1.0...v3.0.0
 [2.1.0]: https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/compare/v2.0.0...v2.0.1
