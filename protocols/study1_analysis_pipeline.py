@@ -86,7 +86,7 @@ class Table1bLandmark:
     semantic_group: str     # aversive_low_control, agentic_opposition, accommodative_low_control, positive_mastery, neutral_center, other
     ux_theory: float        # composante directionnelle X sur L1 unitaire (|ux|+|uy| = 1 hors centre)
     uy_theory: float        # composante directionnelle Y sur L1 unitaire
-    a_theory: float         # niveau d'activation autonome théorique A in (0, 1]
+    a_theory: float         # niveau de mobilisation allostatique théorique A in (0, 1]
 
 
 def build_table1b_design() -> list[Table1bLandmark]:

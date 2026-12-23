@@ -767,35 +767,35 @@ theorem symmetric_precision_never_lateral (s : PredictiveEngineState)
     · rw [h_sym, deployCouplingWithPrecision_symm_eq]
       exact deployCouplingAtDepth_not_lateral s.currentCoupling s.attentional.persistenceDepth
 
-/-- Indépendance stricte de la projection spatiale `(X, Y, Z)` vis-à-vis du canal autonome `A ≥ 0` (Option 1A). -/
-theorem projectToCoreAffect_independent_of_activation (s : PredictiveEngineState) (a : Nat) :
-    projectToCoreAffect (s.withAutonomousActivation a) = projectToCoreAffect s := rfl
+/-- Invariance stricte de la projection spatiale `(X, Y, Z)` vis-à-vis de l'amplitude de mobilisation allostatique transversale (Option 1A). -/
+theorem projectToCoreAffect_invariant_under_mobilization (s : PredictiveEngineState) (a : Nat) :
+    projectToCoreAffect (s.withAllostaticMobilization a) = projectToCoreAffect s := rfl
 
--- Source : Arbitrage 4 & Option 1A (Atteignabilité déterministe avec canal autonome indépendant `a ≥ 0`)
+-- Source : Arbitrage 4 & Option 1A (Atteignabilité déterministe à mobilisation allostatique transversale arbitraire)
 /--
 Construit un témoin explicite du Moteur prédictif (`PredictiveEngineState`) atteignant
 déterministement toute coordonnée géométriquement valide `p` via `projectToCoreAffect`
-avec un niveau d'activation autonome arbitraire `a : Nat` (`a ≥ 0`).
+avec une amplitude arbitraire `a : Nat` de mobilisation allostatique transversale.
 -/
 def witnessEngineForPoint (p : CoreAffectPoint) (a : Nat := 0) : PredictiveEngineState :=
   let polOf (v : Int) : Polarity :=
     if v > 0 then .pos else if v < 0 then .neg else .zero
   if p.x == 0 && p.y == 0 then
     match p.z with
-    | 0 => { (default : PredictiveEngineState) with autonomousActivation := a }
+    | 0 => { (default : PredictiveEngineState) with allostaticMobilization := a }
     | 1 => {
         discrepancy := { magnitude := 2, sensoryThreshold := 1, resorptionThreshold := 1, h_hysteresis := Nat.le_refl 1 }
         perceptive  := { controleGradient := .zero }
         subjective  := { attenteGradient := .pos, descendingSuspension := false }
         attentional := { allocatedPrecision := 0, engagementThreshold := 1, persistenceDepth := 0, precisionA := 1, precisionC := 1 }
-        autonomousActivation := a
+        allostaticMobilization := a
       }
     | d + 2 => {
         discrepancy := { magnitude := 2, sensoryThreshold := 1, resorptionThreshold := 1, h_hysteresis := Nat.le_refl 1 }
         perceptive  := { controleGradient := .zero }
         subjective  := { attenteGradient := .pos, descendingSuspension := true }
         attentional := { allocatedPrecision := 0, engagementThreshold := 1, persistenceDepth := d, precisionA := 1, precisionC := 1 }
-        autonomousActivation := a
+        allostaticMobilization := a
       }
   else
     let ax := p.x.natAbs
@@ -812,7 +812,7 @@ def witnessEngineForPoint (p : CoreAffectPoint) (a : Nat := 0) : PredictiveEngin
         precisionA          := piA
         precisionC          := piC
       }
-      autonomousActivation := a
+      allostaticMobilization := a
     }
 
 private theorem project_engaged_crown (att ctrl : Polarity) (d piA piC a : Nat)
@@ -822,7 +822,7 @@ private theorem project_engaged_crown (att ctrl : Polarity) (d piA piC a : Nat)
       perceptive  := { controleGradient := ctrl }
       subjective  := { attenteGradient := att, descendingSuspension := true }
       attentional := { allocatedPrecision := 1, engagementThreshold := 1, persistenceDepth := d, precisionA := piA, precisionC := piC }
-      autonomousActivation := a
+      allostaticMobilization := a
     } = deployCouplingWithPrecision ⟨att, ctrl⟩ d piA piC := by
   dsimp [projectToCoreAffect, PredictiveEngineState.currentCoupling,
     SalientDiscrepancy.isSensorilySalient, AttentionalInterface.isEngaged]
@@ -836,14 +836,14 @@ private theorem neg_ofNat_natAbs_neg (x : Int) (hx : x < 0) : -Int.ofNat x.natAb
   change -(x.natAbs : Int) = x; omega
 
 /--
-Théorème de surjectivité déterministe du Moteur vers le Noyau affectif avec canal autonome `a ≥ 0`
-(Arbitrage 4 & Option 1A) :
-Tout point géométriquement valide `p` du Noyau affectif et tout niveau d'activation autonome `a : Nat`
+Théorème de surjectivité déterministe du Moteur vers le Noyau affectif à mobilisation allostatique
+transversale arbitraire (Arbitrage 4 & Option 1A) :
+Tout point géométriquement valide `p` du Noyau affectif et toute amplitude de mobilisation `a : Nat`
 sont conjointement réalisés par `witnessEngineForPoint p a`.
 -/
 theorem projectToCoreAffect_surjective (p : CoreAffectPoint) (h : isValidCoreAffect p) (a : Nat := 0) :
     projectToCoreAffect (witnessEngineForPoint p a) = p ∧
-    (witnessEngineForPoint p a).autonomousActivation = a := by
+    (witnessEngineForPoint p a).allostaticMobilization = a := by
   refine ⟨?_, ?_⟩
   · rcases p with ⟨x, y, z⟩
     rcases h with ⟨hx, hy⟩ | ⟨hz, hsum⟩

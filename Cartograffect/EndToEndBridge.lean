@@ -30,8 +30,8 @@ open OperantFactorization
 Ce module soude formellement la chaîne logique du cœur normatif **CARTOGRAFFECT (v3.0)**
 sans aucune dépendance envers les annexes exploratoires (`Lexicon176`) ni aucun relèvement
 universel des contingences de Rolls au-delà de la fondation `Z = 2` :
-- **Option 1A** : `Y` = contrôlabilité instrumentale perçue stricte, canal autonome `A ≥ 0`
-  (`autonomousActivation`) indépendant de `(X, Y)` et groupes fonctionnels neutres ;
+- **Option 1A** : `Y` = contrôlabilité instrumentale perçue stricte, mobilisation allostatique
+  transversale (`allostaticMobilization`) sans coordonnée ni canal supplémentaire et groupes neutres ;
 - **Option 2a** : transitions verticales pas-à-pas strictes (`ΔZ ∈ {-1, 0, +1}` avec unique
   court-circuit descendant `2 → 0` évitant `Z = 1` Surprise) ;
 - **Option 3b** : instabilité axiale (`χ > 0`, P2) restreinte aux 2 pôles en Charge négative
@@ -62,12 +62,12 @@ def isValidVerticalStep2a (zSrc zDst : Nat) : Prop :=
   (zSrc ≥ 3 ∧ zDst + 1 = zSrc) ∨
   ((zSrc = 1 ∨ zSrc = 2) ∧ zDst = 0)
 
-/-- Évaluation complète reliant la loi unifiée `(R_t, Z_t, π_A, π_C)` et le canal autonome `a` à `TaxonomicState`. -/
+/-- Évaluation complète reliant la loi unifiée `(R_t, Z_t, π_A, π_C)` et l'amplitude de mobilisation `a` à `TaxonomicState`. -/
 def evaluateUnifiedTaxonomy (p : UnifiedDynamicsParams) (c : EngineCoupling)
     (z rhoHat kappaHat : Nat) (susp : Bool) (a : Nat := 0) : TaxonomicState :=
   evaluateTaxonomy (evaluateMatrix (projectUnifiedState p c z rhoHat kappaHat susp) a canonicalMapping)
 
-/-- Évaluation complète reliant l'Opération 3 du circuit fermé à 6 opérateurs et le canal autonome `a` à `TaxonomicState`. -/
+/-- Évaluation complète reliant l'Opération 3 du circuit fermé à 6 opérateurs et l'amplitude de mobilisation `a` à `TaxonomicState`. -/
 def evaluateCircularTaxonomy (s : CircularCircuitState) (a : Nat := 0) : TaxonomicState :=
   evaluateTaxonomy (evaluateMatrix (op3_crossingI_perceptible s).2 a canonicalMapping)
 
@@ -218,7 +218,7 @@ theorem vertical_operators_obey_stepwise_2a
 /--
 [5/6] Cohérence complète de la loi unifiée `(R_t, Z_t, π_A, π_C)` et du circuit fermé à 6 opérateurs
 vers la Taxonomie fonctionnelle neutre (Options 1A, 2a, 4) :
-garantit la validité géométrique, l'indépendance du canal autonome `a`, le raffinement des groupes
+garantit la validité géométrique, l'invariance vis-à-vis de la mobilisation `a`, le raffinement des groupes
 et la restriction stricte des contingences à `Z = 2`.
 -/
 theorem unified_and_circular_to_taxonomy_coherence
@@ -230,7 +230,7 @@ theorem unified_and_circular_to_taxonomy_coherence
     let cpC := tsC.matrix.core.point
     (isValidCoreAffect cpU ∧
      isValidCoreAffect tsU.matrix.antagonist.point ∧
-     tsU.matrix.autonomousActivation = a ∧
+     tsU.matrix.allostaticMobilization = a ∧
      matchesTaxonomicGroup cpU tsU.group ∧
      tsU.subsector.toTaxonomicGroup = tsU.group ∧
      tsU.subsector.toHedonicPolarity = tsU.matrix.valence ∧
@@ -238,7 +238,7 @@ theorem unified_and_circular_to_taxonomy_coherence
      (z ≠ 2 → diagToContingency cpU = none)) ∧
     (isValidCoreAffect cpC ∧
      isValidCoreAffect tsC.matrix.antagonist.point ∧
-     tsC.matrix.autonomousActivation = a ∧
+     tsC.matrix.allostaticMobilization = a ∧
      matchesTaxonomicGroup cpC tsC.group ∧
      tsC.subsector.toTaxonomicGroup = tsC.group ∧
      tsC.subsector.toHedonicPolarity = tsC.matrix.valence) := by
@@ -269,7 +269,7 @@ theorem unified_and_circular_to_taxonomy_coherence
 [6/6] THÉORÈME DE SYNTHÈSE DU NOYAU v3.0 (`full_end_to_end_v3_coherence`) :
 Pour tout état moteur `s : PredictiveEngineState`, le pipeline `runCartograffectPipeline s` :
 1. Aboutit à l'unique `TaxonomicState` terminal cohérent (18 clauses de `isCoherentTerminalState`) ;
-2. Découple le canal d'activation autonome `s.autonomousActivation` (`A ≥ 0`) des coordonnées `(X, Y)` ;
+2. Dissocie l'amplitude de mobilisation allostatique transversale `s.allostaticMobilization` des coordonnées `(X, Y)` ;
 3. Associe un antagoniste géométrique statique involutif inversant universellement la valence hédonique ;
 4. Converge vers `Veille (0, 0, 0)` par dissipation pas-à-pas `dissipationStep` sans jamais visiter `Surprise (0, 0, 1)` dès `Z ≥ 2` ;
 5. Restreint la bijection $2 \times 2$ des contingences de Rolls (`Rew±/Pun±`) à la seule fondation `Z = 2`.
@@ -280,7 +280,7 @@ theorem full_end_to_end_v3_coherence (s : PredictiveEngineState) :
     let ap := ts.matrix.antagonist.point
     isCoherentTerminalState s ts ∧
     (∀ ts' : TaxonomicState, isCoherentTerminalState s ts' → ts' = ts) ∧
-    ts.matrix.autonomousActivation = s.autonomousActivation ∧
+    ts.matrix.allostaticMobilization = s.allostaticMobilization ∧
     computeHedonicPolarity ap.x ap.y = (computeHedonicPolarity cp.x cp.y).invert ∧
     Nat.repeat dissipationStep (cp.z + 1) cp = ⟨0, 0, 0⟩ ∧
     (cp.z ≥ 2 → dissipationStep cp ≠ ⟨0, 0, 1⟩) ∧
@@ -288,7 +288,7 @@ theorem full_end_to_end_v3_coherence (s : PredictiveEngineState) :
   rcases end_to_end_coherence s with ⟨ts0, hcoh0, huniq0⟩
   have hcoh_run : isCoherentTerminalState s (runCartograffectPipeline s) := by
     refine ⟨rfl, (evaluateCoreAffect s).h_valid, rfl,
-      (evaluateMatrix (evaluateCoreAffect s) s.autonomousActivation).antagonist.h_valid,
+      (evaluateMatrix (evaluateCoreAffect s) s.allostaticMobilization).antagonist.h_valid,
       antagonistPoint_preserves_z _, antagonistPoint_preserves_displacementSum _,
       rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
       classifyTaxonomicGroup_correct _, ?_, classifyTaxonomicGroup_correct _⟩

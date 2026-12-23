@@ -240,8 +240,8 @@ class TestMatriceMarkovEtAsymetrieP2Option3b(unittest.TestCase):
         self.assertAlmostEqual(derive_peur, 0.50 + 2 * 0.20, places=12)
 
 
-class TestCircuitCirculaireEtCanalAutonome1A(unittest.TestCase):
-    def test_point_fixe_veille_et_decouplage_canal_autonome_1a(self) -> None:
+class TestCircuitCirculaireEtMobilisation1A(unittest.TestCase):
+    def test_point_fixe_veille_et_invariance_mobilisation_1a(self) -> None:
         circuit = CircuitCirculaireCartograffect()
 
         veille = EtatCircuitCirculaire.veille_basale()
@@ -249,29 +249,29 @@ class TestCircuitCirculaireEtCanalAutonome1A(unittest.TestCase):
         self.assertEqual(tr_v.coord_noyau_affectif, (0, 0, 0))
         self.assertEqual(tr_v.etat_suivant, veille)
 
-        # Option 1A : deux états identiques sur (A, C, Z) mais d'activation autonome A distincte
-        # projettent exactement sur la même coordonnée (X, Y, Z) tout en préservant leur canal A >= 0.
+        # Option 1A : deux états identiques sur (A, C, Z) mais d'amplitude de mobilisation allostatique distincte
+        # projettent exactement sur la même coordonnée (X, Y, Z) sans constituer un canal spatial supplémentaire.
         base_kwargs = dict(
             subjectif_cache=EtatsCachesSubjectifs(ecart_modele=2, revisable=False, suspension_descendante=True),
             perceptif_cache=EtatsCachesPerceptifs(ecart_afferent=2, controlable=False),
             corps_env=EtatCorpsEnvironnement(perturbation_exogene=0),
             attention=InterfaceAttentionnelle(precision_allouee=2, seuil_engagement=1, profondeur_persistance=1, precision_a=1, precision_c=3),
         )
-        etat_angoisse_a_haut = EtatCircuitCirculaire(**base_kwargs, activation_autonome=0.92)
-        etat_desespoir_a_bas = EtatCircuitCirculaire(**base_kwargs, activation_autonome=0.12)
+        etat_angoisse_mob_forte = EtatCircuitCirculaire(**base_kwargs, mobilisation_allostatique=0.92)
+        etat_desespoir_mob_faible = EtatCircuitCirculaire(**base_kwargs, mobilisation_allostatique=0.12)
 
-        tr_haut = circuit.executer_cycle_6_operations(etat_angoisse_a_haut)
-        tr_bas = circuit.executer_cycle_6_operations(etat_desespoir_a_bas)
+        tr_haut = circuit.executer_cycle_6_operations(etat_angoisse_mob_forte)
+        tr_bas = circuit.executer_cycle_6_operations(etat_desespoir_mob_faible)
         self.assertEqual(tr_haut.coord_noyau_affectif, (-1, -3, 3))
         self.assertEqual(tr_bas.coord_noyau_affectif, (-1, -3, 3))
         p_haut = CircuitCirculaireCartograffect.vers_coordonnees_cartograffect(tr_haut)
         p_bas = CircuitCirculaireCartograffect.vers_coordonnees_cartograffect(tr_bas)
         self.assertEqual(p_haut["coordonnees_noyau"], p_bas["coordonnees_noyau"])
-        self.assertAlmostEqual(p_haut["activation_autonome"], 0.92)
-        self.assertAlmostEqual(p_bas["activation_autonome"], 0.12)
+        self.assertAlmostEqual(p_haut["mobilisation_allostatique"], 0.92)
+        self.assertAlmostEqual(p_bas["mobilisation_allostatique"], 0.12)
 
         with self.assertRaises(ValueError):
-            EtatCircuitCirculaire(**base_kwargs, activation_autonome=-0.1)
+            EtatCircuitCirculaire(**base_kwargs, mobilisation_allostatique=-0.1)
 
 
 class TestLoiUnifieeEtPasAPasOption2a(unittest.TestCase):

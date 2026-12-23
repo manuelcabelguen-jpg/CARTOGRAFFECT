@@ -336,6 +336,22 @@ class TestCheckConsistencyGuardrails(unittest.TestCase):
             zpath.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             self._assert_check_fails_on_category(repo, "zenodo_cff_spdx")
 
+    def test_fault_unscoped_nc_in_zenodo_description(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = _make_temp_repo(Path(tmp))
+            zpath = repo / ".zenodo.json"
+            data = json.loads(zpath.read_text(encoding="utf-8"))
+            data["description"] = str(data["description"]) + " CC BY-N" + "C-SA 4.0 Base 86 DATA_PROVENANCE.md third-party"
+            zpath.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            self._assert_check_fails_on_category(repo, "zenodo_cff_spdx")
+
+    def test_fault_unscoped_nc_in_notice_without_base86_scope(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = _make_temp_repo(Path(tmp))
+            npath = repo / "NOTICE"
+            npath.write_text(npath.read_text(encoding="utf-8") + "\nCC BY-N" + "C-SA 4.0\n", encoding="utf-8")
+            self._assert_check_fails_on_category(repo, "zenodo_cff_spdx")
+
     def test_missing_third_party_datasets_skip_gracefully(self) -> None:
         """Vérifie le comportement [SKIP] propre lorsque NRC-VAD/DIMA/FANCat sont absents."""
         lex_dir = REPO_ROOT / "extensions" / "lexicon"

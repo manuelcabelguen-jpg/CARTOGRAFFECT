@@ -48,11 +48,17 @@ with zero non-commercial (NC) restriction on any code or v3.0.0 artifact:
    (SPDX-License-Identifier: CC-BY-4.0), aligned with Nature / TOP / FAIR4RS
    open-science standards. See LICENSE-CC-BY-4.0.md.
 
-3. Frozen v2.1.0 archival directories & third-party datasets:
+3. Frozen v2.1.0 archival directories, third-party datasets & Base 86 derived exports:
    - Legacy secondary-prover directories (rocq/, agda/, dafny/, smt/, tla/) are
      preserved read-only from the frozen v2.1.0 snapshot (archived tag v2.1.0).
    - Non-redistributable third-party datasets (NRC-VAD v2.1, DIMA, FANCat) are
      excluded from Git tracking and documented in DATA_PROVENANCE.md and
      extensions/lexicon/THIRD_PARTY_NOTICES.md.
+   - Derived Base 86 exports incorporating scores or annotations from those
+     third-party corpora (NRC-VAD v2.1, FANCat, DIMA) are strictly scoped under
+     CC BY-NC-SA 4.0 (non-commercial research and clinical use only, subject to
+     upstream third-party terms documented in DATA_PROVENANCE.md). This scoped
+     third-party perimeter never applies to source code (AGPL-3.0-or-later) or
+     to project-authored texts, manuscript, and tables (CC-BY-4.0).
 
 Contact: manuelcabelguen@gmail.com

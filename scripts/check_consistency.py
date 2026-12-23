@@ -815,6 +815,19 @@ def _check_strate0_integrity(
     return cat
 
 
+def _is_scoped_base86_nc_notice(text: str) -> bool:
+    """Autorise la mention non commerciale uniquement si chaque occurrence appartient à une clause Base 86 / DATA_PROVENANCE.md (S1/D4)."""
+    paragraphs = re.split(r"\n\s*\n", text)
+    found_any = False
+    for para in paragraphs:
+        if NC_LICENSE_PATTERN.search(para):
+            found_any = True
+            low = para.lower()
+            if not (("base 86" in low) and ("data_provenance.md" in low) and ("third-party" in low or "tiers" in low)):
+                return False
+    return found_any
+
+
 def _check_zenodo_cff_spdx(
     root: Path,
     zenodo_data: dict[str, Any] | None,
@@ -871,7 +884,8 @@ def _check_zenodo_cff_spdx(
             has_ccby = "cc-by-4.0" in low or "cc by 4.0" in low
             has_nc = bool(NC_LICENSE_PATTERN.search(val))
             has_cipo = "1233199" in low
-            if has_nc:
+            nc_allowed = (field_name == "notes") and has_nc and _is_scoped_base86_nc_notice(val)
+            if has_nc and not nc_allowed:
                 cat.fail(f".zenodo.json['{field_name}'] contient encore une clause non commerciale (NC) interdite.")
             elif not (has_agpl and has_ccby):
                 cat.fail(
@@ -879,6 +893,8 @@ def _check_zenodo_cff_spdx(
                 )
             elif not has_cipo:
                 cat.fail(f".zenodo.json['{field_name}'] doit mentionner l'enregistrement CIPO/OPIC 1233199.")
+            elif nc_allowed:
+                cat.ok(f".zenodo.json['{field_name}'] conforme (3 périmètres S1/D4 : AGPL + CC-BY-4.0 + Base 86 tiers/DATA_PROVENANCE.md + 1233199)")
             else:
                 cat.ok(f".zenodo.json['{field_name}'] conforme (AGPL-3.0-or-later + CC-BY-4.0 + 1233199, 0 NC)")
 
@@ -887,12 +903,17 @@ def _check_zenodo_cff_spdx(
     else:
         cat.ok("manifest.json JSON valide")
         m_lic = manifest_data.get("licenses", {})
+        b86_policy = m_lic.get("base86_third_party_derived_exports_policy", "")
+        manifest_without_b86_policy = json.loads(json.dumps(manifest_data))
+        manifest_without_b86_policy.get("licenses", {}).pop("base86_third_party_derived_exports_policy", None)
         if m_lic.get("code_spdx") != "AGPL-3.0-or-later" or m_lic.get("docs_and_data_spdx") != "CC-BY-4.0":
             cat.fail(f"manifest.json licenses invalides : {m_lic!r}")
-        elif NC_LICENSE_PATTERN.search(json.dumps(manifest_data)):
-            cat.fail("manifest.json contient encore une référence de licence NC interdite.")
+        elif NC_LICENSE_PATTERN.search(json.dumps(manifest_without_b86_policy)):
+            cat.fail("manifest.json contient encore une référence de licence NC interdite hors clause Base 86.")
+        elif isinstance(b86_policy, str) and NC_LICENSE_PATTERN.search(b86_policy) and not _is_scoped_base86_nc_notice(b86_policy):
+            cat.fail("manifest.json licenses.base86_third_party_derived_exports_policy contient une clause NC non bornée.")
         else:
-            cat.ok("manifest.json licenses = AGPL-3.0-or-later (code) / CC-BY-4.0 (docs & tables)")
+            cat.ok("manifest.json licenses = AGPL-3.0-or-later (code) / CC-BY-4.0 (docs & tables) [+ clause Base 86 ciblée]")
 
     cff_candidates = sorted({
         rel for rel in (set(tracked_files) | set(all_repo_files))
@@ -937,14 +958,18 @@ def _check_zenodo_cff_spdx(
         cat.fail("Fichier racine NOTICE manquant.")
     else:
         notice_text = _read_text(notice_path)
-        if NC_LICENSE_PATTERN.search(notice_text):
-            cat.fail("NOTICE contient encore une clause de licence NC interdite.")
+        notice_has_nc = bool(NC_LICENSE_PATTERN.search(notice_text))
+        notice_nc_allowed = notice_has_nc and _is_scoped_base86_nc_notice(notice_text)
+        if notice_has_nc and not notice_nc_allowed:
+            cat.fail("NOTICE contient encore une clause de licence NC interdite non bornée à Base 86.")
         elif "®" in notice_text and "no ® trademark symbol" not in notice_text:
             cat.fail("NOTICE contient encore le symbole '®' non justifié.")
         elif "AGPL-3.0-or-later" not in notice_text or "CC-BY-4.0" not in notice_text:
             cat.fail("NOTICE doit documenter la séparation physique AGPL-3.0-or-later / CC-BY-4.0.")
         elif "LICENSE-CC-BY-4.0.md" not in notice_text:
             cat.fail("NOTICE doit référencer LICENSE-CC-BY-4.0.md.")
+        elif notice_nc_allowed:
+            cat.ok("NOTICE conforme (séparation physique AGPL-3.0-or-later / CC-BY-4.0 + clause Base 86 ciblée DATA_PROVENANCE.md)")
         else:
             cat.ok("NOTICE conforme (séparation physique AGPL-3.0-or-later / CC-BY-4.0, 0 NC)")
 

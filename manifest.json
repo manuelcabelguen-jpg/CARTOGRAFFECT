@@ -179,6 +179,7 @@
     "code_and_proofs_license": "GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later) — LICENSE",
     "docs_and_taxonomy_license": "Creative Commons Attribution 4.0 International (CC-BY-4.0) — LICENSE-CC-BY-4.0.md",
     "physical_separation_policy": "Strict physical separation by file type (no hybrid NC clause): all source code, scripts, and formal proofs are licensed solely under OSI-approved AGPL-3.0-or-later; all texts, manuscript (docs/), documentation, and taxonomic tables are licensed under CC-BY-4.0. Zero non-commercial (NC) restriction applies to any source code or v3.0.0 artifact.",
+    "base86_third_party_derived_exports_policy": "Base 86 derived exports incorporating scores or annotations from non-redistributable third-party corpora (NRC-VAD v2.1, FANCat, DIMA) are strictly scoped under CC BY-NC-SA 4.0 (non-commercial research and clinical use only, subject to upstream third-party terms documented in DATA_PROVENANCE.md). This scoped third-party perimeter never affects source code (AGPL-3.0-or-later) or project-authored texts, manuscript, and tables (CC-BY-4.0).",
     "non_commercial_clauses_in_code": false
   }
 }

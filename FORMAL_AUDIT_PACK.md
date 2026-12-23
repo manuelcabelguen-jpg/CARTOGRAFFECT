@@ -7,7 +7,7 @@
 >
 > | # | Pilier architectural v3.0 (`DECISIONS_V3.md`) | Théorème de référence | Fichier : Ligne | Axiomes (`#print axioms`) |
 > |---:|:---|:---|:---|:---|
-> | **P1** | **Option 1A** — Découplage strict `(X, Y, Z)` / canal autonome `A ≥ 0` et surjectivité conjointe | `projectToCoreAffect_surjective` *(+ `autonomousActivation_decoupled_from_core`)* | `Cartograffect/CoreAffect.lean:844` *(`AffectiveMatrix.lean:779`)* | `[propext, Classical.choice, Quot.sound]` |
+> | **P1** | **Option 1A** — Contrôlabilité instrumentale stricte `Y`, invariance vis-à-vis de la mobilisation allostatique transversale et surjectivité conjointe | `projectToCoreAffect_surjective` *(+ `allostaticMobilization_decoupled_from_core`)* | `Cartograffect/CoreAffect.lean:844` *(`AffectiveMatrix.lean:779`)* | `[propext, Classical.choice, Quot.sound]` |
 > | **P2** | **Arbitrage 4** — Validité géométrique et conservation `L1` sous partage positif `(π_A, π_C)` | `deployCouplingWithPrecision_valid` *(+ `apportionRay_exact`)* | `Cartograffect/CoreAffect.lean:488` *(`:345`)* | `[propext, Classical.choice, Quot.sound]` |
 > | **P3** | **Option 2a** — Convergence allostatique pas-à-pas stricte et court-circuit unique `2 → 0` | `dissipation_reaches_veille` *(+ `dissipation_from_ge2_never_visits_surprise`)* | `Cartograffect/CoreAffect.lean:1308` *(`:1163`)* | `[propext, Classical.choice, Quot.sound]` |
 > | **P4** | **Priorité hédonique (P4) & Antagonisme** — Inversion universelle de valence par morceaux | `antagonistPoint_inverts_hedonic_polarity` *(+ `antagonistPoint_piecewise`)* | `Cartograffect/AffectiveMatrix.lean:731` *(`:569`)* | `[propext, Classical.choice, Quot.sound]` |
@@ -50,7 +50,7 @@ Afin de faciliter l'audit par un vérificateur mathématique indépendant, les *
 
 ### Liaison entre le noyau formel Lean 4, la géométrie en surface remplie et le Tableau 1b
 
-Sur le plan architectural, l'équation de couronne certifiée dans `Cartograffect/CoreAffect.lean` (`|x| + |y| = 2z - 2`) formalise exactement la **frontière de saturation / capacité** ($A = 1$) des couches planes à surface remplie $|x| + |y| \le R(Z)$. L'activation autonome `autonomousActivation` (`A ≥ 0`, prouvée orthogonale par `autonomousActivation_decoupled_from_core` dans `Cartograffect/AffectiveMatrix.lean:779`) paramètre la modulation radiale $A \in (0, 1]$ dans la surface intérieure indépendamment de $(X, Y)$ et sans imposer $A' = A$ entre pôles antagonistes. Enfin, les **17 constructeurs** de `FunctionalSubsector` (`Cartograffect/AffectiveTaxonomy.lean:118-136`), couplés aux théorèmes d'échange contralatéral `contralateral_swaps_amplitudes` (`Cartograffect/AffectiveMatrix.lean:334`) et `contralateral_group_bindings` (`Cartograffect/AffectiveTaxonomy.lean:307`), fondent en correspondance 1-à-1 les **8 paires antagonistes conjuguées** (`A1, A2, D1, D2` et `L1, L2, L3, L4`) et le 17ᵉ sous-secteur central `(0, 0, Z)` du Tableau 1b de [`docs/01-Article_Cartograffect.md`](docs/01-Article_Cartograffect.md).
+Sur le plan architectural, l'équation de couronne certifiée dans `Cartograffect/CoreAffect.lean` (`|x| + |y| = 2z - 2`) formalise exactement la **frontière de saturation / capacité** ($|x| + |y| = R(Z)$) des couches planes à surface remplie $|x| + |y| \le R(Z)$. L'indicateur scalaire `allostaticMobilization` (dont l'invariance vis-à-vis de $(X, Y, Z)$ est prouvée par `allostaticMobilization_decoupled_from_core` dans `Cartograffect/AffectiveMatrix.lean:779`) qualifie transversalement l'amplitude de mobilisation allostatique de la trajectoire — sans constituer une coordonnée spatiale ni un canal formel supplémentaire et sans imposer d'égalité d'amplitude entre pôles antagonistes. Enfin, les **17 constructeurs** de `FunctionalSubsector` (`Cartograffect/AffectiveTaxonomy.lean:118-136`), couplés aux théorèmes d'échange contralatéral `contralateral_swaps_amplitudes` (`Cartograffect/AffectiveMatrix.lean:334`) et `contralateral_group_bindings` (`Cartograffect/AffectiveTaxonomy.lean:307`), fondent en correspondance 1-à-1 les **8 paires antagonistes conjuguées** (`A1, A2, D1, D2` et `L1, L2, L3, L4`) et le 17ᵉ sous-secteur central `(0, 0, Z)` du Tableau 1b de [`docs/01-Article_Cartograffect.md`](docs/01-Article_Cartograffect.md).
 
 ---
 
@@ -92,8 +92,8 @@ Sur le plan architectural, l'équation de couronne certifiée dans `Cartograffec
 | 25 | `Cartograffect/CoreAffect.lean:709` | `deployCouplingWithPrecision_budget_conservation` | Conservation `|X| + |Y| = 2d + 2` sur toute couronne `Z = d + 2 ≥ 2` | `[propext, Classical.choice, Quot.sound]` |
 | 26 | `Cartograffect/CoreAffect.lean:727` | `dual_engaged_yields_diagonal_z2_precision` | Invariance diagonale en `Z = 2` quels que soient `(π_A, π_C)` | `[propext, Classical.choice, Quot.sound]` |
 | 27 | `Cartograffect/CoreAffect.lean:759` | `symmetric_precision_never_lateral` | Impossibilité géométrique des positions latérales sous précisions symétriques | `[propext, Classical.choice, Quot.sound]` |
-| 28 | `Cartograffect/CoreAffect.lean:771` | `projectToCoreAffect_independent_of_activation` | Indépendance stricte de `(X, Y, Z)` vis-à-vis du canal autonome `A ≥ 0` (Option 1A) | `[none]` |
-| 29 | `Cartograffect/CoreAffect.lean:844` | `projectToCoreAffect_surjective` | Surjectivité conjointe sur tout `p` valide et tout niveau autonome `a : Nat` (Option 1A) | `[propext, Classical.choice, Quot.sound]` |
+| 28 | `Cartograffect/CoreAffect.lean:771` | `projectToCoreAffect_invariant_under_mobilization` | Invariance stricte de `(X, Y, Z)` vis-à-vis de la mobilisation allostatique transversale (Option 1A) | `[none]` |
+| 29 | `Cartograffect/CoreAffect.lean:844` | `projectToCoreAffect_surjective` | Surjectivité conjointe sur tout `p` valide et toute amplitude de mobilisation `a : Nat` (Option 1A) | `[propext, Classical.choice, Quot.sound]` |
 | 30 | `Cartograffect/CoreAffect.lean:999` | `engineStep_canonical_trajectory` | Trajectoire canonique complète `(0,0,0) → (0,0,1) → (0,0,2) → (0,2,2)` | `[propext, Quot.sound]` |
 | 31 | `Cartograffect/CoreAffect.lean:1058` | `engineStep_surprise_to_crown` | Déploiement sur couronne en 2 pas depuis tout état projeté en `Surprise (0,0,1)` | `[propext, Classical.choice, Quot.sound]` |
 | 32 | `Cartograffect/CoreAffect.lean:1138` | `dissipationStep_valid` | Préservation de `isValidCoreAffect` par l'opérateur `dissipationStep` | `[propext, Classical.choice, Quot.sound]` |
@@ -124,8 +124,8 @@ Sur le plan architectural, l'équation de couronne certifiée dans `Cartograffec
 | 52 | `Cartograffect/AffectiveMatrix.lean:628` | `transferUnitXtoY_preserves_sum` | Conservation de `|X| + |Y|` par transfert élémentaire `X → Y` dans le quadrant | `[propext, Quot.sound]` |
 | 53 | `Cartograffect/AffectiveMatrix.lean:650` | `transferUnitYtoX_preserves_sum` | Conservation de `|X| + |Y|` par transfert élémentaire `Y → X` dans le quadrant | `[propext, Quot.sound]` |
 | 54 | `Cartograffect/AffectiveMatrix.lean:731` | `antagonistPoint_inverts_hedonic_polarity` | Inversion universelle de la polarité hédonique par `antagonistPoint` sur `ℤ × ℤ × ℕ` | `[propext, Classical.choice, Quot.sound]` |
-| 55 | `Cartograffect/AffectiveMatrix.lean:779` | `autonomousActivation_decoupled_from_core` | Orthogonalité du canal autonome `A ≥ 0` vis-à-vis du Noyau et de la valence (Option 1A) | `[propext, Classical.choice, Quot.sound]` |
-| 56 | `Cartograffect/AffectiveMatrix.lean:796` | `evaluateMatrix_core_antagonist_independent` | Invariance de `core`, `antagonist` et `autonomousActivation` vis-à-vis du mapping | `[propext, Classical.choice, Quot.sound]` |
+| 55 | `Cartograffect/AffectiveMatrix.lean:779` | `allostaticMobilization_decoupled_from_core` | Invariance du Noyau, de `Y` et de la valence vis-à-vis de la mobilisation allostatique transversale (Option 1A) | `[propext, Classical.choice, Quot.sound]` |
+| 56 | `Cartograffect/AffectiveMatrix.lean:796` | `evaluateMatrix_core_antagonist_independent` | Invariance de `core`, `antagonist` et `allostaticMobilization` vis-à-vis du mapping | `[propext, Classical.choice, Quot.sound]` |
 | 57 | `Cartograffect/AffectiveMatrix.lean:808` | `mapping_independent_antagonist_invariants` | Invariants géométriques d'antagonisme indépendants des correspondances lexicales | `[propext, Classical.choice, Quot.sound]` |
 
 ### 2.4. `Cartograffect/AffectiveTaxonomy.lean` (16 théorèmes non triviaux)
@@ -147,7 +147,7 @@ Sur le plan architectural, l'équation de couronne certifiée dans `Cartograffec
 | 70 | `Cartograffect/AffectiveTaxonomy.lean:444` | `matchesSubsector_toHedonicPolarity` | Détermination exacte de la polarité hédonique par le prédicat `matchesSubsector` | `[propext, Quot.sound]` |
 | 71 | `Cartograffect/AffectiveTaxonomy.lean:460` | `classifySubsector_determines_valence` | Consistance hédonique globale des 17 sous-secteurs avec `computeHedonicPolarity` | `[propext, Classical.choice, Quot.sound]` |
 | 72 | `Cartograffect/AffectiveTaxonomy.lean:547` | `end_to_end_coherence` | Existence et unicité du `TaxonomicState` terminal cohérent à 18 clauses (Option 1A) | `[propext, Classical.choice, Quot.sound]` |
-| 73 | `Cartograffect/AffectiveTaxonomy.lean:579` | `pipeline_decouples_point_and_activation` | Réalisation conjointe découplée de tout `p` valide et de tout canal `a : Nat` | `[propext, Classical.choice, Quot.sound]` |
+| 73 | `Cartograffect/AffectiveTaxonomy.lean:579` | `pipeline_dissociates_point_and_mobilization` | Réalisation conjointe dissociée de tout `p` valide et de toute amplitude de mobilisation `a : Nat` | `[propext, Classical.choice, Quot.sound]` |
 
 ### 2.5. `Cartograffect/AffectiveDynamics.lean` (13 théorèmes non triviaux)
 
@@ -241,8 +241,8 @@ Sur le plan architectural, l'équation de couronne certifiée dans `Cartograffec
 | 144 | `Cartograffect/EndToEndBridge.lean:126` | `triggerSecondaryGradient_enters_z2_contingency` | Transition pré-contingente → `RollsContingency` caractérisant `reward` (`Y > 0`), `delivery` (`X*Y > 0`) et `Calme` (`Pun−`) | `[propext, Classical.choice, Quot.sound]` |
 | 145 | `Cartograffect/EndToEndBridge.lean:151` | `p2_negative_charge_enters_z2_contingencies` | Bifurcation markovienne P2 depuis `Peur` (`Rew−`/`Pun+`) et `Tristesse` (`Pun−`/`Pun+`) & immunité de `Courage`/`Joie` (3b) | `[propext, Quot.sound]` |
 | 146 | `Cartograffect/EndToEndBridge.lean:180` | `vertical_operators_obey_stepwise_2a` | Conformité stricte de `nextStratumR5` et `dissipationStep` à `isValidVerticalStep2a` (2a) | `[propext, Classical.choice, Quot.sound]` |
-| 147 | `Cartograffect/EndToEndBridge.lean:224` | `unified_and_circular_to_taxonomy_coherence` | Cohérence de la loi unifiée et du circuit fermé vers la Taxonomie neutre avec canal `A ≥ 0` | `[propext, Classical.choice, Quot.sound]` |
-| 148 | `Cartograffect/EndToEndBridge.lean:277` | `full_end_to_end_v3_coherence` | Théorème de synthèse v3.0 (unicité terminale, canal `A ≥ 0`, antagonisme, descente 2a, borne `Z = 2`) | `[propext, Classical.choice, Quot.sound]` |
+| 147 | `Cartograffect/EndToEndBridge.lean:224` | `unified_and_circular_to_taxonomy_coherence` | Cohérence de la loi unifiée et du circuit fermé vers la Taxonomie neutre et mobilisation transversale | `[propext, Classical.choice, Quot.sound]` |
+| 148 | `Cartograffect/EndToEndBridge.lean:277` | `full_end_to_end_v3_coherence` | Théorème de synthèse v3.0 (unicité terminale, mobilisation transversale, antagonisme, descente 2a, borne `Z = 2`) | `[propext, Classical.choice, Quot.sound]` |
 
 ---
 
@@ -297,7 +297,7 @@ Ces 21 déclarations `theorem` exportées (également auditées par `#print axio
 | C13 | `extensions/predictive_engine/PredictiveEngineCanonical.lean:603` | `lyapunov_strict_decrease_active_free` | Décroissance stricte `V(dst) < V(src)` en régime libre sans extinction passive | `[propext, Quot.sound]` |
 | C14 | `extensions/predictive_engine/PredictiveEngineCanonical.lean:657` | `passive_extinction_requires_delta_pos` | Nécessité de `δ_A > 0 ∨ δ_C > 0` pour toute extinction passive à bruit nul | `[propext]` |
 | C15 | `extensions/predictive_engine/PredictiveEngineCanonical.lean:711` | `canonical_project_z2_contingency_bound` | Coïncidence des contingences en `Z = 2` et annulation identique (`none`) pour tout `Z ≠ 2` | `[propext, Classical.choice, Quot.sound]` |
-| C16 | `extensions/predictive_engine/PredictiveEngineCanonical.lean:739` | `canonical_attentional_domain_to_taxonomy_coherent` | Cohérence terminale vers `TaxonomicState` neutre avec canal `A ≥ 0` et borne `Z ≤ 5` | `[propext, Classical.choice, Quot.sound]` |
+| C16 | `extensions/predictive_engine/PredictiveEngineCanonical.lean:739` | `canonical_attentional_domain_to_taxonomy_coherent` | Cohérence terminale vers `TaxonomicState` neutre avec mobilisation transversale et borne `Z ≤ 5` | `[propext, Classical.choice, Quot.sound]` |
 
 ### 4.2. Lemmes auxiliaires élémentaires et corollaires d'interface isolés (5 déclarations)
 
@@ -353,7 +353,7 @@ Cartograffect/AuditTests.lean:77:0: info: 'Cartograffect.CoreAffect.axial_to_dia
 Cartograffect/AuditTests.lean:78:0: info: 'Cartograffect.CoreAffect.deployCouplingWithPrecision_budget_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cartograffect/AuditTests.lean:79:0: info: 'Cartograffect.CoreAffect.dual_engaged_yields_diagonal_z2_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cartograffect/AuditTests.lean:80:0: info: 'Cartograffect.CoreAffect.symmetric_precision_never_lateral' depends on axioms: [propext, Classical.choice, Quot.sound]
-Cartograffect/AuditTests.lean:81:0: info: 'Cartograffect.CoreAffect.projectToCoreAffect_independent_of_activation' does not depend on any axioms
+Cartograffect/AuditTests.lean:81:0: info: 'Cartograffect.CoreAffect.projectToCoreAffect_invariant_under_mobilization' does not depend on any axioms
 Cartograffect/AuditTests.lean:82:0: info: 'Cartograffect.CoreAffect.projectToCoreAffect_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cartograffect/AuditTests.lean:83:0: info: 'Cartograffect.CoreAffect.engineStep_canonical_trajectory' depends on axioms: [propext, Quot.sound]
 Cartograffect/AuditTests.lean:84:0: info: 'Cartograffect.CoreAffect.engineStep_surprise_to_crown' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -386,7 +386,7 @@ Cartograffect/AuditTests.lean:112:0: info: 'Cartograffect.AffectiveMatrix.antago
 Cartograffect/AuditTests.lean:113:0: info: 'Cartograffect.AffectiveMatrix.transferUnitXtoY_preserves_sum' depends on axioms: [propext, Quot.sound]
 Cartograffect/AuditTests.lean:114:0: info: 'Cartograffect.AffectiveMatrix.transferUnitYtoX_preserves_sum' depends on axioms: [propext, Quot.sound]
 Cartograffect/AuditTests.lean:115:0: info: 'Cartograffect.AffectiveMatrix.antagonistPoint_inverts_hedonic_polarity' depends on axioms: [propext, Classical.choice, Quot.sound]
-Cartograffect/AuditTests.lean:116:0: info: 'Cartograffect.AffectiveMatrix.autonomousActivation_decoupled_from_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cartograffect/AuditTests.lean:116:0: info: 'Cartograffect.AffectiveMatrix.allostaticMobilization_decoupled_from_core' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cartograffect/AuditTests.lean:117:0: info: 'Cartograffect.AffectiveMatrix.evaluateMatrix_core_antagonist_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cartograffect/AuditTests.lean:118:0: info: 'Cartograffect.AffectiveMatrix.mapping_independent_antagonist_invariants' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cartograffect/AuditTests.lean:121:0: info: 'Cartograffect.AffectiveTaxonomy.canonical_crown_counts_certified' depends on axioms: [propext, Quot.sound]
@@ -404,7 +404,7 @@ Cartograffect/AuditTests.lean:132:0: info: 'Cartograffect.AffectiveTaxonomy.clas
 Cartograffect/AuditTests.lean:133:0: info: 'Cartograffect.AffectiveTaxonomy.matchesSubsector_toHedonicPolarity' depends on axioms: [propext, Quot.sound]
 Cartograffect/AuditTests.lean:134:0: info: 'Cartograffect.AffectiveTaxonomy.classifySubsector_determines_valence' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cartograffect/AuditTests.lean:135:0: info: 'Cartograffect.AffectiveTaxonomy.end_to_end_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
-Cartograffect/AuditTests.lean:136:0: info: 'Cartograffect.AffectiveTaxonomy.pipeline_decouples_point_and_activation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cartograffect/AuditTests.lean:136:0: info: 'Cartograffect.AffectiveTaxonomy.pipeline_dissociates_point_and_mobilization' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cartograffect/AuditTests.lean:139:0: info: 'Cartograffect.AffectiveDynamics.isValidCoreAffectB_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cartograffect/AuditTests.lean:140:0: info: 'Cartograffect.AffectiveDynamics.canonicalDepthKernel_reaches_crown' depends on axioms: [propext, Classical.choice, Quot.sound]
 Cartograffect/AuditTests.lean:141:0: info: 'Cartograffect.AffectiveDynamics.canonicalDepthKernel_reaches_lateral' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -12,8 +12,8 @@ quatre arbitrages verrouillés de `DECISIONS_V3.md` (Options 1A, 2a, 3b, 4) :
 
 Implémente :
   1. L'isomorphisme exact Phi : Omega_II ([A/C]) <-> Omega_I ((X,Y,0)) sous contrainte L1 = 2,
-     la dualité transposée exacte entre le Croisement I et le Croisement II, et le canal
-     d'activation autonome indépendant `activation_autonome >= 0` (Option 1A).
+     la dualité transposée exacte entre le Croisement I et le Croisement II, et la dissociation
+     entre contrôlabilité instrumentale `Y` et mobilisation allostatique transversale (`mobilisation_allostatique`, Option 1A).
   2. La projection perceptible certifiée Pi_Z : (A,C,Z,pi_A,pi_C,susp) -> (X,Y,Z) conforme
      au postulat géométrique des couronnes (Z = 0 Veille, Z = 1 Surprise, Z >= 2 avec R(Z) = 2Z - 2,
      régimes continus discrets par défaut 0..5) et l'antagonisme statique involutif.
@@ -900,14 +900,14 @@ class InterfaceAttentionnelle:
 
 @dataclass(frozen=True)
 class EtatCircuitCirculaire:
-    """État global fermé du circuit continu à 6 opérateurs (Option 1A : canal autonome indépendant)."""
+    """État global fermé du circuit continu à 6 opérateurs (Option 1A : contrôlabilité stricte Y et mobilisation allostatique transversale)."""
     subjectif_cache: EtatsCachesSubjectifs
     perceptif_cache: EtatsCachesPerceptifs
     corps_env: EtatCorpsEnvironnement
     seuil_sensoriel: int = 1
     seuil_resorption: int = 1
     attention: InterfaceAttentionnelle = InterfaceAttentionnelle()
-    activation_autonome: float = 0.0
+    mobilisation_allostatique: float = 0.0
 
     def __post_init__(self) -> None:
         if self.seuil_resorption > self.seuil_sensoriel:
@@ -915,9 +915,9 @@ class EtatCircuitCirculaire:
                 f"Invariant d'hystérésis violé : seuil_resorption ({self.seuil_resorption}) > "
                 f"seuil_sensoriel ({self.seuil_sensoriel})."
             )
-        if self.activation_autonome < 0.0:
+        if self.mobilisation_allostatique < 0.0:
             raise ValueError(
-                f"Le canal d'activation autonome A doit être >= 0.0 (reçu : {self.activation_autonome})."
+                f"L'indicateur de mobilisation allostatique doit être >= 0.0 (reçu : {self.mobilisation_allostatique})."
             )
 
     @classmethod
@@ -926,7 +926,7 @@ class EtatCircuitCirculaire:
             subjectif_cache=EtatsCachesSubjectifs(0, True, False),
             perceptif_cache=EtatsCachesPerceptifs(0, True),
             corps_env=EtatCorpsEnvironnement(0),
-            activation_autonome=0.0,
+            mobilisation_allostatique=0.0,
         )
 
 
@@ -942,7 +942,7 @@ class TraceCycle6Operations:
     coord_proto_spatiale: Tuple[int, int, int]
     coord_noyau_affectif: Tuple[int, int, int]
     coord_antagoniste: Tuple[int, int, int]
-    activation_autonome: float
+    mobilisation_allostatique: float
     voie_ascendante_reflexive: str
     voie_descendante_politique: str
     # Op. 4 : Croisement II rétroactif sub-personnel
@@ -1067,7 +1067,7 @@ class CircuitCirculaireCartograffect:
             and next_perc.ecart_afferent < etat.seuil_resorption
             and not next_subj.suspension_descendante
         )
-        next_activation = 0.0 if retour_veille_basale else etat.activation_autonome
+        next_mobilisation = 0.0 if retour_veille_basale else etat.mobilisation_allostatique
 
         etat_suivant = EtatCircuitCirculaire(
             subjectif_cache=next_subj,
@@ -1076,7 +1076,7 @@ class CircuitCirculaireCartograffect:
             seuil_sensoriel=etat.seuil_sensoriel,
             seuil_resorption=etat.seuil_resorption,
             attention=etat.attention,
-            activation_autonome=next_activation,
+            mobilisation_allostatique=next_mobilisation,
         )
         a_next = self.op1_sortie_subjective(etat_suivant)
         c_next = self.op2_sortie_perceptive(etat_suivant)
@@ -1098,7 +1098,7 @@ class CircuitCirculaireCartograffect:
             coord_proto_spatiale=proto,
             coord_noyau_affectif=coord_z,
             coord_antagoniste=coord_ant,
-            activation_autonome=etat.activation_autonome,
+            mobilisation_allostatique=etat.mobilisation_allostatique,
             voie_ascendante_reflexive=voie_asc,
             voie_descendante_politique=voie_desc,
             canal_subjectif=ch_subj,
@@ -1127,7 +1127,7 @@ class CircuitCirculaireCartograffect:
     def vers_coordonnees_cartograffect(trace: TraceCycle6Operations) -> Dict[str, Any]:
         """
         Exporte un état du circuit au format standardisé `CoreAffect` / `AffectiveMatrix`
-        (strictement valide au sens d'`isValidCoreAffect`, avec canal autonome indépendant).
+        (strictement valide au sens d'`isValidCoreAffect`, avec indicateur de mobilisation allostatique transversale).
         """
         x, y, z = trace.coord_noyau_affectif
         ax, ay, az = trace.coord_antagoniste
@@ -1137,7 +1137,7 @@ class CircuitCirculaireCartograffect:
             "couplage_AC": trace.noeud_courant.couplage_croisement_ii,
             "coordonnees_noyau": {"X": x, "Y": y, "Z": z},
             "coordonnees_antagoniste": {"X": ax, "Y": ay, "Z": az},
-            "activation_autonome": trace.activation_autonome,
+            "mobilisation_allostatique": trace.mobilisation_allostatique,
             "valide_noyau_affectif": est_valide_noyau_affectif(x, y, z),
             "rayon_couronne_z": rayon_couronne(z),
             "coherence_interne_externe": trace.noeud_courant.coherence_interne_externe,
