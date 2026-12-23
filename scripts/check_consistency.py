@@ -574,9 +574,9 @@ def _check_version_parity(
         raw_ms_ver = manifest_data.get("strate_0_core", {}).get("manuscript", {}).get("version")
         if not isinstance(raw_ms_ver, str) or not SEMVER_RE.fullmatch(raw_ms_ver):
             cat.fail(f"manifest.json strate_0_core.manuscript.version='{raw_ms_ver}' invalide (SemVer X.Y.Z requis).")
-        elif raw_ms_ver.split(".")[:2] != version.split(".")[:2]:
+        elif raw_ms_ver.split(".")[0] != version.split(".")[0]:
             cat.fail(
-                f"manifest.json strate_0_core.manuscript.version='{raw_ms_ver}' doit partager major.minor avec VERSION '{version}'."
+                f"manifest.json strate_0_core.manuscript.version='{raw_ms_ver}' doit partager le même majeur que VERSION '{version}'."
             )
         else:
             ms_ver = raw_ms_ver
@@ -730,6 +730,12 @@ def _check_strate0_integrity(
         isolation_targets.append(canon_ext_path)
     else:
         cat.fail("extensions/predictive_engine/PredictiveEngineCanonical.lean introuvable.")
+    for extra_ext_rel in ("Cartograffect/AllostaticKinetics.lean", "Cartograffect/TaxonomyVoieB246.lean"):
+        extra_ext_path = root / extra_ext_rel
+        if extra_ext_path.is_file():
+            isolation_targets.append(extra_ext_path)
+        else:
+            cat.fail(f"{extra_ext_rel} introuvable.")
 
     lex_import_hits: list[str] = []
     for path in isolation_targets:
@@ -964,6 +970,7 @@ def _check_zenodo_cff_spdx(
         root / "scripts",
         root / "tests",
         root / "extensions/predictive_engine",
+        root / "extensions/tableau1b",
         root / "extensions/in_silico/pyproject.toml",
         root / "extensions/in_silico/src",
         root / "extensions/in_silico/experiments",
@@ -1384,6 +1391,9 @@ def _check_site_payload_contract(
         (s0_pay.get("sorry_count") == 0, "sorry_count != 0"),
         (s0_pay.get("native_decide_count") == 0, "native_decide_count != 0"),
         (s0_pay.get("python_unit_tests_count") == 11, "python_unit_tests_count != 11"),
+        (s0_pay.get("allostatic_kinetics_extension", {}).get("exported_declarations") == 11, "allostatic_kinetics_extension.exported_declarations != 11"),
+        (s0_pay.get("taxonomy_voie_b_246_extension", {}).get("states_count") == 246, "taxonomy_voie_b_246_extension.states_count != 246"),
+        (s0_pay.get("taxonomy_voie_b_246_extension", {}).get("exported_declarations") == 14, "taxonomy_voie_b_246_extension.exported_declarations != 14"),
         (s0_pay.get("predictions_count") == 5, "predictions_count != 5"),
         (annex_pay.get("sha256") == annex_man.get("sha256"), "exploratory_annexes.lexicon_176.sha256 mismatch"),
         (lic_pay.get("code_spdx") == lic_man.get("code_spdx") == "AGPL-3.0-or-later", "licenses.code_spdx mismatch"),

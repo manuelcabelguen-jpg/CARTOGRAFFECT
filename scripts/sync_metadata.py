@@ -207,9 +207,9 @@ def compute_sync_plan(root: Path) -> tuple[str, str, list[tuple[str, str, str]]]
         raise ValueError(
             f"manifest.json strate_0_core.manuscript.version='{manuscript_version}' invalide (SemVer X.Y.Z requis)."
         )
-    if manuscript_version.split(".")[:2] != version.split(".")[:2]:
+    if manuscript_version.split(".")[0] != version.split(".")[0]:
         raise ValueError(
-            f"manuscript.version='{manuscript_version}' doit partager major.minor avec VERSION='{version}'."
+            f"manuscript.version='{manuscript_version}' doit partager le même majeur que VERSION='{version}'."
         )
 
     lexicon_sha256 = hashlib.sha256(lexicon_file.read_bytes()).hexdigest()

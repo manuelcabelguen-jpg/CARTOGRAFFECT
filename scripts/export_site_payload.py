@@ -211,9 +211,9 @@ def build_site_payload(root: Path) -> dict[str, Any]:
     ms_ver = str(manifest.get("strate_0_core", {}).get("manuscript", {}).get("version", "")).strip()
     if not SEMVER_RE.fullmatch(ms_ver):
         raise ValueError(f"manifest.json strate_0_core.manuscript.version='{ms_ver}' invalide (SemVer X.Y.Z attendu).")
-    if ms_ver.split(".")[:2] != version.split(".")[:2]:
+    if ms_ver.split(".")[0] != version.split(".")[0]:
         raise ValueError(
-            f"manifest.json manuscript.version='{ms_ver}' doit partager major.minor avec VERSION '{version}'."
+            f"manifest.json manuscript.version='{ms_ver}' doit partager le même majeur que VERSION '{version}'."
         )
     if cff_ver != version:
         raise ValueError(f"CITATION.cff version='{cff_ver}' != VERSION '{version}'.")
@@ -267,6 +267,8 @@ def build_site_payload(root: Path) -> dict[str, Any]:
     custom_axioms_count = int(s0.get("custom_axioms_count", -1))
     normative_lean_modules = list(s0.get("normative_lean_modules", []))
     canonical_ext = s0.get("canonical_extension", {})
+    allostatic_ext = s0.get("allostatic_kinetics_extension", {})
+    taxonomy_b_ext = s0.get("taxonomy_voie_b_246_extension", {})
     manuscript_meta = s0.get("manuscript", {})
     py_meta = s0.get("python_isomorphic_engine", {})
 
@@ -497,6 +499,28 @@ def build_site_payload(root: Path) -> dict[str, Any]:
                 "theorems_own": ext_own,
                 "auxiliary_lemmas": ext_aux,
                 "exported_declarations": ext_total,
+            },
+            "allostatic_kinetics_extension": {
+                "path": str(allostatic_ext.get("path", "Cartograffect/AllostaticKinetics.lean")),
+                "python_tests_path": str(allostatic_ext.get("python_tests_path", "python/test_allostatic_kinetics.py")),
+                "option": str(allostatic_ext.get("option", "Option A2-beta")),
+                "exported_declarations": int(allostatic_ext.get("exported_declarations", 0)),
+                "python_unit_tests_count": int(allostatic_ext.get("python_unit_tests_count", 0)),
+                "sorry_count": int(allostatic_ext.get("sorry_count", -1)),
+                "native_decide_count": int(allostatic_ext.get("native_decide_count", -1)),
+                "feedback_on_rho_kappa": bool(allostatic_ext.get("feedback_on_rho_kappa", False)),
+            },
+            "taxonomy_voie_b_246_extension": {
+                "path": str(taxonomy_b_ext.get("path", "Cartograffect/TaxonomyVoieB246.lean")),
+                "source_js_path": str(taxonomy_b_ext.get("source_js_path", "extensions/tableau1b/tableau1b_data.js")),
+                "generator_script": str(taxonomy_b_ext.get("generator_script", "scripts/export_taxonomy_voie_b_246.js")),
+                "tests_path": str(taxonomy_b_ext.get("tests_path", "tests/test_taxonomy_voie_b_246.py")),
+                "exported_declarations": int(taxonomy_b_ext.get("exported_declarations", 0)),
+                "states_count": int(taxonomy_b_ext.get("states_count", 0)),
+                "inclusion_chain": str(taxonomy_b_ext.get("inclusion_chain", "")),
+                "sorry_count": int(taxonomy_b_ext.get("sorry_count", -1)),
+                "native_decide_count": int(taxonomy_b_ext.get("native_decide_count", -1)),
+                "third_party_corpora": list(taxonomy_b_ext.get("third_party_corpora", [])),
             },
             "python_unit_tests_count": python_unit_tests,
             "manuscript_path": str(manuscript_meta.get("path", "docs/01-Article_Cartograffect.md")),
