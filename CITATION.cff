@@ -6,8 +6,8 @@ authors:
   - family-names: "Cabelguen"
     given-names: "Manuel"
     email: "manuelcabelguen@gmail.com"
-version: "3.0.0"
-date-released: "2026-11-26"
+version: "3.0.1"
+date-released: "2026-12-23"
 doi: "10.5281/zenodo.23833938"
 url: "https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT"
 repository-code: "https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT"
@@ -19,7 +19,10 @@ identifiers:
     value: "10.5281/zenodo.23833938"
     description: "Zenodo software & formal compendium concept/version DOI"
   - type: doi
-    value: "10.5281/zenodo.24022795"
+    value: "10.5281/zenodo.24022794"
+    description: "Zenodo theoretical reference manuscript Concept DOI (latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25551357"
     description: "Zenodo theoretical reference manuscript DOI (v3.0.0)"
   - type: url
     value: "https://osf.io/z89sg"
@@ -35,7 +38,7 @@ keywords:
   - "computational psychiatry"
   - "L1 geometry"
   - "FAIR4RS"
-abstract: "CARTOGRAFFECT v3.0.0 Research Compendium: Strate 0 centers on Lean 4 (v4.35.0, Lake 5.0.0, Init only) as single reference formal prover across 8 normative modules (Cartograffect/) certifying 148 substantial theorems (169 exported declarations, 21 elementary lemmas, 8 pillar theorems, 0 sorryAx, 0 native_decide, 0 custom axioms; FORMAL_AUDIT_PACK.md), the dedicated extension PredictiveEngineCanonical.lean (16 own theorems + 5 auxiliaries = 21 declarations), the isomorphic exact integer Python engine (11 unit tests), and the theoretical manuscript (docs/01-Article_Cartograffect.md, continuous Z in [0, 5], canonical discretization Z in {0, 1, 2}, Option 1A strict instrumental Y with decoupled A >= 0, predictions P1-P5). Exploratory annexes (Cartograffect/Lexicon176.lean, docs/02-Inventaire_176.md, Strate 1 lexicon/in_silico satellites, frozen v2.1.0 multi-prover archive) remain strictly separated from the normative core. Code is licensed solely under AGPL-3.0-or-later; texts, manuscript, documentation, and taxonomic tables are licensed under CC-BY-4.0."
+abstract: "CARTOGRAFFECT v3.0.1 Research Compendium: Strate 0 centers on Lean 4 (v4.35.0, Lake 5.0.0, Init only) as single reference formal prover across 8 normative modules (Cartograffect/) certifying 148 substantial theorems (169 exported declarations, 21 elementary lemmas, 8 pillar theorems, 0 sorryAx, 0 native_decide, 0 custom axioms; FORMAL_AUDIT_PACK.md), the dedicated extension PredictiveEngineCanonical.lean (16 own theorems + 5 auxiliaries = 21 declarations), the isomorphic exact integer Python engine (11 unit tests), the canonical interactive Tableau 1b 2D/3D Explorer (110 landmarks across Z in {0..5}, zero third-party corpora), and the theoretical companion manuscript (docs/01-Article_Cartograffect.md, v3.0.0, continuous Z in [0, 5], canonical discretization Z in {0, 1, 2}, Option 1A strict instrumental Y with transversal allostatic mobilization [Option A1 internal scalar allostaticMobilization : Nat decoupled from (X, Y, Z); kinetic derivation deferred to Option A2 v3.1], Rolls 2005/2014/2025, Workflow C dual-register paired with Zenodo clinical preprint 10.5281/zenodo.24022794 / v3.0.0 10.5281/zenodo.25551357, predictions P1-P5). Exploratory annexes (Cartograffect/Lexicon176.lean, docs/02-Inventaire_176.md, Strate 1 in_silico satellite, frozen v2.1.0 multi-prover archive) remain strictly separated from the normative core; operational Base 86 / Normothymie work remains isolated on branch feat/lexicon176-radial-surface. Code is licensed solely under AGPL-3.0-or-later; texts, manuscript, documentation, and taxonomic tables are licensed under CC-BY-4.0."
 preferred-citation:
   type: article
   authors:
@@ -45,6 +48,6 @@ preferred-citation:
   title: "Cartographie des affects : une architecture hiérarchique de l'expérience affective fondée sur le traitement prédictif"
   year: 2026
   version: "3.0.0"
-  doi: "10.5281/zenodo.24022795"
-  url: "https://doi.org/10.5281/zenodo.24022795"
-  notes: "Reference theoretical manuscript (docs/01-Article_Cartograffect.md, CC-BY-4.0); CIPO / OPIC Copyright Registration No. 1233199."
+  doi: "10.5281/zenodo.25551357"
+  url: "https://doi.org/10.5281/zenodo.25551357"
+  notes: "Reference theoretical manuscript (docs/01-Article_Cartograffect.md, CC-BY-4.0); Concept DOI (latest version): 10.5281/zenodo.24022794 (v1.0.1 archived at 10.5281/zenodo.24022795); CIPO / OPIC Copyright Registration No. 1233199."

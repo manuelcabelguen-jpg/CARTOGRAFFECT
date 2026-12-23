@@ -1,8 +1,8 @@
 {
   "schema_version": "2.0.0",
   "compendium": "CARTOGRAFFECT Research Compendium",
-  "version": "3.0.0",
-  "release_date": "2026-11-26",
+  "version": "3.0.1",
+  "release_date": "2026-12-23",
   "single_source_of_truth": {
     "version_file": "VERSION",
     "changelog": "CHANGELOG.md",
@@ -98,6 +98,19 @@
       "path": "docs/01-Article_Cartograffect.md",
       "inventory_annex_path": "docs/02-Inventaire_176.md",
       "version": "3.0.0",
+      "editorial_workflow": "Workflow C (bi-registre)",
+      "register_role": "Strate 3b — Article compagnon formel (Lean 4 / équations)",
+      "clinical_preprint_strate_3a": {
+        "version": "3.0.0",
+        "doi": "10.5281/zenodo.24022794",
+        "version_doi": "10.5281/zenodo.25551357",
+        "repository": "Zenodo"
+      },
+      "rolls_references": [
+        "Rolls (2005)",
+        "Rolls (2014)",
+        "Rolls (2025)"
+      ],
       "predictions_count": 5,
       "continuous_depth_range": "Z in [0, 5]",
       "canonical_discretization": "Z in {0, 1, 2}",
@@ -159,9 +172,39 @@
       "results_summary": "extensions/in_silico/results/exp01_statistics.json"
     }
   },
+  "v3_locked_arbitrations": {
+    "s1_licenses_three_perimeters": {
+      "main_branch_policy": "Strict 2-perimeter separation on main: AGPL-3.0-or-later (code, scripts, Lean 4 proofs, Tableau 1b HTML) and CC-BY-4.0 (manuscript, docs, exports/tableau1b_v3.json); zero third-party corpora and zero non-commercial (NC) clause.",
+      "isolated_branch_note": "Operational Base 86 / Normothymie third-party-derived export scoping (S1 3-perimeter policy) remains isolated on branch feat/lexicon176-radial-surface and documented in DATA_PROVENANCE.md."
+    },
+    "s4_b2_taxonomy_counts": {
+      "canonical_foundation_states": 11,
+      "canonical_integer_taxonomy_states": 86,
+      "active_web_voie_b_states": 246,
+      "exploratory_annex_states": 176,
+      "deprecated_voie_a_states": 198,
+      "inclusion_formula": "11 subset 86 subset 246 (+ 176 exploratory annex; 198 deprecated Voie A historical projection)"
+    },
+    "s6_allostatic_mobilization": {
+      "option": "Option A1 (v3.0.x)",
+      "lean_field": "allostaticMobilization : Nat",
+      "python_field": "mobilisation_allostatique",
+      "decoupled_from_xyz": true,
+      "kinetic_derivation_deferred_to": "Option A2 (v3.1)"
+    },
+    "s7_rolls_and_editorial": {
+      "rolls_citation": "Rolls, 2014, 2025",
+      "rolls_full_coverage": "Rolls (2005, 2014, 2025)",
+      "editorial_workflow": "Workflow C (bi-registre)",
+      "strate_3a_clinical_zenodo_doi": "10.5281/zenodo.24022794",
+      "strate_3a_clinical_zenodo_v3_doi": "10.5281/zenodo.25551357",
+      "strate_3b_formal_zenodo_code_doi": "10.5281/zenodo.23833938"
+    }
+  },
   "identifiers": {
     "zenodo_code_doi": "10.5281/zenodo.23833938",
-    "zenodo_article_doi": "10.5281/zenodo.24022795",
+    "zenodo_article_doi": "10.5281/zenodo.24022794",
+    "zenodo_article_v3_doi": "10.5281/zenodo.25551357",
     "osf_url": "https://osf.io/z89sg",
     "cipo_registration": "CIPO / OPIC No. 1233199",
     "repository_url": "https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT"

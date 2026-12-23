@@ -66,8 +66,8 @@ def _replace_once(pattern: str, repl: str, text: str, label: str, flags: int = 0
     return new_text
 
 
-def _sync_citation_cff(text: str, version: str) -> str:
-    # 1. Champ racine `version: "..."`
+def _sync_citation_cff(text: str, version: str, manuscript_version: str) -> str:
+    # 1. Champ racine `version: "..."` (compendium logiciel)
     updated = _replace_once(
         r'^(version:\s*)"[^"\r\n]+"',
         rf'\g<1>"{version}"',
@@ -75,15 +75,15 @@ def _sync_citation_cff(text: str, version: str) -> str:
         "CITATION.cff top-level version",
         flags=re.MULTILINE,
     )
-    # 2. Mention (vX.Y.Z) dans la description du DOI manuscrit
+    # 2. Mention (vX.Y.Z) dans la description du DOI manuscrit (version figée du manuscrit clinique)
     updated = _replace_once(
         r'(description:\s*"Zenodo theoretical reference manuscript DOI \(v)\d+\.\d+\.\d+(\)")',
-        rf"\g<1>{version}\g<2>",
+        rf"\g<1>{manuscript_version}\g<2>",
         updated,
         "CITATION.cff manuscript DOI description",
         flags=re.MULTILINE,
     )
-    # 3. Mention CARTOGRAFFECT vX.Y.Z dans l'abstract
+    # 3. Mention CARTOGRAFFECT vX.Y.Z dans l'abstract (compendium logiciel)
     updated = _replace_once(
         r'(abstract:\s*"CARTOGRAFFECT v)\d+\.\d+\.\d+',
         rf"\g<1>{version}",
@@ -99,10 +99,10 @@ def _sync_citation_cff(text: str, version: str) -> str:
         "CITATION.cff abstract normative theorem counts",
         flags=re.MULTILINE,
     )
-    # 4. Champ `preferred-citation:` -> `  version: "..."`
+    # 4. Champ `preferred-citation:` -> `  version: "..."` (version figée du manuscrit clinique)
     updated = _replace_once(
         r'(^preferred-citation:\s*\n(?:[ \t]+.*\n)*?[ \t]+version:\s*)"[^"\r\n]+"',
-        rf'\g<1>"{version}"',
+        rf'\g<1>"{manuscript_version}"',
         updated,
         "CITATION.cff preferred-citation.version",
         flags=re.MULTILINE,
@@ -138,7 +138,7 @@ def _sync_zenodo_json(text: str, version: str) -> str:
     return updated
 
 
-def _sync_manifest_json(text: str, version: str, lexicon_sha256: str) -> str:
+def _sync_manifest_json(text: str, version: str, lexicon_sha256: str, manuscript_version: str) -> str:
     updated = _replace_once(
         r'^(  "version":\s*)"[^"\r\n]+"',
         rf'\g<1>"{version}"',
@@ -155,7 +155,7 @@ def _sync_manifest_json(text: str, version: str, lexicon_sha256: str) -> str:
     )
     updated = _replace_once(
         r'("manuscript":\s*\{\s*\n(?:[ \t]+.*\n)*?[ \t]+"version":\s*)"[^"\r\n]+"',
-        rf'\g<1>"{version}"',
+        rf'\g<1>"{manuscript_version}"',
         updated,
         "manifest.json manuscript.version",
         flags=re.MULTILINE,
@@ -163,7 +163,7 @@ def _sync_manifest_json(text: str, version: str, lexicon_sha256: str) -> str:
     parsed = json.loads(updated)
     if parsed.get("version") != version:
         raise ValueError("manifest.json version racine incohérente après synchronisation.")
-    if parsed.get("strate_0_core", {}).get("manuscript", {}).get("version") != version:
+    if parsed.get("strate_0_core", {}).get("manuscript", {}).get("version") != manuscript_version:
         raise ValueError("manifest.json manuscript.version incohérente après synchronisation.")
     if parsed.get("exploratory_annexes", {}).get("lexicon_176", {}).get("sha256") != lexicon_sha256:
         raise ValueError("manifest.json exploratory_annexes.lexicon_176.sha256 incohérent après synchronisation.")
@@ -196,12 +196,28 @@ def compute_sync_plan(root: Path) -> tuple[str, str, list[tuple[str, str, str]]]
     if not SEMVER_RE.fullmatch(version):
         raise ValueError(f"VERSION='{version}' invalide (SemVer X.Y.Z requis).")
 
+    manifest_file = resolved / "manifest.json"
+    if not manifest_file.is_file():
+        raise FileNotFoundError(f"manifest.json introuvable : {manifest_file}")
+    manifest_obj = json.loads(manifest_file.read_text(encoding="utf-8"))
+    manuscript_version = str(
+        manifest_obj.get("strate_0_core", {}).get("manuscript", {}).get("version", version)
+    ).strip()
+    if not SEMVER_RE.fullmatch(manuscript_version):
+        raise ValueError(
+            f"manifest.json strate_0_core.manuscript.version='{manuscript_version}' invalide (SemVer X.Y.Z requis)."
+        )
+    if manuscript_version.split(".")[:2] != version.split(".")[:2]:
+        raise ValueError(
+            f"manuscript.version='{manuscript_version}' doit partager major.minor avec VERSION='{version}'."
+        )
+
     lexicon_sha256 = hashlib.sha256(lexicon_file.read_bytes()).hexdigest()
 
     targets: list[tuple[str, Callable[[str], str]]] = [
-        ("CITATION.cff", lambda t: _sync_citation_cff(t, version)),
+        ("CITATION.cff", lambda t: _sync_citation_cff(t, version, manuscript_version)),
         (".zenodo.json", lambda t: _sync_zenodo_json(t, version)),
-        ("manifest.json", lambda t: _sync_manifest_json(t, version, lexicon_sha256)),
+        ("manifest.json", lambda t: _sync_manifest_json(t, version, lexicon_sha256, manuscript_version)),
         ("extensions/in_silico/pyproject.toml", lambda t: _sync_pyproject_toml(t, version)),
     ]
 

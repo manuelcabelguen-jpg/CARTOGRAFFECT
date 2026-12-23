@@ -546,15 +546,11 @@ def _check_version_parity(
     if not cff_path.is_file():
         cat.fail("CITATION.cff introuvable.")
     else:
-        cff_top, cff_pref = _extract_cff_versions(_read_text(cff_path))
+        cff_top, _ = _extract_cff_versions(_read_text(cff_path))
         if cff_top != version:
             cat.fail(f"CITATION.cff version='{cff_top}' != VERSION '{version}'.")
         else:
             cat.ok(f"CITATION.cff version = {cff_top}")
-        if cff_pref is not None and cff_pref != version:
-            cat.fail(f"CITATION.cff preferred-citation.version='{cff_pref}' != '{version}'.")
-        elif cff_pref == version:
-            cat.ok(f"CITATION.cff preferred-citation.version = {cff_pref}")
 
     if zenodo_data is None:
         cat.fail(".zenodo.json indisponible pour le contrôle de version.")
@@ -565,6 +561,7 @@ def _check_version_parity(
         else:
             cat.ok(f".zenodo.json version = {z_ver}")
 
+    ms_ver: str | None = None
     if manifest_data is None:
         cat.fail("manifest.json indisponible pour le contrôle de version.")
     else:
@@ -574,11 +571,26 @@ def _check_version_parity(
         else:
             cat.ok(f"manifest.json version = {m_ver}")
 
-        ms_ver = manifest_data.get("strate_0_core", {}).get("manuscript", {}).get("version")
-        if ms_ver != version:
-            cat.fail(f"manifest.json strate_0_core.manuscript.version='{ms_ver}' != '{version}'.")
+        raw_ms_ver = manifest_data.get("strate_0_core", {}).get("manuscript", {}).get("version")
+        if not isinstance(raw_ms_ver, str) or not SEMVER_RE.fullmatch(raw_ms_ver):
+            cat.fail(f"manifest.json strate_0_core.manuscript.version='{raw_ms_ver}' invalide (SemVer X.Y.Z requis).")
+        elif raw_ms_ver.split(".")[:2] != version.split(".")[:2]:
+            cat.fail(
+                f"manifest.json strate_0_core.manuscript.version='{raw_ms_ver}' doit partager major.minor avec VERSION '{version}'."
+            )
         else:
-            cat.ok(f"manifest.json manuscript.version = {ms_ver}")
+            ms_ver = raw_ms_ver
+            cat.ok(f"manifest.json manuscript.version = {ms_ver} (major.minor aligné avec VERSION={version})")
+
+    if cff_path.is_file():
+        _, cff_pref = _extract_cff_versions(_read_text(cff_path))
+        expected_pref = ms_ver if ms_ver is not None else version
+        if cff_pref is not None and cff_pref != expected_pref:
+            cat.fail(
+                f"CITATION.cff preferred-citation.version='{cff_pref}' != manuscript.version '{expected_pref}'."
+            )
+        elif cff_pref == expected_pref:
+            cat.ok(f"CITATION.cff preferred-citation.version = {cff_pref} (aligné manuscrit)")
 
     pyproject_path = root / "extensions/in_silico/pyproject.toml"
     if not pyproject_path.is_file():
@@ -611,16 +623,17 @@ def _check_version_parity(
             _read_text(article_path),
             re.IGNORECASE,
         )
+        allowed_art_versions = {version} if ms_ver is None else {version, ms_ver}
         if not art_matches:
             cat.fail("Aucune mention 'version X.Y.Z' détectée dans docs/01-Article_Cartograffect.md.")
         else:
-            mismatches = [v for v in art_matches if v != version]
+            mismatches = [v for v in art_matches if v not in allowed_art_versions]
             if mismatches:
                 cat.fail(
-                    f"docs/01-Article_Cartograffect.md mentionne une version divergente : {mismatches} != '{version}'."
+                    f"docs/01-Article_Cartograffect.md mentionne une version divergente : {mismatches} hors {sorted(allowed_art_versions)}."
                 )
             else:
-                cat.ok(f"docs/01-Article_Cartograffect.md mentions de version = {art_matches}")
+                cat.ok(f"docs/01-Article_Cartograffect.md mentions de version = {art_matches} (autorisées : {sorted(allowed_art_versions)})")
 
     return cat, version
 
@@ -916,7 +929,8 @@ def _check_zenodo_cff_spdx(
 
         required_ids = (
             "10.5281/zenodo.23833938",
-            "10.5281/zenodo.24022795",
+            "10.5281/zenodo.24022794",
+            "10.5281/zenodo.25551357",
             "https://osf.io/z89sg",
             "1233199",
         )
@@ -924,7 +938,7 @@ def _check_zenodo_cff_spdx(
         if missing_ids:
             cat.fail(f"CITATION.cff ne référence pas tous les identifiants requis : {missing_ids}")
         else:
-            cat.ok("CITATION.cff contient les 4 identifiants (2 DOIs Zenodo, OSF, CIPO 1233199)")
+            cat.ok("CITATION.cff contient les 5 identifiants (DOIs Zenodo Code + Concept/v3.0.0 Article, OSF, CIPO 1233199)")
 
     notice_path = root / "NOTICE"
     if not notice_path.is_file():
@@ -1342,6 +1356,8 @@ def _check_site_payload_contract(
     annex_pay = payload.get("exploratory_annexes", {}).get("lexicon_176", {})
     annex_man = manifest_data.get("exploratory_annexes", {}).get("lexicon_176", {})
     t1b_pay = payload.get("tableau_1b_explorer", {})
+    arb_pay = payload.get("v3_locked_arbitrations", {})
+    expected_ms_ver = manifest_data.get("strate_0_core", {}).get("manuscript", {}).get("version")
     lic_pay = payload.get("licenses", {})
     lic_man = manifest_data.get("licenses", {})
     ai_pay = payload.get("ai_disclosure", {})
@@ -1353,9 +1369,14 @@ def _check_site_payload_contract(
         (t1b_pay.get("subsectors_count") == 17, f"tableau_1b_explorer.subsectors_count={t1b_pay.get('subsectors_count')!r} != 17"),
         (t1b_pay.get("third_party_corpora") == [], "tableau_1b_explorer.third_party_corpora must be empty"),
         (ids_pay.get("cipo_registration") == "1233199", f"cipo_registration={ids_pay.get('cipo_registration')!r} != '1233199'"),
+        (ids_pay.get("zenodo_article_doi") == "10.5281/zenodo.24022794", f"zenodo_article_doi={ids_pay.get('zenodo_article_doi')!r}"),
+        (ids_pay.get("zenodo_article_v3_doi") == "10.5281/zenodo.25551357", f"zenodo_article_v3_doi={ids_pay.get('zenodo_article_v3_doi')!r}"),
         (rel.get("version") == version, f"release.version={rel.get('version')!r} != '{version}'"),
         (rel.get("tag") == f"v{version}", f"release.tag={rel.get('tag')!r} != 'v{version}'"),
         (rel.get("date") == manifest_data.get("release_date"), f"release.date={rel.get('date')!r} != manifest.release_date"),
+        (s0_pay.get("manuscript_version") == expected_ms_ver, f"manuscript_version={s0_pay.get('manuscript_version')!r} != {expected_ms_ver!r}"),
+        (arb_pay.get("s6_allostatic_mobilization", {}).get("python_field") == "mobilisation_allostatique", "s6_allostatic_mobilization mismatch"),
+        (arb_pay.get("s7_rolls_and_editorial", {}).get("editorial_workflow") == "Workflow C (bi-registre)", "s7_rolls_and_editorial mismatch"),
         (s0_pay.get("normative_modules_count") == 8, f"normative_modules_count={s0_pay.get('normative_modules_count')!r} != 8"),
         (s0_pay.get("theorems_substantial") == s0_man.get("theorems_substantial"), "theorems_substantial mismatch"),
         (s0_pay.get("exported_declarations") == s0_man.get("exported_declarations"), "exported_declarations mismatch"),

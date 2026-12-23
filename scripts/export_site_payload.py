@@ -35,6 +35,7 @@ SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LEAN_ENTRY_RE = re.compile(r'⟨"([^"]+)",\s*⟨(-?\d+),\s*(-?\d+),\s*(\d+)⟩⟩')
 MD_LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+NC_CLAUSE_RE = re.compile(r"CC[- ]?BY[- ]?N" + r"C[- ]?SA", re.IGNORECASE)
 
 
 def _configure_stdio() -> None:
@@ -207,9 +208,18 @@ def build_site_payload(root: Path) -> dict[str, Any]:
     cff_pref_ver = _extract_cff_preferred_version(cff_text)
     cff_date = _extract_cff_field(cff_text, "date-released")
     cff_licenses = _extract_cff_licenses(cff_text)
-    if cff_ver != version or (cff_pref_ver is not None and cff_pref_ver != version):
+    ms_ver = str(manifest.get("strate_0_core", {}).get("manuscript", {}).get("version", "")).strip()
+    if not SEMVER_RE.fullmatch(ms_ver):
+        raise ValueError(f"manifest.json strate_0_core.manuscript.version='{ms_ver}' invalide (SemVer X.Y.Z attendu).")
+    if ms_ver.split(".")[:2] != version.split(".")[:2]:
         raise ValueError(
-            f"CITATION.cff version='{cff_ver}' / preferred='{cff_pref_ver}' != '{version}'."
+            f"manifest.json manuscript.version='{ms_ver}' doit partager major.minor avec VERSION '{version}'."
+        )
+    if cff_ver != version:
+        raise ValueError(f"CITATION.cff version='{cff_ver}' != VERSION '{version}'.")
+    if cff_pref_ver is not None and cff_pref_ver != ms_ver:
+        raise ValueError(
+            f"CITATION.cff preferred-citation.version='{cff_pref_ver}' != manuscript.version '{ms_ver}'."
         )
     if cff_date != release_date:
         raise ValueError(f"CITATION.cff date-released='{cff_date}' != release_date '{release_date}'.")
@@ -221,6 +231,7 @@ def build_site_payload(root: Path) -> dict[str, Any]:
     ids_manifest = manifest.get("identifiers", {})
     zenodo_code_doi = str(ids_manifest.get("zenodo_code_doi", "")).strip()
     zenodo_article_doi = str(ids_manifest.get("zenodo_article_doi", "")).strip()
+    zenodo_article_v3_doi = str(ids_manifest.get("zenodo_article_v3_doi", "")).strip()
     osf_url = str(ids_manifest.get("osf_url", "")).strip()
     cipo_raw = str(ids_manifest.get("cipo_registration", "")).strip()
     github_repo_url = str(ids_manifest.get("repository_url", "")).strip().rstrip("/")
@@ -230,7 +241,7 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         raise ValueError(f"Numéro OPIC/CIPO invalide dans manifest.json : {cipo_raw!r}")
     cipo_registration = cipo_m.group(1)
 
-    for required_id in (zenodo_code_doi, zenodo_article_doi, osf_url, cipo_registration):
+    for required_id in (zenodo_code_doi, zenodo_article_doi, zenodo_article_v3_doi, osf_url, cipo_registration):
         if not required_id:
             raise ValueError("Identifiant permanent manquant dans manifest.json.")
         if required_id not in cff_text:
@@ -241,7 +252,7 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         for item in zenodo.get("related_identifiers", [])
         if isinstance(item, dict)
     }
-    if zenodo_article_doi not in related_ids or osf_url not in related_ids:
+    if zenodo_article_doi not in related_ids or zenodo_article_v3_doi not in related_ids or osf_url not in related_ids:
         raise ValueError(".zenodo.json related_identifiers incomplet vis-à-vis de manifest.json.")
 
     # 4. Strate 0 Core (Lean 4 unique prouveur de référence v3.0.0)
@@ -309,6 +320,38 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         raise ValueError(
             f"Invariants manuscrit invalides : predictions={predictions_count}, canonical_states={canonical_states_count}."
         )
+
+    editorial_workflow = str(manuscript_meta.get("editorial_workflow", "")).strip()
+    register_role = str(manuscript_meta.get("register_role", "")).strip()
+    clinical_preprint_3a = manuscript_meta.get("clinical_preprint_strate_3a", {})
+    rolls_references = [str(r) for r in manuscript_meta.get("rolls_references", [])]
+    if editorial_workflow != "Workflow C (bi-registre)":
+        raise ValueError(f"manuscript.editorial_workflow invalide : {editorial_workflow!r}")
+    if (
+        not isinstance(clinical_preprint_3a, dict)
+        or clinical_preprint_3a.get("doi") != zenodo_article_doi
+        or clinical_preprint_3a.get("version_doi") != zenodo_article_v3_doi
+    ):
+        raise ValueError(f"manuscript.clinical_preprint_strate_3a invalide : {clinical_preprint_3a!r}")
+    if not any("2014" in r for r in rolls_references) or not any("2025" in r for r in rolls_references):
+        raise ValueError(f"manuscript.rolls_references incomplet : {rolls_references!r}")
+
+    v3_arb = manifest.get("v3_locked_arbitrations", {})
+    s4_b2 = v3_arb.get("s4_b2_taxonomy_counts", {})
+    s6_arb = v3_arb.get("s6_allostatic_mobilization", {})
+    s7_arb = v3_arb.get("s7_rolls_and_editorial", {})
+    if s4_b2.get("active_web_voie_b_states") != 246 or s4_b2.get("canonical_integer_taxonomy_states") != 86:
+        raise ValueError(f"v3_locked_arbitrations.s4_b2_taxonomy_counts invalide : {s4_b2!r}")
+    if s6_arb.get("python_field") != "mobilisation_allostatique" or s6_arb.get("decoupled_from_xyz") is not True:
+        raise ValueError(f"v3_locked_arbitrations.s6_allostatic_mobilization invalide : {s6_arb!r}")
+    if s7_arb.get("editorial_workflow") != "Workflow C (bi-registre)":
+        raise ValueError(f"v3_locked_arbitrations.s7_rolls_and_editorial invalide : {s7_arb!r}")
+    if (
+        s7_arb.get("strate_3a_clinical_zenodo_doi") != zenodo_article_doi
+        or s7_arb.get("strate_3a_clinical_zenodo_v3_doi") != zenodo_article_v3_doi
+        or s7_arb.get("strate_3b_formal_zenodo_code_doi") != zenodo_code_doi
+    ):
+        raise ValueError(f"DOIs Workflow C incohérents dans s7_rolls_and_editorial : {s7_arb!r}")
 
     # 4b. Annexe exploratoire Lexicon176 (hors cœur normatif)
     annex_lex = manifest.get("exploratory_annexes", {}).get("lexicon_176", {})
@@ -419,7 +462,7 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         raise ValueError("manifest.json licenses.physical_separation_policy manquant.")
 
     tag = f"v{version}"
-    return {
+    payload_obj: dict[str, Any] = {
         "schema_version": "2.0",
         "release": {
             "version": version,
@@ -430,6 +473,7 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         "identifiers": {
             "zenodo_code_doi": zenodo_code_doi,
             "zenodo_article_doi": zenodo_article_doi,
+            "zenodo_article_v3_doi": zenodo_article_v3_doi,
             "osf_url": osf_url,
             "cipo_registration": cipo_registration,
             "github_repo_url": github_repo_url,
@@ -456,11 +500,16 @@ def build_site_payload(root: Path) -> dict[str, Any]:
             },
             "python_unit_tests_count": python_unit_tests,
             "manuscript_path": str(manuscript_meta.get("path", "docs/01-Article_Cartograffect.md")),
+            "manuscript_version": ms_ver,
             "inventory_annex_path": str(manuscript_meta.get("inventory_annex_path", "docs/02-Inventaire_176.md")),
             "continuous_depth_range": str(manuscript_meta.get("continuous_depth_range", "Z in [0, 5]")),
             "canonical_discretization": str(manuscript_meta.get("canonical_discretization", "Z in {0, 1, 2}")),
             "canonical_states_count": canonical_states_count,
             "predictions_count": predictions_count,
+            "editorial_workflow": editorial_workflow,
+            "register_role": register_role,
+            "clinical_preprint_strate_3a": dict(clinical_preprint_3a),
+            "rolls_references": rolls_references,
             "author_affiliation": author_affiliation,
             "legacy_v2_1_archived_provers": list(s0.get("legacy_v2_1_archived_provers", [])),
         },
@@ -475,6 +524,12 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         },
         "tableau_1b_explorer": tableau_1b_explorer,
         "strate_1_extensions": strate_1_extensions,
+        "v3_locked_arbitrations": {
+            "s1_licenses_three_perimeters": dict(v3_arb.get("s1_licenses_three_perimeters", {})),
+            "s4_b2_taxonomy_counts": dict(s4_b2),
+            "s6_allostatic_mobilization": dict(s6_arb),
+            "s7_rolls_and_editorial": dict(s7_arb),
+        },
         "ai_disclosure": {
             "author_ownership": (
                 "L'architecture conceptuelle, la psychologie affective, les arbitrages taxonomiques "
@@ -513,6 +568,16 @@ def build_site_payload(root: Path) -> dict[str, Any]:
             "non_commercial_clauses_in_code": False,
         },
     }
+
+    # Garde-fou anti-fuite NC hors changelog_highlights (compatibilité stricte Strate 1)
+    payload_without_changelog = json.loads(json.dumps(payload_obj, ensure_ascii=False))
+    payload_without_changelog["release"]["changelog_highlights"] = []
+    if NC_CLAUSE_RE.search(json.dumps(payload_without_changelog, ensure_ascii=False)):
+        raise ValueError(
+            "Clause non commerciale (NC) littérale interdite dans site-payload.json hors changelog_highlights."
+        )
+
+    return payload_obj
 
 
 def serialize_payload(payload: dict[str, Any]) -> str:

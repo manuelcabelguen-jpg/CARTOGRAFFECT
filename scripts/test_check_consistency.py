@@ -155,7 +155,8 @@ class TestCheckConsistencyGuardrails(unittest.TestCase):
             repo = _make_temp_repo(Path(tmp))
             zpath = repo / ".zenodo.json"
             data = json.loads(zpath.read_text(encoding="utf-8"))
-            data["version"] = "3.0.1"
+            maj, mino, pat = (repo / "VERSION").read_text(encoding="utf-8").strip().split(".")
+            data["version"] = f"{maj}.{mino}.{int(pat) + 1}"
             zpath.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             self._assert_check_fails_on_category(repo, "version_parity")
 
@@ -249,7 +250,8 @@ class TestCheckConsistencyGuardrails(unittest.TestCase):
     def test_sync_metadata_check_and_apply_roundtrip(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = _make_temp_repo(Path(tmp))
-            (repo / "VERSION").write_text("3.0.1\n", encoding="utf-8")
+            maj, mino, pat = (repo / "VERSION").read_text(encoding="utf-8").strip().split(".")
+            (repo / "VERSION").write_text(f"{maj}.{mino}.{int(pat) + 1}\n", encoding="utf-8")
 
             check_before = _run_script(SYNC_SCRIPT, "--check", "--root", str(repo))
             self.assertEqual(check_before.returncode, 1)
@@ -281,14 +283,22 @@ class TestCheckConsistencyGuardrails(unittest.TestCase):
             self.assertEqual(chk.returncode, 0, chk.stdout + chk.stderr)
             self.assertIn("PAYLOAD CHECK OK", chk.stdout)
 
+            expected_version = (REPO_ROOT / "VERSION").read_text(encoding="utf-8").strip()
+            manifest_data = json.loads((REPO_ROOT / "manifest.json").read_text(encoding="utf-8"))
+            expected_date = manifest_data["release_date"]
+            expected_ms_ver = manifest_data["strate_0_core"]["manuscript"]["version"]
+
             payload = json.loads(bytes_a.decode("utf-8"))
             self.assertEqual(payload["schema_version"], "2.0")
-            self.assertEqual(payload["release"]["version"], "3.0.0")
-            self.assertEqual(payload["release"]["tag"], "v3.0.0")
-            self.assertEqual(payload["release"]["date"], "2026-11-26")
+            self.assertEqual(payload["release"]["version"], expected_version)
+            self.assertEqual(payload["release"]["tag"], f"v{expected_version}")
+            self.assertEqual(payload["release"]["date"], expected_date)
+            self.assertEqual(payload["strate_0_core"]["manuscript_version"], expected_ms_ver)
             self.assertIn("non mathématicien formel", payload["ai_disclosure"]["verification_and_audit_status"])
             self.assertIn("ligne par ligne", payload["ai_disclosure"]["verification_and_audit_status"])
             self.assertEqual(payload["identifiers"]["cipo_registration"], "1233199")
+            self.assertEqual(payload["identifiers"]["zenodo_article_doi"], "10.5281/zenodo.24022794")
+            self.assertEqual(payload["identifiers"]["zenodo_article_v3_doi"], "10.5281/zenodo.25551357")
             self.assertEqual(payload["strate_0_core"]["normative_modules_count"], 8)
             self.assertEqual(payload["strate_0_core"]["theorems_substantial"], 148)
             self.assertEqual(payload["strate_0_core"]["exported_declarations"], 169)
@@ -304,9 +314,31 @@ class TestCheckConsistencyGuardrails(unittest.TestCase):
             self.assertEqual(payload["tableau_1b_explorer"]["states_count"], 110)
             self.assertEqual(payload["tableau_1b_explorer"]["subsectors_count"], 17)
             self.assertEqual(payload["tableau_1b_explorer"]["third_party_corpora"], [])
+            arb = payload["v3_locked_arbitrations"]
+            self.assertEqual(arb["s4_b2_taxonomy_counts"]["active_web_voie_b_states"], 246)
+            self.assertEqual(arb["s4_b2_taxonomy_counts"]["canonical_integer_taxonomy_states"], 86)
+            self.assertEqual(arb["s6_allostatic_mobilization"]["python_field"], "mobilisation_allostatique")
+            self.assertTrue(arb["s6_allostatic_mobilization"]["decoupled_from_xyz"])
+            self.assertIn("Rolls, 2014, 2025", arb["s7_rolls_and_editorial"]["rolls_citation"])
+            self.assertEqual(arb["s7_rolls_and_editorial"]["editorial_workflow"], "Workflow C (bi-registre)")
             self.assertEqual(payload["licenses"]["code_spdx"], "AGPL-3.0-or-later")
             self.assertEqual(payload["licenses"]["docs_and_data_spdx"], "CC-BY-4.0")
             self.assertFalse(payload["licenses"]["non_commercial_clauses_in_code"])
+            payload_no_chg = json.loads(bytes_a.decode("utf-8"))
+            payload_no_chg["release"]["changelog_highlights"] = []
+            serialized_no_chg = json.dumps(payload_no_chg, ensure_ascii=False).lower()
+            self.assertNotIn(("cc" + " by-" + "nc-sa"), serialized_no_chg)
+            self.assertNotIn(("cc-" + "by-" + "nc-sa"), serialized_no_chg)
+
+    def test_fault_preferred_citation_version_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = _make_temp_repo(Path(tmp))
+            cpath = repo / "CITATION.cff"
+            text = cpath.read_text(encoding="utf-8")
+            updated = text.replace('  version: "3.0.0"', '  version: "3.0.9"', 1)
+            self.assertNotEqual(text, updated)
+            cpath.write_text(updated, encoding="utf-8")
+            self._assert_check_fails_on_category(repo, "version_parity")
 
     def test_fault_site_payload_manifest_mismatch(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
