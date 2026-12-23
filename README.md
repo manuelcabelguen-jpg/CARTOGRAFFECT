@@ -137,7 +137,7 @@ Copyright (C) 2025-2026 Manuel Cabelguen — Enregistrement de droit d'auteur au
 ## Auteur, Correspondance & Citation
 
 Manuel Cabelguen, Ph. D. (`manuelcabelguen@gmail.com`)  
-Identifiants persistants : Zenodo Code [`10.5281/zenodo.23833938`](https://doi.org/10.5281/zenodo.23833938) · Zenodo Article [`10.5281/zenodo.24022795`](https://doi.org/10.5281/zenodo.24022795) · OSF [`https://osf.io/z89sg`](https://osf.io/z89sg)
+Identifiants persistants : Zenodo Code [`10.5281/zenodo.23833938`](https://doi.org/10.5281/zenodo.23833938) · Zenodo Article [`10.5281/zenodo.24022794`](https://doi.org/10.5281/zenodo.24022794) (v3.0.0 : [`10.5281/zenodo.25551357`](https://doi.org/10.5281/zenodo.25551357)) · OSF [`https://osf.io/z89sg`](https://osf.io/z89sg)
 
 Source unique de citation : [`CITATION.cff`](CITATION.cff).
 
@@ -147,9 +147,9 @@ Source unique de citation : [`CITATION.cff`](CITATION.cff).
   title   = {Cartographie des affects : une architecture hi{\'e}rarchique de l'exp{\'e}rience affective fond{\'e}e sur le traitement pr{\'e}dictif},
   year    = {2026},
   version = {3.0.0},
-  doi     = {10.5281/zenodo.24022795},
-  url     = {https://doi.org/10.5281/zenodo.24022795},
-  note    = {Manuscrit th{\'e}orique de r{\'e}f{\'e}rence v3.0.0 (docs/01-Article_Cartograffect.md, CC-BY-4.0), enregistrement droit d'auteur CIPO / OPIC n° 1233199}
+  doi     = {10.5281/zenodo.25551357},
+  url     = {https://doi.org/10.5281/zenodo.25551357},
+  note    = {Manuscrit th{\'e}orique de r{\'e}f{\'e}rence v3.0.0 (docs/01-Article_Cartograffect.md, CC-BY-4.0 ; Concept DOI : 10.5281/zenodo.24022794), enregistrement droit d'auteur CIPO / OPIC n° 1233199}
 }
 
 @software{cabelguen2026cartograffect,

@@ -19,7 +19,10 @@ identifiers:
     value: "10.5281/zenodo.23833938"
     description: "Zenodo software & formal compendium concept/version DOI"
   - type: doi
-    value: "10.5281/zenodo.24022795"
+    value: "10.5281/zenodo.24022794"
+    description: "Zenodo theoretical reference manuscript Concept DOI (latest version)"
+  - type: doi
+    value: "10.5281/zenodo.25551357"
     description: "Zenodo theoretical reference manuscript DOI (v3.0.0)"
   - type: url
     value: "https://osf.io/z89sg"
@@ -45,6 +48,6 @@ preferred-citation:
   title: "Cartographie des affects : une architecture hiérarchique de l'expérience affective fondée sur le traitement prédictif"
   year: 2026
   version: "3.0.0"
-  doi: "10.5281/zenodo.24022795"
-  url: "https://doi.org/10.5281/zenodo.24022795"
-  notes: "Reference theoretical manuscript (docs/01-Article_Cartograffect.md, CC-BY-4.0); CIPO / OPIC Copyright Registration No. 1233199."
+  doi: "10.5281/zenodo.25551357"
+  url: "https://doi.org/10.5281/zenodo.25551357"
+  notes: "Reference theoretical manuscript (docs/01-Article_Cartograffect.md, CC-BY-4.0); Concept DOI (latest version): 10.5281/zenodo.24022794 (v1.0.1 archived at 10.5281/zenodo.24022795); CIPO / OPIC Copyright Registration No. 1233199."

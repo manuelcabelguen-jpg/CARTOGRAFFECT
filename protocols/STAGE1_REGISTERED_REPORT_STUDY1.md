@@ -4,7 +4,7 @@
 **Type de manuscrit :** Stage 1 Registered Report (pré-enregistrement OSF avant toute collecte humaine)  
 **Auteur :** Manuel Cabelguen, Ph. D. (`manuelcabelguen@gmail.com`)  
 **Référentiel théorique & formel :** CARTOGRAFFECT `v3.0.0` (`docs/01-Article_Cartograffect.md`, `DECISIONS_V3.md`, `FORMAL_AUDIT_PACK.md`, commit de référence `66d9a0d`)  
-**Dépôts & Identifiants :** OSF [`https://osf.io/z89sg`](https://osf.io/z89sg) · GitHub `manuelcabelguen-jpg/CARTOGRAFFECT` · Zenodo Article [`10.5281/zenodo.24022795`](https://doi.org/10.5281/zenodo.24022795) · Zenodo Code [`10.5281/zenodo.23833938`](https://doi.org/10.5281/zenodo.23833938) · CIPO / OPIC `1233199`  
+**Dépôts & Identifiants :** OSF [`https://osf.io/z89sg`](https://osf.io/z89sg) · GitHub `manuelcabelguen-jpg/CARTOGRAFFECT` · Zenodo Article [`10.5281/zenodo.24022794`](https://doi.org/10.5281/zenodo.24022794) (v3.0.0 : [`10.5281/zenodo.25551357`](https://doi.org/10.5281/zenodo.25551357)) · Zenodo Code [`10.5281/zenodo.23833938`](https://doi.org/10.5281/zenodo.23833938) · CIPO / OPIC `1233199`  
 **Licences (séparation physique FAIR4RS / OSI) :** Protocole & textes sous **`CC-BY-4.0`** (`LICENSE-CC-BY-4.0.md`) · Pipeline analytique `protocols/study1_analysis_pipeline.py` sous **`AGPL-3.0-or-later`** (`LICENSE`)  
 **Statut épistémique :** **Stage 1 pré-collecte (`V3 = 0` donnée humaine collectée à ce jour)**. Les seules vérifications exécutées avant gel OSF sont des tests de cohérence interne (`synthetic_identifiability_check` dans `extensions/in_silico/results/v3_identifiability_report.json` et `pilot_pipeline_dry_run` dans `protocols/study1_analysis_pipeline.py`), qui ne constituent **aucune validation empirique ni clinique**.
 

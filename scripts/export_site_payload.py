@@ -222,6 +222,7 @@ def build_site_payload(root: Path) -> dict[str, Any]:
     ids_manifest = manifest.get("identifiers", {})
     zenodo_code_doi = str(ids_manifest.get("zenodo_code_doi", "")).strip()
     zenodo_article_doi = str(ids_manifest.get("zenodo_article_doi", "")).strip()
+    zenodo_article_v3_doi = str(ids_manifest.get("zenodo_article_v3_doi", "")).strip()
     osf_url = str(ids_manifest.get("osf_url", "")).strip()
     cipo_raw = str(ids_manifest.get("cipo_registration", "")).strip()
     github_repo_url = str(ids_manifest.get("repository_url", "")).strip().rstrip("/")
@@ -231,7 +232,7 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         raise ValueError(f"Numéro OPIC/CIPO invalide dans manifest.json : {cipo_raw!r}")
     cipo_registration = cipo_m.group(1)
 
-    for required_id in (zenodo_code_doi, zenodo_article_doi, osf_url, cipo_registration):
+    for required_id in (zenodo_code_doi, zenodo_article_doi, zenodo_article_v3_doi, osf_url, cipo_registration):
         if not required_id:
             raise ValueError("Identifiant permanent manquant dans manifest.json.")
         if required_id not in cff_text:
@@ -488,6 +489,7 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         "identifiers": {
             "zenodo_code_doi": zenodo_code_doi,
             "zenodo_article_doi": zenodo_article_doi,
+            "zenodo_article_v3_doi": zenodo_article_v3_doi,
             "osf_url": osf_url,
             "cipo_registration": cipo_registration,
             "github_repo_url": github_repo_url,

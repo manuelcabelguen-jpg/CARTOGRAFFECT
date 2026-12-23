@@ -105,8 +105,9 @@
       "editorial_workflow": "Workflow C (bi-registre)",
       "register_role": "Strate 3b — Article compagnon formel (docs/01-Article_Cartograffect.md, Zenodo Code 10.5281/zenodo.23833938, miroir web article.html)",
       "clinical_preprint_strate_3a": {
-        "role": "Strate 3a — Article clinique principal (Zenodo 10.5281/zenodo.24022795)",
-        "doi": "10.5281/zenodo.24022795",
+        "role": "Strate 3a — Article clinique principal (Zenodo Concept 10.5281/zenodo.24022794 · v3.0.0 : 10.5281/zenodo.25551357)",
+        "doi": "10.5281/zenodo.24022794",
+        "version_doi_v3": "10.5281/zenodo.25551357",
         "math_density_cap_per_1000_words": 7.0
       },
       "rolls_references": [
@@ -224,14 +225,16 @@
     "s7_rolls_and_editorial": {
       "rolls_citation": "Rolls, 2014, 2025 (with Rolls, 2005 in bibliography; DOI 2025: 10.3390/brainsci15050507)",
       "editorial_workflow": "Workflow C (bi-registre)",
-      "strate_3a_clinical_zenodo_doi": "10.5281/zenodo.24022795",
+      "strate_3a_clinical_zenodo_doi": "10.5281/zenodo.24022794",
+      "strate_3a_clinical_zenodo_v3_doi": "10.5281/zenodo.25551357",
       "strate_3b_formal_companion_path": "docs/01-Article_Cartograffect.md",
       "strate_3b_formal_zenodo_code_doi": "10.5281/zenodo.23833938"
     }
   },
   "identifiers": {
     "zenodo_code_doi": "10.5281/zenodo.23833938",
-    "zenodo_article_doi": "10.5281/zenodo.24022795",
+    "zenodo_article_doi": "10.5281/zenodo.24022794",
+    "zenodo_article_v3_doi": "10.5281/zenodo.25551357",
     "osf_url": "https://osf.io/z89sg",
     "cipo_registration": "CIPO / OPIC No. 1233199",
     "repository_url": "https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT"

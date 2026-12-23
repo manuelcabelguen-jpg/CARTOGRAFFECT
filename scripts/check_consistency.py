@@ -943,7 +943,8 @@ def _check_zenodo_cff_spdx(
 
         required_ids = (
             "10.5281/zenodo.23833938",
-            "10.5281/zenodo.24022795",
+            "10.5281/zenodo.24022794",
+            "10.5281/zenodo.25551357",
             "https://osf.io/z89sg",
             "1233199",
         )
@@ -951,7 +952,7 @@ def _check_zenodo_cff_spdx(
         if missing_ids:
             cat.fail(f"CITATION.cff ne référence pas tous les identifiants requis : {missing_ids}")
         else:
-            cat.ok("CITATION.cff contient les 4 identifiants (2 DOIs Zenodo, OSF, CIPO 1233199)")
+            cat.ok("CITATION.cff contient les 5 identifiants (DOIs Zenodo Code + Concept/v3.0.0 Article, OSF, CIPO 1233199)")
 
     notice_path = root / "NOTICE"
     if not notice_path.is_file():

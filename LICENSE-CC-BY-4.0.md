@@ -39,7 +39,7 @@ L'Offrant ne peut retirer les autorisations concédées par la licence tant que 
 
 ## Attribution recommandée
 
-> Cabelguen, M. (2026). *Cartographie des affects : une architecture hiérarchique de l'expérience affective fondée sur le traitement prédictif* (version 3.0.0). CARTOGRAFFECT — https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT · DOI article : https://doi.org/10.5281/zenodo.24022795 · DOI code : https://doi.org/10.5281/zenodo.23833938. Licence CC BY 4.0.
+> Cabelguen, M. (2026). *Cartographie des affects : une architecture hiérarchique de l'expérience affective fondée sur le traitement prédictif* (version 3.0.0). CARTOGRAFFECT — https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT · DOI article : https://doi.org/10.5281/zenodo.24022794 (v3.0.0 : https://doi.org/10.5281/zenodo.25551357) · DOI code : https://doi.org/10.5281/zenodo.23833938. Licence CC BY 4.0.
 
 ---
 
