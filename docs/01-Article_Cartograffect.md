@@ -458,18 +458,18 @@ $$\mathcal{A}(X, Y, Z) = \begin{cases} (-X, -Y, Z) & \text{si } XY = 0 \text{ ou
 | `Z = 0` | `Point de Veille` | `(0, 0, 0)` — $R = 0$ | 1 | 1 | Fondation canonique formelle (**Lean 4**) |
 | `Z = 1` | `Surprise` (ascendant) | `(0, 0, 1)` — $R = 0$ | 1 | 1 | Fondation canonique formelle (**Lean 4**) |
 | `Z = 2` | `Anticipation` + Couronne 2 | $\vert X \vert + \vert Y \vert = 2$ (4 ax. + 4 diag.) | 9 (`1 + 8`) | 9 | Fondation canonique formelle (**Lean 4** + Rolls `2 × 2`) |
-| `Z = 3` | `Émoi` + Couronne 3 | $\vert X \vert + \vert Y \vert = 4$ (4 ax. + 8 lat. + 4 diag.) | 17 (`1 + 16`) | 57 (`1 + 16 + 16◆ + 24■`) | Taxonomie structurée testable (**Python Base 86** / Étude 1) |
-| `Z = 4` | `Réserve` + Couronne 4 | $\vert X \vert + \vert Y \vert = 6$ (4 ax. + 16 lat. + 4 diag.) | 25 (`1 + 24`) | 89 (`1 + 24 + 40◆ + 24■`) | Taxonomie structurée testable (**Python Base 86** / Étude 1) |
-| `Z = 5` | `Recul` + Couronne 5 | $\vert X \vert + \vert Y \vert = 8$ (4 ax. + 24 lat. + 4 diag.) | 33 (`1 + 32`) | 89 (`1 + 32 + 32◆ + 24■`) | Taxonomie structurée testable (**Python Base 86** / Étude 1) |
-| **TOTAL** | **6 centres + périphériques** | Norme $L_1$ ($Z = 0..5$) | **86** (`6 + 80`) | **246** (`86 + 88◆ + 72■`) | **`11` états + `17` sous-secteurs : Lean 4** · **`86` ancres : suite Python Base 86** |
+| `Z = 3` | `Émoi` + Couronne 3 | $\vert X \vert + \vert Y \vert = 4$ (4 ax. + 8 lat. + 4 diag.) | 17 (`1 + 16`) | 57 (`1 + 16 + 16◆ + 24■`) | Taxonomie structurée testable (**`TaxonomyVoieB246.lean`** `v3.1.0` / Étude 1 ; suite Base 86 isolée sur `feat/lexicon176-radial-surface`) |
+| `Z = 4` | `Réserve` + Couronne 4 | $\vert X \vert + \vert Y \vert = 6$ (4 ax. + 16 lat. + 4 diag.) | 25 (`1 + 24`) | 89 (`1 + 24 + 40◆ + 24■`) | Taxonomie structurée testable (**`TaxonomyVoieB246.lean`** `v3.1.0` / Étude 1 ; suite Base 86 isolée sur `feat/lexicon176-radial-surface`) |
+| `Z = 5` | `Recul` + Couronne 5 | $\vert X \vert + \vert Y \vert = 8$ (4 ax. + 24 lat. + 4 diag.) | 33 (`1 + 32`) | 89 (`1 + 32 + 32◆ + 24■`) | Taxonomie structurée testable (**`TaxonomyVoieB246.lean`** `v3.1.0` / Étude 1 ; suite Base 86 isolée sur `feat/lexicon176-radial-surface`) |
+| **TOTAL** | **6 centres + périphériques** | Norme $L_1$ ($Z = 0..5$) | **86** (`6 + 80`) | **246** (`86 + 88◆ + 72■`) | **`11` états + `17` sous-secteurs : Lean 4 cœur** · **`11 ⊂ 86 ⊂ 246` : extension dédiée `TaxonomyVoieB246.lean` (`v3.1.0`)** *(suite Base 86 isolée sur `feat/lexicon176-radial-surface`)* |
 
 **Tableau A2. Table contractuelle unique des cinq effectifs (`11 ⊂ 86 ⊂ 246` + `176` annexe exploratoire ; `198` projection historique dépréciée).**
 
 | Effectif | Désignation | Composition exacte | Vérification | Statut contractuel |
 |---:|---|---|---|---|
 | **11** | Fondation canonique formelle | `Z ∈ {0, 1, 2}` (`Veille`, `Surprise`, `Anticipation` + 8 prototypes) | **Lean 4 normatif** (8 modules, `148` th. / `169` décl., `0 sorry`) | **Normatif Lean 4** |
-| **86** | Taxonomie canonique entière (`CANON86`) | `Z = 0..5` : `6` centres + `80` entiers ($\vert X \vert + \vert Y \vert = 2Z - 2$) | **Suite Python Base 86** + Fig. 4 + Annexe A | **Taxonomie canonique** |
-| **246** | Taxonomie étendue **Voie B** | `Z = 0..5` : `86` (`●`) + `88` dyadiques tangentielles (`◆`) + `72` radiales `[¼, ½, ¾]` (`■`) = `6` centres + `120` paires | `0` collision, `0` doublon, symétrie $D_4$ & $\mathcal{A} \circ \mathcal{A} = \mathrm{id}$ | **Actif sur le compagnon web 2D/3D** |
+| **86** | Taxonomie canonique entière (`CANON86`) | `Z = 0..5` : `6` centres + `80` entiers ($\vert X \vert + \vert Y \vert = 2Z - 2$) | **`TaxonomyVoieB246.lean`** (`canon86_card`, `v3.1.0`) + Fig. 4 + Annexe A *(suite Python Base 86 isolée sur `feat/lexicon176-radial-surface`)* | **Taxonomie canonique** |
+| **246** | Taxonomie étendue **Voie B** | `Z = 0..5` : `86` (`●`) + `88` dyadiques tangentielles (`◆`) + `72` radiales `[¼, ½, ¾]` (`■`) = `6` centres + `120` paires | **`TaxonomyVoieB246.lean`** (`voieB_card`, `14` décl., `0 sorry`, `v3.1.0`) + `tableau1b_data.js` (`0` collision, `0` doublon, symétrie $D_4$ & $\mathcal{A} \circ \mathcal{A} = \mathrm{id}$) | **Actif sur le compagnon web 2D/3D** |
 | **176** | `Lexicon176.lean` (`Z = 0..7`) | Pavage combinatoire historique incluant `Z = 6, 7` | Module isolé hors cœur normatif | **Annexe exploratoire hors cœur** |
 | **198** | Projection **Voie A** | `Z = 0..5` : `86 + 88◆ + 24■` (`6` centres + `96` paires) | Conservé pour traçabilité d’historique | **Projection historique dépréciée au profit de `246` (Voie B)** |
 
