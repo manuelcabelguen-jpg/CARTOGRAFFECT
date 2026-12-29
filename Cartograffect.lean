@@ -14,3 +14,5 @@ import Cartograffect.Lexicon176
 import Cartograffect.AuditTests
 import Cartograffect.OperantFactorization
 import Cartograffect.EndToEndBridge
+import Cartograffect.AllostaticKinetics
+import Cartograffect.TaxonomyVoieB246

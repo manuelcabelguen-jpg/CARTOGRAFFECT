@@ -1,4 +1,4 @@
-CARTOGRAFFECT — Unified Research Compendium (v3.0.0)
+CARTOGRAFFECT — Unified Research Compendium (v3.1.0)
 ====================================================
 
 Copyright (C) 2025-2026 Manuel Cabelguen. All rights reserved.
@@ -22,13 +22,18 @@ file type between software source code and non-software scientific outputs,
 with zero non-commercial (NC) restriction on any code or v3.0.0 artifact:
 
 1. Source code, scripts, and formal proofs (OSI-approved license):
-   - Cartograffect/ (8 normative Lean 4 modules, AuditTests.lean, and exploratory
-     annex Lexicon176.lean) and Cartograffect.lean
+   - Cartograffect/ (8 normative Lean 4 modules, AuditTests.lean, verified
+     extensions AllostaticKinetics.lean and TaxonomyVoieB246.lean, and
+     exploratory annex Lexicon176.lean) and Cartograffect.lean
    - extensions/predictive_engine/PredictiveEngineCanonical.lean
-   - python/ (cartograffect_predictive_engine.py, test_predictive_engine.py)
+   - extensions/tableau1b/tableau1b_data.js
+   - python/ (cartograffect_predictive_engine.py, test_predictive_engine.py,
+     test_allostatic_kinetics.py)
    - scripts/ (sync_metadata.py, export_site_payload.py, check_consistency.py,
-     test_check_consistency.py, build_tableau1b_viewer.py), tests/test_tableau1b_viewer.py,
-     and exports/cartograffect_tableau1b_2d3d.html (interactive Tableau 1b 2D/3D viewer)
+     test_check_consistency.py, build_tableau1b_viewer.py,
+     export_taxonomy_voie_b_246.js), tests/ (test_tableau1b_viewer.py,
+     test_taxonomy_voie_b_246.py), and exports/cartograffect_tableau1b_2d3d.html
+     (interactive Tableau 1b 2D/3D viewer)
    - extensions/in_silico/ (Python package, simulation scripts, tests, pyproject.toml)
 
    Licensed exclusively under the GNU Affero General Public License v3.0 or later
@@ -52,7 +57,8 @@ with zero non-commercial (NC) restriction on any code or v3.0.0 artifact:
    - Legacy secondary-prover directories (rocq/, agda/, dafny/, smt/, tla/) are
      preserved read-only from the frozen v2.1.0 snapshot (archived tag v2.1.0).
    - Previous exploratory third-party lexical pipelines (NRC-VAD v2.1, DIMA, FANCat)
-     have been completely purged from the repository; provenance and withdrawal
-     records are documented in DATA_PROVENANCE.md.
+     have been completely purged from main and v3.1.0; the operational Base 86 /
+     Normothymie branch remains isolated on feat/lexicon176-radial-surface.
+     Provenance and withdrawal records are documented in DATA_PROVENANCE.md.
 
 Contact: manuelcabelguen@gmail.com

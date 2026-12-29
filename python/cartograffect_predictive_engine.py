@@ -622,6 +622,121 @@ class MoteurPredictifCartograffect:
                 W[src_n.index, dst_n.index] = mw_a * mw_c
         return W
 
+    def construire_noyau_entier_asynchrone(self, scale: int = 100) -> np.ndarray:
+        """
+        Noyau entier asynchrone (Glauber mono-axe) exact sur l'espace des 9 couplages `(A, C)`
+        (miroir exact de `PredictiveCircuit.circuitWeightAsync`, somme de ligne `4 * scale^3`).
+        Annule rigoureusement tout double saut simultané (`d_1 = 4`) en un pas.
+        """
+        if scale <= 0:
+            raise ValueError("L'échelle entière scale doit être strictement positive.")
+        p = self.params
+        if p.beta != 0.0:
+            raise ValueError("Le noyau entier Lean exige beta = 0.0.")
+
+        def _q(val: float) -> int:
+            q = int(round(val * scale))
+            if not (0 <= q <= scale):
+                raise ValueError(f"Paramètre hors [0, 1] : {val}")
+            return q
+
+        rho_i, kap_i = _q(p.rho), _q(p.kappa)
+        da_i, dc_i = _q(p.delta_a), _q(p.delta_c)
+        ga_i, gc_i = _q(p.gamma_a), _q(p.gamma_c)
+        eps_i, chi_i = _q(p.epsilon), _q(p.chi)
+        qa_i, qc_i = _q(p.q_pos_a), _q(p.q_pos_c)
+
+        def _mw(
+            rate: int,
+            delta: int,
+            deseng: int,
+            q_pos: int,
+            other_charged: bool,
+            w2: int,
+            src: int,
+            dst: int,
+        ) -> int:
+            e2 = (scale * eps_i + chi_i * (scale - eps_i)) if other_charged else (scale * eps_i)
+            m2 = scale * scale
+            if src == 0:
+                if dst == 0:
+                    return 2 * scale * (m2 - e2)
+                if dst == -1:
+                    return 2 * e2 * (scale - q_pos)
+                return 2 * e2 * q_pos
+            if src == -1:
+                if dst == 0:
+                    return m2 * (2 * delta)
+                if dst == -1:
+                    return m2 * (2 * scale - w2 * rate - 2 * delta)
+                return m2 * (w2 * rate)
+            if dst == 0:
+                return (m2 - e2) * (w2 * deseng)
+            if dst == -1:
+                return 2 * scale * e2
+            return (m2 - e2) * (2 * scale - w2 * deseng)
+
+        dtype = np.int64 if scale <= 10000 else object
+        W = np.zeros((9, 9), dtype=dtype)
+        for src_n in CATALOGUE_ETATS:
+            w2_a = 2 if src_n.a == 0 else abs(src_n.coord_proto_spatiale[0])
+            w2_c = 2 if src_n.c == 0 else abs(src_n.coord_proto_spatiale[1])
+            other_charged_a = src_n.c == -1
+            other_charged_c = src_n.a == -1
+            for dst_n in CATALOGUE_ETATS:
+                mw_a = _mw(rho_i, da_i, ga_i, qa_i, other_charged_a, w2_a, src_n.a, dst_n.a)
+                mw_c = _mw(kap_i, dc_i, gc_i, qc_i, other_charged_c, w2_c, src_n.c, dst_n.c)
+                W[src_n.index, dst_n.index] = (
+                    (mw_a if dst_n.c == src_n.c else 0) + (mw_c if dst_n.a == src_n.a else 0)
+                )
+        return W
+
+    def construire_matrice_transition_asynchrone(
+        self,
+        gain_precision: float = 1.0,
+        niveau_z: int = 2,
+    ) -> np.ndarray:
+        """
+        Matrice stochastique asynchrone (Glauber mono-axe) T_async (9x9) :
+        à chaque pas, une seule boucle (A ou C) est tirée avec probabilité 1/2.
+        Garantit P2 (d_1 = 2 > d_1 = 4 = 0) inconditionnellement en Charge négative.
+        """
+        if gain_precision <= 0.0:
+            raise ValueError("Le gain_precision psi doit être strictement positif.")
+        if niveau_z < 0:
+            raise ValueError("Le niveau_z doit être un entier positif ou nul.")
+
+        T = np.zeros((9, 9), dtype=np.float64)
+        p = self.params
+        mod_reflexif = 1.0 / (1.0 + p.feedback_reflexive * max(0, niveau_z - 2))
+
+        for noeud in CATALOGUE_ETATS:
+            mod_croise_a = 1.0 + p.beta * noeud.c
+            mod_croise_c = 1.0 + p.beta * noeud.a
+
+            rho_eff = min(1.0, p.rho * noeud.poids_x * gain_precision * mod_croise_a * mod_reflexif)
+            ga_eff = min(1.0, p.gamma_a * noeud.poids_x * gain_precision)
+            kap_eff = min(1.0, p.kappa * noeud.poids_y * gain_precision * mod_croise_c)
+            gc_eff = min(1.0, p.gamma_c * noeud.poids_y * gain_precision)
+
+            e_eff_a = p.epsilon + p.chi * (1.0 - p.epsilon) if noeud.c == -1 else p.epsilon
+            e_eff_c_base = p.epsilon + p.chi * (1.0 - p.epsilon) if noeud.a == -1 else p.epsilon
+            mod_action_eps = max(0.0, 1.0 - p.feedback_action) if noeud.c == +1 else 1.0
+            e_eff_c = min(1.0, e_eff_c_base * mod_action_eps)
+
+            P_A = self._noyau_marginal(rho_eff, p.delta_a, ga_eff, e_eff_a, e_eff_a, p.q_pos_a)
+            P_C = self._noyau_marginal(kap_eff, p.delta_c, gc_eff, e_eff_c, e_eff_c, p.q_pos_c)
+
+            idx_a = ORDRE_ATTENTE.index(noeud.a)
+            idx_c = ORDRE_CONTROLE.index(noeud.c)
+            for dst in CATALOGUE_ETATS:
+                d_a = ORDRE_ATTENTE.index(dst.a)
+                d_c = ORDRE_CONTROLE.index(dst.c)
+                pa_term = P_A[idx_a, d_a] if dst.c == noeud.c else 0.0
+                pc_term = P_C[idx_c, d_c] if dst.a == noeud.a else 0.0
+                T[noeud.index, dst.index] = 0.5 * (pa_term + pc_term)
+        return T
+
     def construire_matrice_transition(
         self,
         gain_precision: float = 1.0,
@@ -631,6 +746,7 @@ class MoteurPredictifCartograffect:
         Construit la matrice stochastique globale T (9x9) du circuit continu :
           - P1 : contrainte allocative L1 via `(w_X, w_Y)` ;
           - P2 : contagion croisée exacte `eps_eff = eps + chi*(1-eps)*I(Charge complementaire)` ;
+          - P3 : inertie de révision croissante avec la profondeur `Z` (`mod_reflexif <= 1`) ;
           - Extinction passive `(delta_a, delta_c)` vs résolution active `(rho, kappa)`.
         """
         if gain_precision <= 0.0:
@@ -640,7 +756,7 @@ class MoteurPredictifCartograffect:
 
         T = np.zeros((9, 9), dtype=np.float64)
         p = self.params
-        mod_reflexif = 1.0 + p.feedback_reflexive * (max(0, niveau_z - 2) / 5.0)
+        mod_reflexif = 1.0 / (1.0 + p.feedback_reflexive * max(0, niveau_z - 2))
 
         for noeud in CATALOGUE_ETATS:
             mod_croise_a = 1.0 + p.beta * noeud.c
@@ -748,8 +864,8 @@ class MoteurPredictifCartograffect:
                 ((0.0 < p.epsilon < 1.0) or eps_ergodique_avec_extinction)
                 and (p.rho > 0.0 or p.delta_a > 0.0)
                 and (p.kappa > 0.0 or p.delta_c > 0.0)
-                and p.gamma_a > 0.0
-                and p.gamma_c > 0.0
+                and (p.gamma_a > 0.0 or p.delta_a > 0.0)
+                and (p.gamma_c > 0.0 or p.delta_c > 0.0)
                 and rang_sys == 9
                 and nb_eigs_unitaires == 1
                 and float(np.min(pi_star)) > 0.0
@@ -822,8 +938,11 @@ class MoteurPredictifCartograffect:
                     causes.append("Impuissance pragmatique (kappa=delta_c=0 : classe fermée {s2, s5, s8})")
                 else:
                     causes.append("Impuissance pragmatique (kappa=delta_c=0 : singleton absorbant s2)")
-        if p.gamma_a == 0.0 or p.gamma_c == 0.0:
-            causes.append("Persévération / Hyper-certitude (gamma_a=0 ou gamma_c=0 : maintien en Décharge)")
+        if (p.gamma_a == 0.0 and p.delta_a == 0.0) or (p.gamma_c == 0.0 and p.delta_c == 0.0):
+            causes.append(
+                "Persévération / Hyper-certitude (gamma_a=delta_a=0 ou gamma_c=delta_c=0 : "
+                "blocage de sortie vers Veille)"
+            )
         pseudo_veille = (p.rho == 0.0 and p.delta_a > 0.0) or (p.kappa == 0.0 and p.delta_c > 0.0)
         if pseudo_veille:
             causes.append(
@@ -1059,14 +1178,55 @@ class CircuitCirculaireCartograffect:
         coord_ant = antagoniste_noyau(*coord_z)
         ch_subj, ch_perc = self.op4_croisement_ii_retroactif(etat)
 
-        next_subj = self.op5_entree_subjective(etat, ch_subj, coord_z)
+        next_subj_raw = self.op5_entree_subjective(etat, ch_subj, coord_z)
         next_perc, next_env = self.op6_entree_perceptive(etat, ch_perc, coord_z)
 
-        retour_veille_basale = (
-            next_subj.ecart_modele < etat.seuil_resorption
-            and next_perc.ecart_afferent < etat.seuil_resorption
-            and not next_subj.suspension_descendante
+        # Normalisation Option 2a alignée bit-à-bit sur `PredictiveCircuit.circularCycle`
+        a_next_raw = 0 if next_subj_raw.ecart_modele < etat.seuil_resorption else (+1 if next_subj_raw.revisable else -1)
+        c_next_raw = 0 if next_perc.ecart_afferent < etat.seuil_resorption else (+1 if next_perc.controlable else -1)
+        c_curr_neut = (a == 0 and c == 0)
+        c_next_neut = (a_next_raw == 0 and c_next_raw == 0)
+        susp_curr = etat.subjectif_cache.suspension_descendante
+        att_curr = etat.attention
+
+        if c_curr_neut and not susp_curr:
+            if c_next_neut:
+                next_susp, next_att = False, att_curr
+            else:
+                next_susp = False
+                next_att = InterfaceAttentionnelle(
+                    precision_allouee=0,
+                    seuil_engagement=max(1, att_curr.seuil_engagement),
+                    profondeur_persistance=0,
+                    precision_a=att_curr.precision_a,
+                    precision_c=att_curr.precision_c,
+                )
+        elif (not c_curr_neut) and (not att_curr.est_engagee) and (not susp_curr):
+            next_susp, next_att = False, att_curr
+        elif c_next_neut:
+            if not c_curr_neut:
+                next_susp, next_att = True, att_curr
+            elif att_curr.profondeur_persistance >= 1:
+                next_susp = True
+                next_att = InterfaceAttentionnelle(
+                    precision_allouee=att_curr.precision_allouee,
+                    seuil_engagement=att_curr.seuil_engagement,
+                    profondeur_persistance=att_curr.profondeur_persistance - 1,
+                    precision_a=att_curr.precision_a,
+                    precision_c=att_curr.precision_c,
+                )
+            else:
+                next_susp, next_att = False, att_curr
+        else:
+            next_susp, next_att = susp_curr, att_curr
+
+        next_subj = EtatsCachesSubjectifs(
+            ecart_modele=next_subj_raw.ecart_modele,
+            revisable=next_subj_raw.revisable,
+            suspension_descendante=next_susp,
         )
+
+        retour_veille_basale = c_next_neut and not next_susp
         next_mobilisation = 0.0 if retour_veille_basale else etat.mobilisation_allostatique
 
         etat_suivant = EtatCircuitCirculaire(
@@ -1075,7 +1235,7 @@ class CircuitCirculaireCartograffect:
             corps_env=next_env,
             seuil_sensoriel=etat.seuil_sensoriel,
             seuil_resorption=etat.seuil_resorption,
-            attention=etat.attention,
+            attention=next_att,
             mobilisation_allostatique=next_mobilisation,
         )
         a_next = self.op1_sortie_subjective(etat_suivant)
@@ -1155,8 +1315,8 @@ class CircuitCirculaireCartograffect:
 # 6. LOI UNIFIÉE : ACCUMULATEUR R_t, STRATE Z_t (COURT-CIRCUIT R5) & PARTAGE
 # =============================================================================
 
-SEUILS_MONTEE_DEFAUT: Tuple[float, ...] = (0.4, 0.8, 1.3, 1.8, 2.3, 2.8, 3.3, 3.8)
-SEUILS_DESCENTE_DEFAUT: Tuple[float, ...] = (0.2, 0.4, 0.7, 1.1, 1.5, 1.9, 2.4, 2.9)
+SEUILS_MONTEE_DEFAUT: Tuple[float, ...] = (0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0)
+SEUILS_DESCENTE_DEFAUT: Tuple[float, ...] = (0.3, 0.5, 0.7, 0.9, 1.1, 1.3, 1.5, 1.7)
 
 
 def budget_spatial(z: int) -> int:
@@ -1210,6 +1370,46 @@ def partage_precision_logistique(
         eu = float(np.exp(max(u, -60.0)))
         pi_a = eu / (1.0 + eu)
     return (pi_a, 1.0 - pi_a)
+
+
+def partage_precision_rationnel(
+    rho_hat_pct: int,
+    kappa_hat_pct: int,
+    a: int,
+    c: int,
+    half_scale: int = 500,
+    beta_att: int = 2,
+    alpha_charge: int = 25,
+    sigmoid_k: int = 100,
+) -> Tuple[int, int]:
+    """
+    Miroir entier exact de `PredictiveCircuit.precisionShares` / `symmetricSigmoid`
+    (parité bit-à-bit avec Lean 4 `UnifiedDynamicsParams.default`, arbitrage 3A :
+    `alpha_charge = 25` sur base 100 <=> `alpha = 0.25`).
+    """
+    _valider_modalites(a, c)
+    if half_scale <= 0 or sigmoid_k <= 0 or beta_att <= 0 or alpha_charge < 0:
+        raise ValueError("Paramètres invalides pour partage_precision_rationnel.")
+    ind_a = 1 if a == -1 else 0
+    ind_c = 1 if c == -1 else 0
+    u = beta_att * ((rho_hat_pct - kappa_hat_pct) + alpha_charge * (ind_a - ind_c))
+    u_abs = abs(u)
+    shift = (half_scale * u_abs) // (u_abs + sigmoid_k)
+    if u >= 0:
+        return (half_scale + shift, half_scale - shift)
+    return (half_scale - shift, half_scale + shift)
+
+
+def est_valide_surface_pleine(x: int, y: int, z: int) -> bool:
+    """
+    Invariant géométrique de la surface pleine (miroir exact de `CoreAffect.isValidFilledCoreAffect`,
+    Arbitrage 2A) : centre `(0, 0, Z)` ou point intérieur/frontière `Z >= 2` avec `|X| + |Y| <= 2Z - 2`.
+    """
+    if z < 0:
+        return False
+    if x == 0 and y == 0:
+        return True
+    return z >= 2 and (abs(x) + abs(y) <= 2 * z - 2)
 
 
 def mettre_a_jour_accumulateur(
@@ -1988,6 +2188,196 @@ def secteur_dominant_xy(x: int, y: int) -> Optional[str]:
 # =============================================================================
 # 7. DÉMONSTRATION ET VÉRIFICATION EXÉCUTABLE
 # =============================================================================
+
+# =============================================================================
+# 7. CINÉTIQUE BI-ÉCHELLE ALLOSTATIQUE — OPTION A2-β (v3.1.0)
+#    Miroir entier exact de `Cartograffect/AllostaticKinetics.lean`
+# =============================================================================
+
+
+@dataclass(frozen=True)
+class ParametresCinetiqueAllostatique:
+    """
+    Paramètres entiers exacts de la cinétique allostatique bi-échelle Option A2-β
+    (miroir exact de `AllostaticKineticsParams` dans `Cartograffect/AllostaticKinetics.lean`).
+    """
+    half_scale: int = 500
+    lambda_l: int = 800
+    m_max: int = 1000
+    eta_rec: int = 100
+    w_xy: int = 1
+    w_z: int = 2
+    w_charge: int = 1
+
+    def __post_init__(self) -> None:
+        if self.half_scale <= 0:
+            raise ValueError(f"half_scale doit être > 0 (reçu : {self.half_scale}).")
+        s = 2 * self.half_scale
+        if not (0 < self.lambda_l < s):
+            raise ValueError(f"lambda_l doit vérifier 0 < lambda_l < {s} (reçu : {self.lambda_l}).")
+        for nom in ("m_max", "eta_rec", "w_xy", "w_z", "w_charge"):
+            val = getattr(self, nom)
+            if val <= 0:
+                raise ValueError(f"{nom} doit être > 0 (reçu : {val}).")
+
+    @property
+    def echelle_s(self) -> int:
+        return 2 * self.half_scale
+
+    @property
+    def borne_charge_allostatique(self) -> int:
+        """Borne supérieure exacte L_max = floor(S * M_max / (S - lambda_l))."""
+        s = self.echelle_s
+        return (s * self.m_max) // (s - self.lambda_l)
+
+
+@dataclass(frozen=True)
+class EtatCinetiqueAllostatique:
+    """État cinétique couplant `(X, Y, Z)` aux observables `(M_t aiguë, L_t cumulée)`."""
+    coord_noyau: Tuple[int, int, int] = (0, 0, 0)
+    couplage_ac: Tuple[int, int] = (0, 0)
+    mobilisation_aigue: int = 0
+    charge_allostatique_cumulee: int = 0
+
+
+class CinetiqueAllostatique:
+    """
+    Moteur cinétique entier exact Option A2-β (`M_t` aiguë + `L_t` charge cumulée),
+    strictement découplé du placement `(X, Y, Z)` et isomorphe à `Cartograffect/AllostaticKinetics.lean`.
+    """
+
+    RADIAL_NORM_SCALE: int = 24  # lcm(1, 2, 4, 6, 8) — exact sans troncature sur Z = 0..5
+
+    def __init__(self, params: Optional[ParametresCinetiqueAllostatique] = None) -> None:
+        self.params: ParametresCinetiqueAllostatique = params or ParametresCinetiqueAllostatique()
+
+    @staticmethod
+    def distance_l1(p: Tuple[int, int, int], q: Tuple[int, int, int]) -> int:
+        return abs(q[0] - p[0]) + abs(q[1] - p[1])
+
+    @staticmethod
+    def saut_vertical(p: Tuple[int, int, int], q: Tuple[int, int, int]) -> int:
+        return abs(q[2] - p[2])
+
+    @staticmethod
+    def rayon_effectif(p: Tuple[int, int, int], q: Tuple[int, int, int]) -> int:
+        """Miroir exact de `AllostaticKinetics.effectiveCrownRadius` (Arbitrage 2A)."""
+        return max(1, max(rayon_couronne(p[2]), rayon_couronne(q[2])))
+
+    @classmethod
+    def pas_horizontal_normalise(cls, p: Tuple[int, int, int], q: Tuple[int, int, int]) -> int:
+        """Miroir exact de `AllostaticKinetics.normalizedHorizontalStep` (échelle 24)."""
+        return (cls.RADIAL_NORM_SCALE * cls.distance_l1(p, q)) // cls.rayon_effectif(p, q)
+
+    @staticmethod
+    def engagement_radial(p: Tuple[int, int, int]) -> Tuple[int, int]:
+        """Fraction exacte `(num, den)` de l'engagement attentionnel radial `r_1 = (|X|+|Y|)/R(Z)`."""
+        return (abs(p[0]) + abs(p[1]), max(1, rayon_couronne(p[2])))
+
+    @staticmethod
+    def nombre_charges(ac: Tuple[int, int]) -> int:
+        _valider_modalites(*ac)
+        return (1 if ac[0] == -1 else 0) + (1 if ac[1] == -1 else 0)
+
+    @staticmethod
+    def est_veille(p: Tuple[int, int, int]) -> bool:
+        return p == (0, 0, 0)
+
+    def vitesse_transition(self, p: Tuple[int, int, int], q: Tuple[int, int, int]) -> int:
+        k = self.params
+        return (
+            k.w_xy * self.pas_horizontal_normalise(p, q)
+            + k.w_z * self.RADIAL_NORM_SCALE * self.saut_vertical(p, q)
+        )
+
+    def mobilisation_aigue(
+        self,
+        p_prec: Tuple[int, int, int],
+        p_cour: Tuple[int, int, int],
+        ac_cour: Tuple[int, int],
+        pi_eps: int,
+    ) -> int:
+        if pi_eps < 0:
+            raise ValueError(f"pi_eps doit être >= 0 (reçu : {pi_eps}).")
+        k = self.params
+        return pi_eps * (
+            self.vitesse_transition(p_prec, p_cour)
+            + k.w_charge * self.RADIAL_NORM_SCALE * self.nombre_charges(ac_cour)
+        )
+
+    def bonus_recuperation(
+        self,
+        p_cour: Tuple[int, int, int],
+        ac_prec: Tuple[int, int],
+        ac_cour: Tuple[int, int],
+    ) -> int:
+        if self.est_veille(p_cour) or compter_resolutions_actives(ac_prec, ac_cour) > 0:
+            return self.params.eta_rec
+        return 0
+
+    def prochaine_charge_allostatique(
+        self,
+        charge: int,
+        p_prec: Tuple[int, int, int],
+        p_cour: Tuple[int, int, int],
+        ac_prec: Tuple[int, int],
+        ac_cour: Tuple[int, int],
+        pi_eps: int,
+    ) -> int:
+        if charge < 0:
+            raise ValueError(f"charge doit être >= 0 (reçu : {charge}).")
+        k = self.params
+        m_cap = min(self.mobilisation_aigue(p_prec, p_cour, ac_cour, pi_eps), k.m_max)
+        bonus = self.bonus_recuperation(p_cour, ac_prec, ac_cour)
+        return max(0, (k.lambda_l * charge) // k.echelle_s + m_cap - bonus)
+
+    def pas_cinetique(
+        self,
+        etat: EtatCinetiqueAllostatique,
+        coord_suiv: Tuple[int, int, int],
+        ac_suiv: Tuple[int, int],
+        pi_eps: int,
+        verifier_option_2a: bool = True,
+    ) -> EtatCinetiqueAllostatique:
+        if not est_valide_surface_pleine(*coord_suiv):
+            raise ValueError(f"Coordonnée invalide pour la surface pleine (2A) : {coord_suiv}.")
+        if verifier_option_2a and not est_transition_verticale_valide_2a(etat.coord_noyau[2], coord_suiv[2]):
+            raise ValueError(
+                f"Transition verticale interdite par Option 2a : Z={etat.coord_noyau[2]} -> Z={coord_suiv[2]}."
+            )
+        m_next = self.mobilisation_aigue(etat.coord_noyau, coord_suiv, ac_suiv, pi_eps)
+        l_next = self.prochaine_charge_allostatique(
+            etat.charge_allostatique_cumulee,
+            etat.coord_noyau,
+            coord_suiv,
+            etat.couplage_ac,
+            ac_suiv,
+            pi_eps,
+        )
+        return EtatCinetiqueAllostatique(
+            coord_noyau=coord_suiv,
+            couplage_ac=ac_suiv,
+            mobilisation_aigue=m_next,
+            charge_allostatique_cumulee=l_next,
+        )
+
+    def pas_recuperation_veille(self, charge: int) -> int:
+        return self.prochaine_charge_allostatique(
+            charge, (0, 0, 0), (0, 0, 0), (0, 0), (0, 0), 0
+        )
+
+    def simuler_trajectoire(
+        self,
+        etat_initial: EtatCinetiqueAllostatique,
+        etapes: Sequence[Tuple[Tuple[int, int, int], Tuple[int, int], int]],
+    ) -> List[EtatCinetiqueAllostatique]:
+        historique: List[EtatCinetiqueAllostatique] = []
+        etat = etat_initial
+        for coord_suiv, ac_suiv, pi_eps in etapes:
+            etat = self.pas_cinetique(etat, coord_suiv, ac_suiv, pi_eps)
+            historique.append(etat)
+        return historique
+
 
 if __name__ == "__main__":
     print("=== 1. RÉGIME CANONIQUE LIBRE (epsilon = 0, tau(s) = V(s)/p) ===")

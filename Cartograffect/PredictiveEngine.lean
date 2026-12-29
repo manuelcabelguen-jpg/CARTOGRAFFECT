@@ -326,38 +326,67 @@ def engineStep (s : PredictiveEngineState) : PredictiveEngineState :=
   if !s.discrepancy.isSensorilySalient then
     if s.discrepancy.isInRemanenceWindow then
       s
+    else if s.subjective.descendingSuspension then
+      match s.attentional.persistenceDepth with
+      | k + 1 =>
+        { s with
+          perceptive             := { controleGradient := .zero }
+          subjective             := { attenteGradient := .zero, descendingSuspension := true }
+          attentional            := { s.attentional with allocatedPrecision := 0, persistenceDepth := k }
+          allostaticMobilization := 0 }
+      | 0 =>
+        { s with
+          perceptive             := { controleGradient := .zero }
+          subjective             := { attenteGradient := .zero, descendingSuspension := false }
+          attentional            := { s.attentional with allocatedPrecision := 0, persistenceDepth := 0 }
+          allostaticMobilization := 0 }
     else
       { s with
-        perceptive           := { controleGradient := .zero }
-        subjective           := { attenteGradient := .zero, descendingSuspension := false }
-        attentional          := { s.attentional with allocatedPrecision := 0, persistenceDepth := 0 }
+        perceptive             := { controleGradient := .zero }
+        subjective             := { attenteGradient := .zero, descendingSuspension := false }
+        attentional            := { s.attentional with allocatedPrecision := 0, persistenceDepth := 0 }
         allostaticMobilization := 0 }
   else if c.isGlobalNeutrality then
-    { s with perceptive := { controleGradient := .pos } }
+    if !s.subjective.descendingSuspension && s.attentional.isEngaged then
+      { s with
+        perceptive  := { controleGradient := .pos }
+        attentional := { s.attentional with
+          allocatedPrecision  := 0
+          engagementThreshold := max 1 s.attentional.engagementThreshold
+          persistenceDepth    := 0 } }
+    else
+      { s with perceptive := { controleGradient := .pos } }
   else if !s.subjective.descendingSuspension && !s.attentional.isEngaged then
-    { s with subjective := { s.subjective with descendingSuspension := true } }
+    { s with
+      subjective  := { s.subjective with descendingSuspension := true }
+      attentional := { s.attentional with persistenceDepth := 0 } }
   else if !s.attentional.isEngaged then
     { s with attentional := { s.attentional with allocatedPrecision := s.attentional.engagementThreshold } }
   else
     s
 
-/-- Pas élémentaire d'`engineStep` depuis la neutralité globale sous écart saillant :
+/-- Pas élémentaire d'`engineStep` depuis la neutralité globale sous écart saillant non engagé :
     amorçage ascendant sur l'Interface Perceptive (`controleGradient := .pos`). -/
 theorem engineStep_of_salient_neutral (s : PredictiveEngineState)
     (h_sal : s.discrepancy.isSensorilySalient = true)
-    (h_neut : s.currentCoupling.isGlobalNeutrality = true) :
+    (h_neut : s.currentCoupling.isGlobalNeutrality = true)
+    (h_uneng : s.attentional.isEngaged = false) :
     engineStep s = { s with perceptive := { controleGradient := .pos } } := by
   unfold engineStep
-  simp [h_sal, h_neut]
+  simp [h_sal, h_neut, h_uneng]
 
 /-- Pas élémentaire d'`engineStep` depuis la Surprise (`!descendingSuspension`, `!isEngaged`) :
-    activation de la suspension descendante endogène (`descendingSuspension := true`). -/
+    activation de la suspension descendante endogène (`descendingSuspension := true`) et
+    normalisation `persistenceDepth := 0` (Option 2a : transition stricte `1 → 2`). -/
 theorem engineStep_of_salient_nonneutral_unsuspended (s : PredictiveEngineState)
     (h_sal : s.discrepancy.isSensorilySalient = true)
     (h_non_neut : s.currentCoupling.isGlobalNeutrality = false)
     (h_nosusp : s.subjective.descendingSuspension = false)
     (h_uneng : s.attentional.isEngaged = false) :
-    engineStep s = { s with subjective := { s.subjective with descendingSuspension := true } } := by
+    engineStep s =
+      { s with
+        subjective  := { s.subjective with descendingSuspension := true }
+        attentional := { s.attentional with persistenceDepth := 0 } } := by
   unfold engineStep
   simp [h_sal, h_non_neut, h_nosusp, h_uneng]
 
@@ -507,42 +536,52 @@ theorem engineStep_phase_progression (s0 : PredictiveEngineState)
      s3.subjective.descendingSuspension = true ∧ s3.attentional.isEngaged = true) := by
   have h1 : engineStep s0 = { s0 with perceptive := { controleGradient := .pos } } := by
     unfold engineStep
-    simp [h_sal, h_neut]
+    simp [h_sal, h_neut, h_uneng]
   have h_s1_neut : ({ s0 with perceptive := { controleGradient := .pos } } : PredictiveEngineState).currentCoupling.isGlobalNeutrality = false := by
     unfold PredictiveEngineState.currentCoupling EngineCoupling.isGlobalNeutrality Polarity.isEngaged
     simp
   have h2 : engineStep (engineStep s0) =
       { s0 with
-        perceptive := { controleGradient := .pos }
-        subjective := { s0.subjective with descendingSuspension := true } } := by
+        perceptive  := { controleGradient := .pos }
+        subjective  := { s0.subjective with descendingSuspension := true }
+        attentional := { s0.attentional with persistenceDepth := 0 } } := by
     rw [h1]
     unfold engineStep
     simp only [h_sal, Bool.not_true, ↓reduceIte, h_s1_neut, Bool.false_eq_true,
       h_nosusp, Bool.not_false, h_uneng, Bool.and_self]
   have h_s2_neut : ({ s0 with
-        perceptive := { controleGradient := .pos }
-        subjective := { s0.subjective with descendingSuspension := true } } : PredictiveEngineState).currentCoupling.isGlobalNeutrality = false := by
+        perceptive  := { controleGradient := .pos }
+        subjective  := { s0.subjective with descendingSuspension := true }
+        attentional := { s0.attentional with persistenceDepth := 0 } } : PredictiveEngineState).currentCoupling.isGlobalNeutrality = false := by
     unfold PredictiveEngineState.currentCoupling EngineCoupling.isGlobalNeutrality Polarity.isEngaged
     simp
+  have h_s2_uneng : ({ s0.attentional with persistenceDepth := 0 } : AttentionalInterface).isEngaged = false :=
+    h_uneng
   have h3 : engineStep (engineStep (engineStep s0)) =
       { s0 with
         perceptive  := { controleGradient := .pos }
         subjective  := { s0.subjective with descendingSuspension := true }
-        attentional := { s0.attentional with allocatedPrecision := s0.attentional.engagementThreshold } } := by
+        attentional := { s0.attentional with
+          allocatedPrecision := s0.attentional.engagementThreshold
+          persistenceDepth   := 0 } } := by
     rw [h2]
     unfold engineStep
     simp only [h_sal, Bool.not_true, ↓reduceIte, h_s2_neut, Bool.false_eq_true,
-      Bool.not_true, Bool.false_and, h_uneng, Bool.not_false]
+      Bool.false_and, h_s2_uneng, Bool.not_false]
   have h_s3_neut : ({ s0 with
         perceptive  := { controleGradient := .pos }
         subjective  := { s0.subjective with descendingSuspension := true }
-        attentional := { s0.attentional with allocatedPrecision := s0.attentional.engagementThreshold } } : PredictiveEngineState).currentCoupling.isGlobalNeutrality = false := by
+        attentional := { s0.attentional with
+          allocatedPrecision := s0.attentional.engagementThreshold
+          persistenceDepth   := 0 } } : PredictiveEngineState).currentCoupling.isGlobalNeutrality = false := by
     unfold PredictiveEngineState.currentCoupling EngineCoupling.isGlobalNeutrality Polarity.isEngaged
     simp
   have h_s3_eng : ({ s0 with
         perceptive  := { controleGradient := .pos }
         subjective  := { s0.subjective with descendingSuspension := true }
-        attentional := { s0.attentional with allocatedPrecision := s0.attentional.engagementThreshold } } : PredictiveEngineState).attentional.isEngaged = true := by
+        attentional := { s0.attentional with
+          allocatedPrecision := s0.attentional.engagementThreshold
+          persistenceDepth   := 0 } } : PredictiveEngineState).attentional.isEngaged = true := by
     unfold AttentionalInterface.isEngaged
     simp
   dsimp only

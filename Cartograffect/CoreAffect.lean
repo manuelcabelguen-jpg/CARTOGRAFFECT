@@ -172,6 +172,36 @@ losange de rayon `crownRadius Z` pour Z ≥ 2.
 def isValidCoreAffect (p : CoreAffectPoint) : Prop :=
   p.isCentral ∨ p.isOnCrown
 
+/-- Prédicat exact de la loi verticale pas-à-pas de l'Option 2a (`ΔZ ∈ {-1, 0, +1}` sans `2 → 1`,
+    plus l'unique court-circuit descendant `2 → 0`). -/
+def isValidVerticalStep2a (zSrc zDst : Nat) : Prop :=
+  zDst = zSrc ∨
+  zDst = zSrc + 1 ∨
+  (zSrc ≥ 3 ∧ zDst + 1 = zSrc) ∨
+  ((zSrc = 1 ∨ zSrc = 2) ∧ zDst = 0)
+
+/-- Invariant géométrique de la surface pleine (Arbitrage 2A) :
+    centre `(0, 0, Z)` ou position de couronne/intérieure `Z ≥ 2` vérifiant `|X| + |Y| ≤ R(Z) = 2Z - 2`. -/
+def isValidFilledCoreAffect (p : CoreAffectPoint) : Prop :=
+  p.isCentral ∨ (p.z ≥ 2 ∧ p.displacementSum ≤ crownRadius p.z)
+
+/-- Version décidable (`Bool`) de `isValidFilledCoreAffect`. -/
+def isValidFilledCoreAffectB (p : CoreAffectPoint) : Bool :=
+  (p.x == 0 && p.y == 0) || (decide (p.z ≥ 2) && decide (p.displacementSum ≤ crownRadius p.z))
+
+/-- Équivalence exacte entre `isValidFilledCoreAffectB` et `isValidFilledCoreAffect`. -/
+theorem isValidFilledCoreAffectB_iff (p : CoreAffectPoint) :
+    isValidFilledCoreAffectB p = true ↔ isValidFilledCoreAffect p := by
+  simp only [isValidFilledCoreAffectB, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq,
+    decide_eq_true_eq, isValidFilledCoreAffect, CoreAffectPoint.isCentral]
+
+/-- Toute coordonnée de frontière (`isValidCoreAffect`) appartient à la surface pleine (`isValidFilledCoreAffect`). -/
+theorem isValidCoreAffect_implies_filled (p : CoreAffectPoint) (h : isValidCoreAffect p) :
+    isValidFilledCoreAffect p := by
+  rcases h with hc | ho
+  · exact Or.inl hc
+  · exact Or.inr ⟨ho.1, Nat.le_of_eq ho.2⟩
+
 -- Source : Document 1, §5.2 & Document 2, §2
 /-- Classification géométrique exacte de tout point du Noyau affectif. -/
 def CoreAffectPoint.classifyGeometry (p : CoreAffectPoint) : GeometryType :=
@@ -1001,7 +1031,7 @@ theorem engineStep_canonical_trajectory (s0 : PredictiveEngineState)
     (h_neut : s0.currentCoupling.isGlobalNeutrality = true)
     (h_nosusp : s0.subjective.descendingSuspension = false)
     (h_uneng : s0.attentional.isEngaged = false)
-    (h_depth : s0.attentional.persistenceDepth = 0) :
+    (_h_depth : s0.attentional.persistenceDepth = 0) :
     projectToCoreAffect s0 = ⟨0, 0, 0⟩ ∧
     projectToCoreAffect (engineStep s0) = ⟨0, 0, 1⟩ ∧
     projectToCoreAffect (engineStep (engineStep s0)) = ⟨0, 0, 2⟩ ∧
@@ -1010,7 +1040,7 @@ theorem engineStep_canonical_trajectory (s0 : PredictiveEngineState)
     unfold PredictiveEngineState.currentCoupling EngineCoupling.isGlobalNeutrality Polarity.isEngaged at h_neut
     cases ha : s0.subjective.attenteGradient <;> simp [ha] at h_neut ⊢
   let s1 := { s0 with perceptive := { controleGradient := .pos } }
-  have h_s1 : engineStep s0 = s1 := engineStep_of_salient_neutral s0 h_sal h_neut
+  have h_s1 : engineStep s0 = s1 := engineStep_of_salient_neutral s0 h_sal h_neut h_uneng
   have h_s1_sal : s1.discrepancy.isSensorilySalient = true := h_sal
   have h_s1_neut : s1.currentCoupling.isGlobalNeutrality = false := by
     dsimp [s1, PredictiveEngineState.currentCoupling, EngineCoupling.isGlobalNeutrality, Polarity.isEngaged]
@@ -1018,14 +1048,16 @@ theorem engineStep_canonical_trajectory (s0 : PredictiveEngineState)
     rfl
   have h_s1_nosusp : s1.subjective.descendingSuspension = false := h_nosusp
   have h_s1_uneng : s1.attentional.isEngaged = false := h_uneng
-  let s2 := { s1 with subjective := { s1.subjective with descendingSuspension := true } }
+  let s2 := { s1 with
+    subjective  := { s1.subjective with descendingSuspension := true }
+    attentional := { s1.attentional with persistenceDepth := 0 } }
   have h_s2 : engineStep s1 = s2 :=
     engineStep_of_salient_nonneutral_unsuspended s1 h_s1_sal h_s1_neut h_s1_nosusp h_s1_uneng
   have h_s2_sal : s2.discrepancy.isSensorilySalient = true := h_sal
   have h_s2_neut : s2.currentCoupling.isGlobalNeutrality = false := h_s1_neut
   have h_s2_susp : s2.subjective.descendingSuspension = true := rfl
   have h_s2_uneng : s2.attentional.isEngaged = false := h_uneng
-  have h_s2_depth : s2.attentional.persistenceDepth = 0 := h_depth
+  have h_s2_depth : s2.attentional.persistenceDepth = 0 := rfl
   let s3 := { s2 with attentional := { s2.attentional with allocatedPrecision := s2.attentional.engagementThreshold } }
   have h_s3 : engineStep s2 = s3 :=
     engineStep_of_salient_nonneutral_suspended_unengaged s2 h_s2_sal h_s2_neut h_s2_susp h_s2_uneng
@@ -1047,8 +1079,7 @@ theorem engineStep_canonical_trajectory (s0 : PredictiveEngineState)
     dsimp [projectToCoreAffect]
     simp only [h_s3_sal, h_s3_neut, h_s3_eng, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte]
     dsimp [s3, s2, s1, PredictiveEngineState.currentCoupling, deployCouplingWithPrecision, signedAmplitude]
-    rw [h_att0, h_depth]
-    rfl
+    rw [h_att0]
 
 /--
 Extension de la trajectoire séquentielle depuis la Surprise `(0, 0, 1)` vers une couronne
@@ -1060,7 +1091,7 @@ theorem engineStep_surprise_to_crown (s1 : PredictiveEngineState)
     (h_non_neut : s1.currentCoupling.isGlobalNeutrality = false)
     (h_nosusp : s1.subjective.descendingSuspension = false)
     (h_uneng : s1.attentional.isEngaged = false)
-    (h_depth : s1.attentional.persistenceDepth = 0) :
+    (_h_depth : s1.attentional.persistenceDepth = 0) :
     let p_crown := projectToCoreAffect (engineStep (engineStep s1))
     projectToCoreAffect s1 = ⟨0, 0, 1⟩ ∧
     projectToCoreAffect (engineStep s1) = ⟨0, 0, 2⟩ ∧
@@ -1068,14 +1099,16 @@ theorem engineStep_surprise_to_crown (s1 : PredictiveEngineState)
       s1.attentional.precisionA s1.attentional.precisionC ∧
     p_crown.z = 2 ∧
     p_crown.isOnCrown := by
-  let s2 := { s1 with subjective := { s1.subjective with descendingSuspension := true } }
+  let s2 := { s1 with
+    subjective  := { s1.subjective with descendingSuspension := true }
+    attentional := { s1.attentional with persistenceDepth := 0 } }
   have h_s2 : engineStep s1 = s2 :=
     engineStep_of_salient_nonneutral_unsuspended s1 h_sal h_non_neut h_nosusp h_uneng
   have h_s2_sal : s2.discrepancy.isSensorilySalient = true := h_sal
   have h_s2_neut : s2.currentCoupling.isGlobalNeutrality = false := h_non_neut
   have h_s2_susp : s2.subjective.descendingSuspension = true := rfl
   have h_s2_uneng : s2.attentional.isEngaged = false := h_uneng
-  have h_s2_depth : s2.attentional.persistenceDepth = 0 := h_depth
+  have h_s2_depth : s2.attentional.persistenceDepth = 0 := rfl
   let s3 := { s2 with attentional := { s2.attentional with allocatedPrecision := s2.attentional.engagementThreshold } }
   have h_s3 : engineStep s2 = s3 :=
     engineStep_of_salient_nonneutral_suspended_unengaged s2 h_s2_sal h_s2_neut h_s2_susp h_s2_uneng
@@ -1089,9 +1122,7 @@ theorem engineStep_surprise_to_crown (s1 : PredictiveEngineState)
     rw [h_s2, h_s3]
     dsimp [projectToCoreAffect]
     simp only [h_s3_sal, h_s3_neut, h_s3_eng, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte]
-    change deployCouplingWithPrecision s1.currentCoupling s1.attentional.persistenceDepth
-      s1.attentional.precisionA s1.attentional.precisionC = _
-    rw [h_depth]
+    rfl
   have h_z_crown := deployCouplingWithPrecision_nonneutral_crown s1.currentCoupling h_non_neut 0
     s1.attentional.precisionA s1.attentional.precisionC
   refine ⟨?_, ?_, h_crown_pt, ?_, ?_⟩
@@ -1104,6 +1135,114 @@ theorem engineStep_surprise_to_crown (s1 : PredictiveEngineState)
       Bool.or_self, Bool.false_eq_true, ↓reduceIte]
   · rw [h_crown_pt]; exact h_z_crown.1
   · rw [h_crown_pt]; exact h_z_crown.2
+
+/--
+Conformité stricte d'`engineStep` à la loi verticale pas-à-pas Option 2a (`v3.1.0`) :
+pour tout état `s : PredictiveEngineState`, la transition `projectToCoreAffect s → projectToCoreAffect (engineStep s)`
+respecte `isValidVerticalStep2a` (`ΔZ ∈ {-1, 0, +1}` sans `2 → 1`, avec unique court-circuit descendant `2 → 0`).
+-/
+theorem engineStep_obeys_vertical_step_2a (s : PredictiveEngineState) :
+    isValidVerticalStep2a (projectToCoreAffect s).z (projectToCoreAffect (engineStep s)).z := by
+  have h_z : ∀ (t : PredictiveEngineState),
+      (projectToCoreAffect t).z =
+        if !t.discrepancy.isSensorilySalient || t.currentCoupling.isGlobalNeutrality then
+          if t.subjective.descendingSuspension then t.attentional.persistenceDepth + 2 else 0
+        else if !t.attentional.isEngaged then
+          if t.subjective.descendingSuspension then t.attentional.persistenceDepth + 2 else 1
+        else
+          t.attentional.persistenceDepth + 2 := by
+    intro t
+    dsimp [projectToCoreAffect]
+    split
+    · split <;> rfl
+    · split
+      · split <;> rfl
+      · rename_i h1 _
+        have hc : t.currentCoupling.isGlobalNeutrality = false := by
+          cases hct : t.currentCoupling.isGlobalNeutrality
+          · rfl
+          · simp [hct] at h1
+        exact (deployCouplingWithPrecision_nonneutral_crown t.currentCoupling hc
+          t.attentional.persistenceDepth t.attentional.precisionA t.attentional.precisionC).1
+  rw [h_z s, h_z (engineStep s)]
+  unfold engineStep isValidVerticalStep2a
+  by_cases h_sal : s.discrepancy.isSensorilySalient = true
+  · by_cases h_neut : s.currentCoupling.isGlobalNeutrality = true
+    · have h_pos_neut : ({ s with perceptive := { controleGradient := .pos } } : PredictiveEngineState).currentCoupling.isGlobalNeutrality = false := by
+        unfold PredictiveEngineState.currentCoupling EngineCoupling.isGlobalNeutrality Polarity.isEngaged; simp
+      by_cases h_susp : s.subjective.descendingSuspension = true
+      · simp only [h_sal, h_neut, h_susp, Bool.not_true, Bool.false_eq_true, Bool.false_or,
+          Bool.false_and, ↓reduceIte, h_pos_neut]
+        cases s.attentional.isEngaged <;> exact Or.inl rfl
+      · have h_susp_f : s.subjective.descendingSuspension = false := Bool.eq_false_iff.mpr h_susp
+        by_cases h_eng : s.attentional.isEngaged = true
+        · have h_uneng : ({ s.attentional with
+              allocatedPrecision := 0
+              engagementThreshold := max 1 s.attentional.engagementThreshold
+              persistenceDepth := 0 } : AttentionalInterface).isEngaged = false := by
+            unfold AttentionalInterface.isEngaged
+            dsimp only
+            exact decide_eq_false (by omega)
+          have h_pos_neut2 : ({ s with
+              perceptive := { controleGradient := .pos }
+              attentional := { s.attentional with
+                allocatedPrecision := 0
+                engagementThreshold := max 1 s.attentional.engagementThreshold
+                persistenceDepth := 0 } } : PredictiveEngineState).currentCoupling.isGlobalNeutrality = false := by
+            unfold PredictiveEngineState.currentCoupling EngineCoupling.isGlobalNeutrality Polarity.isEngaged; simp
+          simp only [h_sal, h_neut, h_susp_f, h_eng, Bool.not_true, Bool.not_false, Bool.false_eq_true,
+            Bool.false_or, Bool.and_self, ↓reduceIte, h_pos_neut2, h_uneng]
+          exact Or.inr (Or.inl trivial)
+        · have h_eng_f : s.attentional.isEngaged = false := Bool.eq_false_iff.mpr h_eng
+          simp only [h_sal, h_neut, h_susp_f, h_eng_f, Bool.not_true, Bool.not_false, Bool.false_eq_true,
+            Bool.false_or, Bool.and_false, ↓reduceIte, h_pos_neut]
+          exact Or.inr (Or.inl trivial)
+    · have h_neut_f : s.currentCoupling.isGlobalNeutrality = false := Bool.eq_false_iff.mpr h_neut
+      by_cases h_susp : s.subjective.descendingSuspension = true
+      · by_cases h_eng : s.attentional.isEngaged = true
+        · simp only [h_sal, h_neut_f, h_susp, h_eng, Bool.not_true, Bool.false_eq_true,
+            Bool.false_or, Bool.false_and, ↓reduceIte]
+          exact Or.inl trivial
+        · have h_eng_f : s.attentional.isEngaged = false := Bool.eq_false_iff.mpr h_eng
+          have h_eng_new : ({ s.attentional with
+              allocatedPrecision := s.attentional.engagementThreshold } : AttentionalInterface).isEngaged = true := by
+            unfold AttentionalInterface.isEngaged; simp
+          have h_neut_same : ({ s with
+              attentional := { s.attentional with
+                allocatedPrecision := s.attentional.engagementThreshold } } : PredictiveEngineState).currentCoupling.isGlobalNeutrality = false :=
+            h_neut_f
+          simp only [h_sal, h_neut_f, h_susp, h_eng_f, Bool.not_true, Bool.not_false, Bool.false_eq_true,
+            Bool.false_or, Bool.false_and, ↓reduceIte, h_neut_same, h_eng_new]
+          exact Or.inl trivial
+      · have h_susp_f : s.subjective.descendingSuspension = false := Bool.eq_false_iff.mpr h_susp
+        by_cases h_eng : s.attentional.isEngaged = true
+        · simp only [h_sal, h_neut_f, h_susp_f, h_eng, Bool.not_true, Bool.not_false, Bool.false_eq_true,
+            Bool.false_or, Bool.and_false, ↓reduceIte]
+          exact Or.inl trivial
+        · have h_eng_f : s.attentional.isEngaged = false := Bool.eq_false_iff.mpr h_eng
+          have h_neut_same : ({ s with
+              subjective := { s.subjective with descendingSuspension := true }
+              attentional := { s.attentional with persistenceDepth := 0 } } : PredictiveEngineState).currentCoupling.isGlobalNeutrality = false :=
+            h_neut_f
+          simp only [h_sal, h_neut_f, h_susp_f, h_eng_f, Bool.not_true, Bool.not_false, Bool.false_eq_true,
+            Bool.false_or, Bool.and_self, ↓reduceIte, h_neut_same]
+          split <;> exact Or.inr (Or.inl rfl)
+  · have h_sal_f : s.discrepancy.isSensorilySalient = false := Bool.eq_false_iff.mpr h_sal
+    by_cases h_rem : s.discrepancy.isInRemanenceWindow = true
+    · simp only [h_sal_f, h_rem, Bool.not_false, Bool.true_or, ↓reduceIte]
+      exact Or.inl trivial
+    · have h_rem_f : s.discrepancy.isInRemanenceWindow = false := Bool.eq_false_iff.mpr h_rem
+      by_cases h_susp : s.subjective.descendingSuspension = true
+      · cases hd : s.attentional.persistenceDepth with
+        | zero =>
+          simp only [h_sal_f, h_rem_f, h_susp, Bool.not_false, Bool.true_or, Bool.false_eq_true, ↓reduceIte]
+          exact Or.inr (Or.inr (Or.inr ⟨Or.inr trivial, trivial⟩))
+        | succ k =>
+          simp only [h_sal_f, h_rem_f, h_susp, Bool.not_false, Bool.true_or, Bool.false_eq_true, ↓reduceIte]
+          exact Or.inr (Or.inr (Or.inl ⟨by omega, trivial⟩))
+      · have h_susp_f : s.subjective.descendingSuspension = false := Bool.eq_false_iff.mpr h_susp
+        simp only [h_sal_f, h_rem_f, h_susp_f, Bool.not_false, Bool.true_or, Bool.false_eq_true, ↓reduceIte]
+        exact Or.inl trivial
 
 /-!
 ## 5. Loi de dissipation allostatique graduelle (Retour vers le Point de Veille)

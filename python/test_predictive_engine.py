@@ -44,7 +44,10 @@ from cartograffect_predictive_engine import (
     mettre_a_jour_strate_r5,
     noyau_profondeur_canonique_poids,
     partage_precision_logistique,
+    partage_precision_rationnel,
     position_croisement_i,
+    SEUILS_DESCENTE_DEFAUT,
+    SEUILS_MONTEE_DEFAUT,
     position_croisement_ii,
     potentiel_lyapunov,
     projeter_noyau_affectif,
@@ -402,6 +405,142 @@ class TestContingencesRollsZ2(unittest.TestCase):
                     for z_hors in (0, 1, 3, 4, 5, 6, 7):
                         ptz = projeter_noyau_affectif(a, c, z_hors, pi_a=pa, pi_c=pc, suspension_descendante=True)
                         self.assertIsNone(contingence_diagonale_z2(*ptz))
+
+
+class TestPariteV31Lots(unittest.TestCase):
+    def test_p2_synchrone_borne_et_asynchrone_inconditionnel_3b_et_primitivite(self) -> None:
+        idx_peur = INDEX_PAR_AC[(-1, 0)]
+        idx_tris = INDEX_PAR_AC[(0, -1)]
+        idx_cour = INDEX_PAR_AC[(+1, 0)]
+        idx_joie = INDEX_PAR_AC[(0, +1)]
+        idx_col = INDEX_PAR_AC[(-1, +1)]
+        idx_deg = INDEX_PAR_AC[(-1, -1)]
+        idx_des = INDEX_PAR_AC[(+1, +1)]
+        idx_cal = INDEX_PAR_AC[(+1, -1)]
+
+        # Hors borne (rho = 0.80, beta = 0.0), le noyau synchrone inverse P2
+        p_inv = ParametresMoteur(
+            rho=0.80, kappa=0.80, delta_a=0.0, delta_c=0.0,
+            gamma_a=0.70, gamma_c=0.70, epsilon=0.15,
+            q_pos_a=0.35, q_pos_c=0.35, chi=0.25, beta=0.0,
+        )
+        W_inv = MoteurPredictifCartograffect(p_inv).construire_noyau_entier(scale=100)
+        self.assertLess(int(W_inv[idx_peur, idx_col]), int(W_inv[idx_peur, idx_des]))
+
+        # Sous borne 2*rho + delta_a < 1, le noyau synchrone satisfait P2 (d1=2 > d1=4)
+        p_sync = ParametresMoteur(
+            rho=0.40, kappa=0.40, delta_a=0.0, delta_c=0.0,
+            gamma_a=0.30, gamma_c=0.30, epsilon=0.10,
+            q_pos_a=0.50, q_pos_c=0.50, chi=0.25, beta=0.0,
+        )
+        W_sync = MoteurPredictifCartograffect(p_sync).construire_noyau_entier(scale=100)
+        self.assertGreater(int(W_sync[idx_peur, idx_col]), int(W_sync[idx_peur, idx_des]))
+        self.assertGreater(int(W_sync[idx_peur, idx_deg]), int(W_sync[idx_peur, idx_cal]))
+        self.assertGreater(int(W_sync[idx_tris, idx_cal]), int(W_sync[idx_tris, idx_des]))
+        self.assertGreater(int(W_sync[idx_tris, idx_deg]), int(W_sync[idx_tris, idx_col]))
+        # Primitivité W^3 > 0 (synchrone)
+        T_sync = MoteurPredictifCartograffect(p_sync).construire_matrice_transition()
+        self.assertGreater(float(np.min(np.linalg.matrix_power(T_sync, 3))), 0.0)
+
+        # Noyau asynchrone (Glauber mono-axe) : P2 inconditionnel même à rho = 0.80
+        W_async = MoteurPredictifCartograffect(p_inv).construire_noyau_entier_asynchrone(scale=100)
+        self.assertTrue(np.all(W_async.sum(axis=1) == 4 * (100 ** 3)))
+        self.assertEqual(int(W_async[idx_peur, idx_des]), 0)
+        self.assertEqual(int(W_async[idx_peur, idx_cal]), 0)
+        self.assertGreater(int(W_async[idx_peur, idx_col] + W_async[idx_peur, idx_deg]), 0)
+        self.assertEqual(int(W_async[idx_tris, idx_des]), 0)
+        self.assertEqual(int(W_async[idx_tris, idx_col]), 0)
+        self.assertGreater(int(W_async[idx_tris, idx_cal] + W_async[idx_tris, idx_deg]), 0)
+        # Asymétrie Charge/Décharge Option 3b pour epsilon > 0
+        self.assertGreater(
+            int(W_async[idx_peur, idx_col] + W_async[idx_peur, idx_deg]),
+            int(W_async[idx_cour, idx_des] + W_async[idx_cour, idx_cal]),
+        )
+        self.assertGreater(
+            int(W_async[idx_tris, idx_cal] + W_async[idx_tris, idx_deg]),
+            int(W_async[idx_joie, idx_des] + W_async[idx_joie, idx_col]),
+        )
+        # Primitivité T_async^4 > 0
+        T_async = MoteurPredictifCartograffect(p_inv).construire_matrice_transition_asynchrone()
+        self.assertTrue(np.allclose(T_async.sum(axis=1), 1.0, atol=1e-12))
+        self.assertGreater(float(np.min(np.linalg.matrix_power(T_async, 4))), 0.0)
+
+        # À epsilon = 0, Courage/Joie ont 0 transition diagonale
+        p_eps0 = ParametresMoteur(
+            rho=0.80, kappa=0.80, delta_a=0.0, delta_c=0.0,
+            gamma_a=0.70, gamma_c=0.70, epsilon=0.0,
+            q_pos_a=0.35, q_pos_c=0.35, chi=0.25, beta=0.0,
+        )
+        W_a0 = MoteurPredictifCartograffect(p_eps0).construire_noyau_entier_asynchrone(scale=100)
+        for dst in (idx_des, idx_cal, idx_col, idx_deg):
+            self.assertEqual(int(W_a0[idx_cour, dst]), 0)
+            self.assertEqual(int(W_a0[idx_joie, dst]), 0)
+        self.assertGreater(int(W_a0[idx_peur, idx_col] + W_a0[idx_peur, idx_deg]), 0)
+
+    def test_p3_signe_mod_reflexif_et_ergodicite_gamma_a_zero(self) -> None:
+        # P3 : plus Z est profond, plus rho_eff diminue (inertie de révision accrue)
+        p_p3 = ParametresMoteur(
+            rho=0.50, kappa=0.50, delta_a=0.0, delta_c=0.0,
+            gamma_a=0.70, gamma_c=0.70, epsilon=0.10,
+            q_pos_a=0.35, q_pos_c=0.35, chi=0.25, feedback_reflexive=0.5,
+        )
+        m = MoteurPredictifCartograffect(p_p3)
+        T2 = m.construire_matrice_transition(niveau_z=2)
+        T5 = m.construire_matrice_transition(niveau_z=5)
+        idx_peur = INDEX_PAR_AC[(-1, 0)]
+        idx_cour = INDEX_PAR_AC[(+1, 0)]
+        self.assertLess(T5[idx_peur, idx_cour], T2[idx_peur, idx_cour])
+
+        # Ergodicité à gamma_a = 0 : delta_a = 0 non-ergodique vs delta_a > 0 ergodique
+        p_trap = ParametresMoteur(
+            rho=0.50, kappa=0.50, delta_a=0.0, delta_c=0.10,
+            gamma_a=0.0, gamma_c=0.70, epsilon=0.15,
+            q_pos_a=0.35, q_pos_c=0.35, chi=0.25,
+        )
+        rep_trap = MoteurPredictifCartograffect(p_trap).analyser_dynamique()
+        self.assertFalse(rep_trap.ergodique_global)
+
+        p_ok = ParametresMoteur(
+            rho=0.50, kappa=0.50, delta_a=0.10, delta_c=0.10,
+            gamma_a=0.0, gamma_c=0.70, epsilon=0.15,
+            q_pos_a=0.35, q_pos_c=0.35, chi=0.25,
+        )
+        rep_ok = MoteurPredictifCartograffect(p_ok).analyser_dynamique()
+        self.assertTrue(rep_ok.ergodique_global)
+        self.assertGreater(min(rep_ok.distribution_stationnaire.values()), 0.0)
+
+    def test_parite_alpha_rationnel_seuils_3a_et_circuit_option_2a(self) -> None:
+        # Parité bit-à-bit avec Lean `UnifiedDynamicsParams.default` (alphaCharge = 25, thetaUp/Down)
+        self.assertEqual(SEUILS_MONTEE_DEFAUT[:6], (0.6, 0.8, 1.0, 1.2, 1.4, 1.6))
+        self.assertEqual(SEUILS_DESCENTE_DEFAUT[:6], (0.3, 0.5, 0.7, 0.9, 1.1, 1.3))
+        pa, pc = partage_precision_rationnel(10, 90, -1, +1)
+        self.assertEqual((pa, pc), (239, 761))
+        self.assertEqual(pa + pc, 1000)
+        self.assertEqual(repartir_rayon(1, pa, pc), (1, 3))
+        # Double Charge (-1, -1) annule alpha
+        self.assertEqual(
+            partage_precision_rationnel(40, 60, -1, -1, alpha_charge=25),
+            partage_precision_rationnel(40, 60, -1, -1, alpha_charge=0),
+        )
+
+        # Descente Option 2a sur CircuitCirculaireCartograffect depuis Z = 4 (périphérie)
+        circuit = CircuitCirculaireCartograffect()
+        etat = EtatCircuitCirculaire(
+            subjectif_cache=EtatsCachesSubjectifs(ecart_modele=1, revisable=True, suspension_descendante=True),
+            perceptif_cache=EtatsCachesPerceptifs(ecart_afferent=1, controlable=True),
+            corps_env=EtatCorpsEnvironnement(perturbation_exogene=0),
+            attention=InterfaceAttentionnelle(precision_allouee=2, seuil_engagement=1, profondeur_persistance=2, precision_a=1, precision_c=1),
+        )
+        z_seq = []
+        for t in range(5):
+            tr = circuit.executer_cycle_6_operations(etat, t=t)
+            z_seq.append(tr.coord_noyau_affectif[2])
+            etat = tr.etat_suivant
+        z_seq.append(circuit.op3_croisement_i_perceptible(etat)[1][2])
+        # (4 périphérie) -> (4 centre) -> (3 centre) -> (2 centre) -> (0 Veille) -> (0 Veille)
+        self.assertEqual(z_seq, [4, 4, 3, 2, 0, 0])
+        for z0, z1 in zip(z_seq, z_seq[1:]):
+            self.assertTrue(est_transition_verticale_valide_2a(z0, z1))
 
 
 if __name__ == "__main__":

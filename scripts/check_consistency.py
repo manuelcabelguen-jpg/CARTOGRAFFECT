@@ -7,8 +7,8 @@ et d'archivage pour le compendium CARTOGRAFFECT v3.0.0 (Strate 0 / Strate 1).
 Vérifie les 7 groupes d'invariants sans aucune dépendance externe
 (bibliothèque standard Python 3.10+ uniquement) :
   1. version_parity               — Parité stricte de VERSION (3.0.0) à travers le compendium
-  2. strate0_integrity            — Compteurs v3.0.0 (8 modules normatifs, 148 th. substantiels / 169 exportés,
-                                    8 piliers, PredictiveEngineCanonical 16+5=21, 11 tests Python),
+  2. strate0_integrity            — Compteurs v3.1.0 (8 modules normatifs, 162 th. substantiels / 183 exportés,
+                                    8 piliers, PredictiveEngineCanonical 16+5=21, 14 tests Python ; main v3.0.1 figé à 148/169),
                                     0 sorry / 0 native_decide / 0 computeActivation, isolation de Lexicon176.lean,
                                     et contrôle lecture seule 0 trou des suites archivées v2.1
   3. zenodo_cff_spdx              — Séparation physique OSI (AGPL-3.0-or-later code) / CC-BY-4.0 (docs & tables),
@@ -574,9 +574,9 @@ def _check_version_parity(
         raw_ms_ver = manifest_data.get("strate_0_core", {}).get("manuscript", {}).get("version")
         if not isinstance(raw_ms_ver, str) or not SEMVER_RE.fullmatch(raw_ms_ver):
             cat.fail(f"manifest.json strate_0_core.manuscript.version='{raw_ms_ver}' invalide (SemVer X.Y.Z requis).")
-        elif raw_ms_ver.split(".")[:2] != version.split(".")[:2]:
+        elif raw_ms_ver.split(".")[0] != version.split(".")[0]:
             cat.fail(
-                f"manifest.json strate_0_core.manuscript.version='{raw_ms_ver}' doit partager major.minor avec VERSION '{version}'."
+                f"manifest.json strate_0_core.manuscript.version='{raw_ms_ver}' doit partager le même majeur que VERSION '{version}'."
             )
         else:
             ms_ver = raw_ms_ver
@@ -654,10 +654,10 @@ def _check_strate0_integrity(
         cat.fail("FORMAL_AUDIT_PACK.md introuvable.")
     else:
         ap_text = _read_text(audit_pack)
-        if "148" in ap_text and "169" in ap_text and "Top 8" in ap_text:
-            cat.ok("FORMAL_AUDIT_PACK.md présent et cohérent (148 substantiels / 169 exportés / Top 8 piliers)")
+        if "162" in ap_text and "183" in ap_text and "Top 8" in ap_text:
+            cat.ok("FORMAL_AUDIT_PACK.md présent et cohérent (162 substantiels / 183 exportés / Top 8 piliers)")
         else:
-            cat.fail("FORMAL_AUDIT_PACK.md incomplet vis-à-vis des compteurs v3.0.0 (148 / 169 / Top 8).")
+            cat.fail("FORMAL_AUDIT_PACK.md incomplet vis-à-vis des compteurs v3.1.0 (162 / 183 / Top 8).")
 
     lexicon_rel = "Cartograffect/Lexicon176.lean"
     lexicon_path = root / lexicon_rel
@@ -681,8 +681,8 @@ def _check_strate0_integrity(
         s0 = manifest_data.get("strate_0_core", {})
         expected_counts = [
             ("normative_modules_count", 8),
-            ("theorems_substantial", 148),
-            ("exported_declarations", 169),
+            ("theorems_substantial", 162),
+            ("exported_declarations", 183),
             ("auxiliary_lemmas", 21),
             ("pillar_theorems_count", 8),
             ("sorry_count", 0),
@@ -707,10 +707,10 @@ def _check_strate0_integrity(
             cat.ok("manifest.json PredictiveEngineCanonical = 16 propres + 5 auxiliaires = 21")
 
         py_tests = s0.get("python_isomorphic_engine", {}).get("unit_tests_count")
-        if py_tests != 11:
-            cat.fail(f"manifest.json python_isomorphic_engine.unit_tests_count={py_tests!r} != 11.")
+        if py_tests != 14:
+            cat.fail(f"manifest.json python_isomorphic_engine.unit_tests_count={py_tests!r} != 14.")
         else:
-            cat.ok("manifest.json python_isomorphic_engine.unit_tests_count = 11")
+            cat.ok("manifest.json python_isomorphic_engine.unit_tests_count = 14")
 
         normative_modules = list(s0.get("normative_lean_modules", []))
         if len(normative_modules) != 8:
@@ -730,6 +730,12 @@ def _check_strate0_integrity(
         isolation_targets.append(canon_ext_path)
     else:
         cat.fail("extensions/predictive_engine/PredictiveEngineCanonical.lean introuvable.")
+    for extra_ext_rel in ("Cartograffect/AllostaticKinetics.lean", "Cartograffect/TaxonomyVoieB246.lean"):
+        extra_ext_path = root / extra_ext_rel
+        if extra_ext_path.is_file():
+            isolation_targets.append(extra_ext_path)
+        else:
+            cat.fail(f"{extra_ext_rel} introuvable.")
 
     lex_import_hits: list[str] = []
     for path in isolation_targets:
@@ -964,6 +970,7 @@ def _check_zenodo_cff_spdx(
         root / "scripts",
         root / "tests",
         root / "extensions/predictive_engine",
+        root / "extensions/tableau1b",
         root / "extensions/in_silico/pyproject.toml",
         root / "extensions/in_silico/src",
         root / "extensions/in_silico/experiments",
@@ -1383,7 +1390,10 @@ def _check_site_payload_contract(
         (s0_pay.get("pillar_theorems_count") == 8, "pillar_theorems_count != 8"),
         (s0_pay.get("sorry_count") == 0, "sorry_count != 0"),
         (s0_pay.get("native_decide_count") == 0, "native_decide_count != 0"),
-        (s0_pay.get("python_unit_tests_count") == 11, "python_unit_tests_count != 11"),
+        (s0_pay.get("python_unit_tests_count") == 14, "python_unit_tests_count != 14"),
+        (s0_pay.get("allostatic_kinetics_extension", {}).get("exported_declarations") == 15, "allostatic_kinetics_extension.exported_declarations != 15"),
+        (s0_pay.get("taxonomy_voie_b_246_extension", {}).get("states_count") == 246, "taxonomy_voie_b_246_extension.states_count != 246"),
+        (s0_pay.get("taxonomy_voie_b_246_extension", {}).get("exported_declarations") == 26, "taxonomy_voie_b_246_extension.exported_declarations != 26"),
         (s0_pay.get("predictions_count") == 5, "predictions_count != 5"),
         (annex_pay.get("sha256") == annex_man.get("sha256"), "exploratory_annexes.lexicon_176.sha256 mismatch"),
         (lic_pay.get("code_spdx") == lic_man.get("code_spdx") == "AGPL-3.0-or-later", "licenses.code_spdx mismatch"),

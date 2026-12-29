@@ -5,6 +5,26 @@ All notable changes to the **CARTOGRAFFECT** Research Compendium are documented 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2026-12-23
+
+*(Lot 2 sur `feat/v3.1-option-a2-kinetics` ; `main` `v3.0.1` `d4bda0d` figé à `148/169`)*
+
+### Added & Changed (Lot 2 — Arbitrages N3 `1A, 2A, 3A`, Strate 3a `v3.0.0` préservée)
+- **P2 asynchrone, asymétrie Option 3b, primitivité & ergodicité (`Cartograffect/PredictiveCircuit.lean`, `11` nouveaux théorèmes exportés → `64` décl.)** : bornes paramétriques P2 sur `circuitWeight`, noyau asynchrone de Glauber `circuitWeightAsync` (`circuitRowSumAsync_const = 4 * scale^3`, `circuitWeightAsync_p2_unconditional_charge`, `circuitWeightAsync_option3b_asymmetry`), primitivité (`circuitWeight3_pos`, `circuitWeightAsync4_pos`), frontière ergodique à `gammaA = 0` (`perseveration_traps_nonzero_when_delta_zero`, `all_reach_veille_two_steps_with_passive_extinction`) et loi unifiée `alphaCharge := 25` (`3A`).
+- **Option 2a stricte (`ΔZ ∈ {-1, 0, +1}` + unique court-circuit `2 → 0`) & normalisation `R(Z)` (`CoreAffect`, `PredictiveEngine`, `PredictiveCircuit`, `EndToEndBridge`, `AllostaticKinetics`)** : `engineStep` et `circularCycle` pas-à-pas (garde `engagementThreshold := max 1 ...`), `isValidFilledCoreAffect` / `isValidFilledCoreAffectB_iff` / `isValidCoreAffect_implies_filled`, `engineStep_obeys_vertical_step_2a`, `circularCycle_obeys_vertical_step_2a`, `stepKinetics_obeys_vertical_step_2a` ; dans `AllostaticKinetics.lean` (`15` décl., `0 sorry`, `0 native_decide`), normalisation par `R(Z)` (`radialNormScale := 24`), `acute_vs_cumulated_dissociation` en Option 2a (`⟨-1,-1,2⟩ → ⟨-1,-3,3⟩`), `active_resolution_beats_passive_on_load` sur extrémités géométriquement cohérentes (`active_resolution_beats_passive_canonical_witness`), `acuteMobilization_homothety_invariant` et `radial_engagement_decoupled_from_mobilization` (`2A`).
+- **Voie B Taxonomy Lattice (`Cartograffect/TaxonomyVoieB246.lean`, `26` décl., `0 sorry`)** : resynchronisé depuis `01_SITE_WEB/js/tableau1b_data.js` (`extensions/tableau1b/tableau1b_data.js` : `Rage → Crispation` en `Z = 3 DYAD_R 1/2`, `serenite`, note `r₁`), preuves `coords8_nodup_z2..z5`, `coords8_nodup_voieB`, ponts cœur (`centresZ012_bridge_core`, `pairsZ2_bridge_prototypes`, `pairsCanon86_bridge_core_affect`, `pairsVoieB_scale8_valid_filled`), et équivariance $D_4$ (`antagonist_equivariant_reflX`, `antagonist_equivariant_swap`, `d4_equivariance_antagonist`).
+- **Parité exacte Lean ↔ Python (`14` tests `test_predictive_engine.py` + `7` tests `test_allostatic_kinetics.py`)** : noyau entier asynchrone, partage rationnel `alpha_charge = 25` (`3A`), seuils verticaux linéaires unifiés (`0.6..2.0` / `0.3..1.7`), signe `mod_reflexif` P3, ergodicité à `gamma_a = 0`, `CinetiqueAllostatique` Option 2a + `R(Z)`.
+- **Nettoyage Strate 3b (`docs/01-Article_Cartograffect.md`) & Visualiseur Tableau 1b** : alignement complet Tableau 1b (`110` repères) / prose §7.2 / Fig. 4 / §8.2 / Tableau A3 sur `CANON86` (`1A`), distinction `r₁` vs mobilisation allostatique (`2A`), rétablissement de `X` purement épistémique hors préférences `C` + Note `3A` sur `A+`, retrait des dictionnaires Python bruts et de toute référence aux TSV purgés.
+- **Compteurs `v3.1.0` (`1A`)** : sur la branche `feat/v3.1-option-a2-kinetics`, les 8 modules normatifs totalisent **162 théorèmes substantiels / 183 déclarations exportées** (`21` lemmes auxiliaires, `0 sorry`, `0 native_decide`), avec `AllostaticKinetics.lean` (**15** décl.), `TaxonomyVoieB246.lean` (**26** décl.) et `PredictiveEngineCanonical.lean` (**21** décl.) ; la branche **`main` (`v3.0.1`, `d4bda0d`)** reste strictement figée à **148/169** et le préprint clinique `3a` reste figé à **`v3.0.0`** (`10.5281/zenodo.25551357`).
+
+### Added (Base v3.1.0 — Arbitrations N3 Q1–Q3, Strate 3a v3.0.0 Preserved)
+- **Option A2-β Bi-Scale Allostatic Kinetics (`Cartograffect/AllostaticKinetics.lean` + Python `CinetiqueAllostatique`)**: initial dedicated verified canonical extension (`Init` only, `0 sorryAx`, `0 native_decide`, `11` exported theorems, étendue à `15` au Lot 2) deriving transversal acute mobilization `M_t` and bounded cumulated allostatic load `L_t` without adding any spatial coordinate or independent channel; Option A2-γ (`L_t` feedback on `ρ, κ`) remains deferred post-Study 1 (`V3 = 0`).
+- **Voie B Taxonomy Lattice Formal Verification (`Cartograffect/TaxonomyVoieB246.lean`, `S4-b2`)**: deterministic JS-to-Lean generator (`scripts/export_taxonomy_voie_b_246.js`, `0` duplicated JSON, `0` third-party corpora, `0` NC clause) certifying `11 ⊂ 86 ⊂ 246`, pairwise uniqueness of all `246` labels, exact involution, `L1 ≤ 2Z - 2`, zero barycentre, and full `D_4` closure (`14` theorems, étendue à `26` au Lot 2).
+
+### Changed
+- **Normative Core Integrity & Major-Level SemVer Decoupling (`3.x`)**: preserved the `8` normative core modules strictly unchanged at `148` substantial / `169` exported theorems and the frozen clinical preprint at `v3.0.0` (`10.5281/zenodo.25551357`), updating `check_consistency.py`, `sync_metadata.py`, `export_site_payload.py`, and `test_check_consistency.py` to accept same-major `3.x` software releases paired with manuscript `3.0.0`.
+- **Tableau 1b Terminology Hygiene**: replaced the two residual `"canal autonome A"` / `"autonomous channel A"` strings in `scripts/build_tableau1b_viewer.py` (and regenerated `exports/tableau1b_v3.json` / `exports/cartograffect_tableau1b_2d3d.html`) with transversal allostatic mobilization phrasing.
+
 ## [3.0.1] - 2026-12-23
 
 ### Changed & Aligned (Arbitrations N3 A1 + B1 + C1)
@@ -95,6 +115,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial Lean 4 formalization of the CARTOGRAFFECT 176-state L1 affective taxonomy, core 17 founding theorems, and dual licensing (`AGPL-3.0-or-later` / `CC BY-NC-SA 4.0`).
 
+[3.1.0]: https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/compare/v3.0.1...v3.1.0
+[3.0.1]: https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/compare/v2.1.0...v3.0.0
 [2.1.0]: https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/compare/v2.0.1...v2.1.0
 [2.0.1]: https://github.com/manuelcabelguen-jpg/CARTOGRAFFECT/compare/v2.0.0...v2.0.1

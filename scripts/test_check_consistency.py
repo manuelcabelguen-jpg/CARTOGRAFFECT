@@ -44,6 +44,7 @@ REQUIRED_COPY_PATHS = (
     "docs/CONVERGENCE_MATRIX.md",
     "extensions/predictive_engine/EPISTEMIC_STATUS.md",
     "extensions/predictive_engine/PredictiveEngineCanonical.lean",
+    "extensions/tableau1b/tableau1b_data.js",
     "extensions/in_silico/EPISTEMIC_STATUS.md",
     "extensions/in_silico/pyproject.toml",
     "extensions/in_silico/uv.lock",
@@ -52,7 +53,10 @@ REQUIRED_COPY_PATHS = (
     "exports/cartograffect_tableau1b_2d3d.html",
     "python/cartograffect_predictive_engine.py",
     "python/test_predictive_engine.py",
+    "python/test_allostatic_kinetics.py",
     "scripts/build_tableau1b_viewer.py",
+    "scripts/export_taxonomy_voie_b_246.js",
+    "tests/test_taxonomy_voie_b_246.py",
     "scripts/check_consistency.py",
     "scripts/export_site_payload.py",
     "scripts/sync_metadata.py",
@@ -300,15 +304,20 @@ class TestCheckConsistencyGuardrails(unittest.TestCase):
             self.assertEqual(payload["identifiers"]["zenodo_article_doi"], "10.5281/zenodo.24022794")
             self.assertEqual(payload["identifiers"]["zenodo_article_v3_doi"], "10.5281/zenodo.25551357")
             self.assertEqual(payload["strate_0_core"]["normative_modules_count"], 8)
-            self.assertEqual(payload["strate_0_core"]["theorems_substantial"], 148)
-            self.assertEqual(payload["strate_0_core"]["exported_declarations"], 169)
+            self.assertEqual(payload["strate_0_core"]["theorems_substantial"], 162)
+            self.assertEqual(payload["strate_0_core"]["exported_declarations"], 183)
             self.assertEqual(payload["strate_0_core"]["auxiliary_lemmas"], 21)
             self.assertEqual(payload["strate_0_core"]["pillar_theorems_count"], 8)
             self.assertEqual(payload["strate_0_core"]["sorry_count"], 0)
             self.assertEqual(payload["strate_0_core"]["native_decide_count"], 0)
             self.assertEqual(payload["strate_0_core"]["canonical_extension"]["theorems_own"], 16)
             self.assertEqual(payload["strate_0_core"]["canonical_extension"]["exported_declarations"], 21)
-            self.assertEqual(payload["strate_0_core"]["python_unit_tests_count"], 11)
+            self.assertEqual(payload["strate_0_core"]["allostatic_kinetics_extension"]["exported_declarations"], 15)
+            self.assertEqual(payload["strate_0_core"]["allostatic_kinetics_extension"]["python_unit_tests_count"], 7)
+            self.assertEqual(payload["strate_0_core"]["taxonomy_voie_b_246_extension"]["states_count"], 246)
+            self.assertEqual(payload["strate_0_core"]["taxonomy_voie_b_246_extension"]["exported_declarations"], 26)
+            self.assertEqual(payload["strate_0_core"]["taxonomy_voie_b_246_extension"]["third_party_corpora"], [])
+            self.assertEqual(payload["strate_0_core"]["python_unit_tests_count"], 14)
             self.assertEqual(payload["strate_0_core"]["predictions_count"], 5)
             self.assertEqual(payload["exploratory_annexes"]["lexicon_176"]["states_count"], 176)
             self.assertEqual(payload["tableau_1b_explorer"]["states_count"], 110)
@@ -338,6 +347,15 @@ class TestCheckConsistencyGuardrails(unittest.TestCase):
             updated = text.replace('  version: "3.0.0"', '  version: "3.0.9"', 1)
             self.assertNotEqual(text, updated)
             cpath.write_text(updated, encoding="utf-8")
+            self._assert_check_fails_on_category(repo, "version_parity")
+
+    def test_fault_manuscript_major_version_mismatch(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = _make_temp_repo(Path(tmp))
+            mpath = repo / "manifest.json"
+            data = json.loads(mpath.read_text(encoding="utf-8"))
+            data["strate_0_core"]["manuscript"]["version"] = "2.0.0"
+            mpath.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             self._assert_check_fails_on_category(repo, "version_parity")
 
     def test_fault_site_payload_manifest_mismatch(self) -> None:

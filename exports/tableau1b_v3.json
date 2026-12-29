@@ -452,17 +452,17 @@
       "title_en": "Pride ↔ Shame (L1 · |X|↔|Y|)",
       "focus_label": "Fierté",
       "z": 4,
-      "note_fr": "Échange contralatéral iso-énergétique : Fierté (+b, +a) ↔ Honte (−a, −b) en Z = 4.",
-      "note_en": "Iso-energetic contralateral swap: Pride (+b, +a) ↔ Shame (−a, −b) at Z = 4."
+      "note_fr": "Échange contralatéral iso-radial : Fierté (+4, +2, 4) ↔ Honte (−2, −4, 4) en Z = 4.",
+      "note_en": "Iso-radial contralateral swap: Pride (+4, +2, 4) ↔ Shame (−2, −4, 4) at Z = 4."
     },
     {
-      "id": "preset_l2_serenite_angoisse",
-      "title_fr": "Sérénité [A bas] ↔ Angoisse [A haut] (L2)",
-      "title_en": "Serenity [low A] ↔ Anguish [high A] (L2)",
-      "focus_label": "Sérénité",
+      "id": "preset_l2_ferveur_defiance",
+      "title_fr": "Ferveur ↔ Défiance (L2 · CANON86 Z=4)",
+      "title_en": "Fervor ↔ Wariness (L2 · CANON86 Z=4)",
+      "focus_label": "Ferveur",
       "z": 4,
-      "note_fr": "Antagonisme cognitif à activation A asymétrique (découplé de A′ = A) en Z = 4.",
-      "note_en": "Cognitive antagonism with asymmetric activation A (decoupled from A′ = A) at Z = 4."
+      "note_fr": "Antagonisme cognitif L2 en Z = 4 (CANON86) : Ferveur (+1, +5, 4) ↔ Défiance (−5, −1, 4).",
+      "note_en": "L2 cognitive antagonism at Z = 4 (CANON86): Fervor (+1, +5, 4) ↔ Wariness (−5, −1, 4)."
     },
     {
       "id": "preset_d2_colere_calme",
@@ -470,8 +470,8 @@
       "title_en": "Anger [Rew−] ↔ Calm [Pun−] (D2 · Z=2)",
       "focus_label": "Colère",
       "z": 2,
-      "note_fr": "Bijection 2×2 de Rolls bornée à Z = 2 : affrontement (−1,+1) vs accommodation (+1,−1).",
-      "note_en": "Rolls 2×2 bijection bounded to Z = 2: confrontation (−1,+1) vs accommodation (+1,−1)."
+      "note_fr": "Bijection 2×2 de Rolls bornée à Z = 2 : affrontement (−1,+1) vs accommodation (+1,−1), Calme r₁=1.",
+      "note_en": "Rolls 2×2 bijection bounded to Z = 2: confrontation (−1,+1) vs accommodation (+1,−1), Calm r₁=1."
     },
     {
       "id": "preset_d1_desir_degout",
@@ -492,13 +492,13 @@
       "note_en": "Option 3b: only Fear (−2,0,2) undergoes P2 axial instability toward diagonals, not Courage."
     },
     {
-      "id": "preset_l3_hostilite_patience",
-      "title_fr": "Hostilité ↔ Patience (L3 · Z=4)",
-      "title_en": "Hostility ↔ Patience (L3 · Z=4)",
+      "id": "preset_l3_hostilite_admiration",
+      "title_fr": "Hostilité ↔ Admiration (L3 · Z=4)",
+      "title_en": "Hostility ↔ Admiration (L3 · Z=4)",
       "focus_label": "Hostilité",
       "z": 4,
-      "note_fr": "Affrontement agentique (−a, +b) opposé à l'accommodation réceptive (+b, −a).",
-      "note_en": "Agentic confrontation (−a, +b) opposed to receptive accommodation (+b, −a)."
+      "note_fr": "Affrontement agentique (−1, +5, 4) opposé à l'accommodation réceptive (+5, −1, 4).",
+      "note_en": "Agentic confrontation (−1, +5, 4) opposed to receptive accommodation (+5, −1, 4)."
     },
     {
       "id": "preset_l1_espoir_desespoir",
@@ -517,8 +517,8 @@
       "title_en": "Clinical Vignette — Exasperation → Shame → Despair → Hope",
       "badge_fr": "Trajectoire & Leviers (+X vs +Y)",
       "badge_en": "Trajectory & Levers (+X vs +Y)",
-      "text_fr": "Une évaluation perçue comme injuste déclenche Surprise (Z=1), puis Exaspération (Z=3, −X/+Y), bascule vers Honte (Z=4, −X/−Y) et Désespoir (Z=5). Le levier épistémique (+X) ouvre vers Abandon confiant puis Espoir (+X, +Y) avant le retour pas-à-pas vers Point de Veille (0,0,0).",
-      "text_en": "An unfair evaluation triggers Surprise (Z=1), Exasperation (Z=3, −X/+Y), shifts into Shame (Z=4, −X/−Y) and Despair (Z=5). The epistemic lever (+X) unlocks Trusting surrender then Hope (+X, +Y) before stepwise return to Wake Point (0,0,0).",
+      "text_fr": "Une évaluation perçue comme injuste déclenche Surprise (Z=1), puis Exaspération (Z=3, −X/+Y), bascule vers Honte (Z=4, −X/−Y) et Désespoir (Z=5). Le levier épistémique (+X) ouvre vers Tranquillité puis Espoir (+X, +Y) avant le retour pas-à-pas vers Point de Veille (0,0,0).",
+      "text_en": "An unfair evaluation triggers Surprise (Z=1), Exasperation (Z=3, −X/+Y), shifts into Shame (Z=4, −X/−Y) and Despair (Z=5). The epistemic lever (+X) unlocks Tranquility then Hope (+X, +Y) before stepwise return to Wake Point (0,0,0).",
       "steps": [
         "Point de Veille",
         "Surprise",
@@ -526,7 +526,7 @@
         "Exaspération",
         "Honte",
         "Désespoir",
-        "Abandon confiant",
+        "Tranquillité",
         "Espoir",
         "Recul",
         "Réserve",
@@ -541,8 +541,8 @@
         "Z3_D2_first_hi",
         "Z4_L1_second_hi",
         "Z5_L1_second_hi",
-        "Z5_L4_second_lo",
-        "Z5_L1_first_lo",
+        "Z5_L4_second_hi",
+        "Z5_L1_first_hi",
         "Z5_CENTER",
         "Z4_CENTER",
         "Z3_CENTER",
@@ -556,13 +556,13 @@
       "title_en": "Section 7.3 — From Spoiled Coffee to Despair",
       "badge_fr": "Escalade verticale Z=1 → Z=5",
       "badge_en": "Vertical escalation Z=1 → Z=5",
-      "text_fr": "Un écart sensoriel immédiat produit Surprise (0,0,1) puis Dégoût (−1,−1,2). Si l'inférence s'impute à l'image de soi, la même polarité négative escalade via Malaise (Z=3) vers Honte (Z=4) et Désespoir (Z=5).",
-      "text_en": "A sensory prediction error triggers Surprise (0,0,1) then Disgust (−1,−1,2). If attributed to self-worth, the negative polarity escalates via Unease (Z=3) to Shame (Z=4) and Despair (Z=5).",
+      "text_fr": "Un écart sensoriel immédiat produit Surprise (0,0,1) puis Dégoût (−1,−1,2). Si l'inférence s'impute à l'image de soi, la même polarité négative escalade via Écœurement (Z=3, r₁=1/2) vers Honte (Z=4) et Désespoir (Z=5).",
+      "text_en": "A sensory prediction error triggers Surprise (0,0,1) then Disgust (−1,−1,2). If attributed to self-worth, the negative polarity escalates via Loathing (Z=3, r₁=1/2) to Shame (Z=4) and Despair (Z=5).",
       "steps": [
         "Point de Veille",
         "Surprise",
         "Dégoût",
-        "Malaise",
+        "Écœurement",
         "Honte",
         "Désespoir"
       ],
@@ -601,21 +601,21 @@
       ]
     },
     {
-      "id": "serenite_interieure",
-      "title_fr": "Option 1A — Surface intérieure (Sérénité, A bas) & Dissipation 2 → 0",
-      "title_en": "Option 1A — Interior Surface (Serenity, low A) & 2 → 0 Dissipation",
-      "badge_fr": "Découplage Y / canal autonome A",
-      "badge_en": "Decoupled Y / autonomous channel A",
-      "text_fr": "En Z = 4, Exaltation (A = 0,92) et Sérénité (A = 0,38) partagent le même sous-secteur directionnel Q1 dom. +Y (+a, +b) tout en différant par le canal autonome A, avant résolution vers Sécurité (Z=5) puis dissipation pas-à-pas (5→4→3→2→0).",
-      "text_en": "At Z = 4, Exaltation (A = 0.92) and Serenity (A = 0.38) share the same Q1 dom. +Y directional subsector (+a, +b) while differing along autonomous channel A, before resolving into Safety (Z=5) and stepwise dissipation (5→4→3→2→0).",
+      "id": "engagement_radial_2a",
+      "title_fr": "Arbitrage 2A — Engagement radial r₁ vs Mobilisation & Dissipation 2 → 0",
+      "title_en": "Arbitration 2A — Radial engagement r₁ vs Mobilization & 2 → 0 Dissipation",
+      "badge_fr": "Découplage r₁ / (M_t, L_t)",
+      "badge_en": "Decoupled r₁ / (M_t, L_t)",
+      "text_fr": "En Z = 3 et Z = 4, l'engagement attentionnel radial r₁ = (|X|+|Y|)/R(Z) (ex. Plaisir r₁=1/2 vs Exaltation r₁=1) est formellement découplé de la mobilisation allostatique transversale (M_t, L_t), avant dissipation pas-à-pas (5→4→3→2→0).",
+      "text_en": "At Z = 3 and Z = 4, radial attentional engagement r₁ = (|X|+|Y|)/R(Z) (e.g., Pleasure r₁=1/2 vs Exaltation r₁=1) is formally decoupled from transversal allostatic mobilization (M_t, L_t), before stepwise dissipation (5→4→3→2→0).",
       "steps": [
         "Point de Veille",
         "Surprise",
         "Désir",
-        "Assurance",
+        "Plaisir",
         "Exaltation",
-        "Sérénité",
-        "Sécurité",
+        "Félicité",
+        "Paix",
         "Recul",
         "Réserve",
         "Émoi",
@@ -626,10 +626,10 @@
         "Z0_CENTER",
         "Z1_CENTER",
         "Z2_D1_first",
-        "Z3_L2_first_hi",
-        "Z4_L2_first_hi",
-        "Z4_L2_first_lo",
-        "Z5_L2_first_lo",
+        "Z3_A2_first_lo",
+        "Z4_A2_first_hi",
+        "Z4_A2_first_lo",
+        "Z5_L2_first_hi",
         "Z5_CENTER",
         "Z4_CENTER",
         "Z3_CENTER",
@@ -940,8 +940,8 @@
     },
     {
       "id": "Z3_A1_first_hi",
-      "label_fr": "Audace",
-      "label_en": "Boldness",
+      "label_fr": "Curiosité",
+      "label_en": "Curiosity",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -977,13 +977,13 @@
         "Z4_A1_first_hi",
         "Z5_A1_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
     },
     {
       "id": "Z3_A1_first_lo",
-      "label_fr": "Curiosité",
-      "label_en": "Curiosity",
+      "label_fr": "Audace",
+      "label_en": "Boldness",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -996,10 +996,10 @@
       "group_fr": "Attente +",
       "group_en": "Expectation +",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 1.0,
       "uy": 0.0,
-      "x": 1.6,
+      "x": 2.0,
       "y": 0.0,
       "x_frontier": 4.0,
       "y_frontier": 0.0,
@@ -1019,13 +1019,13 @@
         "Z4_A1_first_lo",
         "Z5_A1_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
     },
     {
       "id": "Z4_A1_first_hi",
-      "label_fr": "Détermination",
-      "label_en": "Determination",
+      "label_fr": "Assurance",
+      "label_en": "Assurance",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -1061,13 +1061,13 @@
         "Z4_A1_first_hi",
         "Z5_A1_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
     },
     {
       "id": "Z4_A1_first_lo",
-      "label_fr": "Confiance",
-      "label_en": "Trust / Confidence",
+      "label_fr": "Croyance",
+      "label_en": "Belief",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -1080,10 +1080,10 @@
       "group_fr": "Attente +",
       "group_en": "Expectation +",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 1.0,
       "uy": 0.0,
-      "x": 2.4,
+      "x": 3.0,
       "y": 0.0,
       "x_frontier": 6.0,
       "y_frontier": 0.0,
@@ -1103,13 +1103,13 @@
         "Z4_A1_first_lo",
         "Z5_A1_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
     },
     {
       "id": "Z5_A1_first_hi",
-      "label_fr": "Conviction",
-      "label_en": "Conviction",
+      "label_fr": "Confiance",
+      "label_en": "Trust / Confidence",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -1145,13 +1145,13 @@
         "Z4_A1_first_hi",
         "Z5_A1_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
     },
     {
       "id": "Z5_A1_first_lo",
-      "label_fr": "Lucidité",
-      "label_en": "Lucidity",
+      "label_fr": "Foi",
+      "label_en": "Faith",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -1164,10 +1164,10 @@
       "group_fr": "Attente +",
       "group_en": "Expectation +",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 1.0,
       "uy": 0.0,
-      "x": 3.2,
+      "x": 4.0,
       "y": 0.0,
       "x_frontier": 8.0,
       "y_frontier": 0.0,
@@ -1187,8 +1187,8 @@
         "Z4_A1_first_lo",
         "Z5_A1_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationPos) : révisabilité épistémique ouverte (+X), contrôle neutre (Y = 0).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationPos): open epistemic revisability (+X), neutral control (Y = 0)."
     },
     {
       "id": "Z2_A1_second",
@@ -1233,8 +1233,8 @@
     },
     {
       "id": "Z3_A1_second_hi",
-      "label_fr": "Frayeur",
-      "label_en": "Fright",
+      "label_fr": "Crainte",
+      "label_en": "Fear / Dread",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -1270,13 +1270,13 @@
         "Z4_A1_second_hi",
         "Z5_A1_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
     },
     {
       "id": "Z3_A1_second_lo",
-      "label_fr": "Inquiétude",
-      "label_en": "Worry",
+      "label_fr": "Appréhension",
+      "label_en": "Apprehension",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -1289,10 +1289,10 @@
       "group_fr": "Attente −",
       "group_en": "Expectation −",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -1.0,
       "uy": 0.0,
-      "x": -1.6,
+      "x": -2.0,
       "y": 0.0,
       "x_frontier": -4.0,
       "y_frontier": 0.0,
@@ -1312,13 +1312,13 @@
         "Z4_A1_second_lo",
         "Z5_A1_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
     },
     {
       "id": "Z4_A1_second_hi",
-      "label_fr": "Effroi",
-      "label_en": "Dread",
+      "label_fr": "Doute",
+      "label_en": "Doubt",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -1354,13 +1354,13 @@
         "Z4_A1_second_hi",
         "Z5_A1_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
     },
     {
       "id": "Z4_A1_second_lo",
-      "label_fr": "Méfiance",
-      "label_en": "Distrust",
+      "label_fr": "Incertitude",
+      "label_en": "Uncertainty",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -1373,10 +1373,10 @@
       "group_fr": "Attente −",
       "group_en": "Expectation −",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -1.0,
       "uy": 0.0,
-      "x": -2.4,
+      "x": -3.0,
       "y": 0.0,
       "x_frontier": -6.0,
       "y_frontier": 0.0,
@@ -1396,13 +1396,13 @@
         "Z4_A1_second_lo",
         "Z5_A1_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
     },
     {
       "id": "Z5_A1_second_hi",
-      "label_fr": "Épouvante",
-      "label_en": "Horror / Terror-dread",
+      "label_fr": "Méfiance",
+      "label_en": "Distrust",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -1438,13 +1438,13 @@
         "Z4_A1_second_hi",
         "Z5_A1_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
     },
     {
       "id": "Z5_A1_second_lo",
-      "label_fr": "Insécurité",
-      "label_en": "Insecurity",
+      "label_fr": "Suspicion",
+      "label_en": "Suspicion",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -1457,10 +1457,10 @@
       "group_fr": "Attente −",
       "group_en": "Expectation −",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -1.0,
       "uy": 0.0,
-      "x": -3.2,
+      "x": -4.0,
       "y": 0.0,
       "x_frontier": -8.0,
       "y_frontier": 0.0,
@@ -1480,8 +1480,8 @@
         "Z4_A1_second_lo",
         "Z5_A1_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A1 (axialExpectationNeg) : non-révisabilité / immunisation (−X), contrôle neutre (Y = 0).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A1 (axialExpectationNeg): non-revisability / model lock-in (−X), neutral control (Y = 0)."
     },
     {
       "id": "Z2_A2_first",
@@ -1526,8 +1526,8 @@
     },
     {
       "id": "Z3_A2_first_hi",
-      "label_fr": "Allégresse",
-      "label_en": "Elation",
+      "label_fr": "Enthousiasme",
+      "label_en": "Enthusiasm",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -1563,13 +1563,13 @@
         "Z4_A2_first_hi",
         "Z5_A2_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
     },
     {
       "id": "Z3_A2_first_lo",
-      "label_fr": "Contentement",
-      "label_en": "Contentment",
+      "label_fr": "Plaisir",
+      "label_en": "Pleasure",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -1582,11 +1582,11 @@
       "group_fr": "Contrôle +",
       "group_en": "Control +",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.0,
       "uy": 1.0,
       "x": 0.0,
-      "y": 1.6,
+      "y": 2.0,
       "x_frontier": 0.0,
       "y_frontier": 4.0,
       "hedonic_polarity": "POS",
@@ -1605,13 +1605,13 @@
         "Z4_A2_first_lo",
         "Z5_A2_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_A2_first_hi",
-      "label_fr": "Euphorie",
-      "label_en": "Euphoria",
+      "label_fr": "Exaltation",
+      "label_en": "Exaltation",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -1647,13 +1647,13 @@
         "Z4_A2_first_hi",
         "Z5_A2_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_A2_first_lo",
-      "label_fr": "Bien-être",
-      "label_en": "Well-being",
+      "label_fr": "Félicité",
+      "label_en": "Bliss",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -1666,11 +1666,11 @@
       "group_fr": "Contrôle +",
       "group_en": "Control +",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.0,
       "uy": 1.0,
       "x": 0.0,
-      "y": 2.4,
+      "y": 3.0,
       "x_frontier": 0.0,
       "y_frontier": 6.0,
       "hedonic_polarity": "POS",
@@ -1689,13 +1689,13 @@
         "Z4_A2_first_lo",
         "Z5_A2_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_A2_first_hi",
-      "label_fr": "Jubilation",
-      "label_en": "Jubilation",
+      "label_fr": "Puissance",
+      "label_en": "Potency / Power",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -1731,13 +1731,13 @@
         "Z4_A2_first_hi",
         "Z5_A2_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_A2_first_lo",
-      "label_fr": "Épanouissement",
-      "label_en": "Flourishing",
+      "label_fr": "Exubérance",
+      "label_en": "Exuberance",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -1750,11 +1750,11 @@
       "group_fr": "Contrôle +",
       "group_en": "Control +",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.0,
       "uy": 1.0,
       "x": 0.0,
-      "y": 3.2,
+      "y": 4.0,
       "x_frontier": 0.0,
       "y_frontier": 8.0,
       "hedonic_polarity": "POS",
@@ -1773,8 +1773,8 @@
         "Z4_A2_first_lo",
         "Z5_A2_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A2 (axialControlPos) : attente neutre (X = 0), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A2 (axialControlPos): neutral expectation (X = 0), instrumental controllability (+Y)."
     },
     {
       "id": "Z2_A2_second",
@@ -1819,8 +1819,8 @@
     },
     {
       "id": "Z3_A2_second_hi",
-      "label_fr": "Chagrin",
-      "label_en": "Grief / Sorrow",
+      "label_fr": "Ennui",
+      "label_en": "Boredom",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -1856,13 +1856,13 @@
         "Z4_A2_second_hi",
         "Z5_A2_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
     },
     {
       "id": "Z3_A2_second_lo",
-      "label_fr": "Mélancolie",
-      "label_en": "Melancholy",
+      "label_fr": "Déplaisir",
+      "label_en": "Displeasure",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -1875,11 +1875,11 @@
       "group_fr": "Contrôle −",
       "group_en": "Control −",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.0,
       "uy": -1.0,
       "x": 0.0,
-      "y": -1.6,
+      "y": -2.0,
       "x_frontier": 0.0,
       "y_frontier": -4.0,
       "hedonic_polarity": "NEG",
@@ -1898,13 +1898,13 @@
         "Z4_A2_second_lo",
         "Z5_A2_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_A2_second_hi",
-      "label_fr": "Affliction",
-      "label_en": "Affliction",
+      "label_fr": "Langueur",
+      "label_en": "Languor",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -1940,13 +1940,13 @@
         "Z4_A2_second_hi",
         "Z5_A2_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_A2_second_lo",
-      "label_fr": "Lassitude",
-      "label_en": "Weariness",
+      "label_fr": "Affliction",
+      "label_en": "Affliction",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -1959,11 +1959,11 @@
       "group_fr": "Contrôle −",
       "group_en": "Control −",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.0,
       "uy": -1.0,
       "x": 0.0,
-      "y": -2.4,
+      "y": -3.0,
       "x_frontier": 0.0,
       "y_frontier": -6.0,
       "hedonic_polarity": "NEG",
@@ -1982,13 +1982,13 @@
         "Z4_A2_second_lo",
         "Z5_A2_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_A2_second_hi",
-      "label_fr": "Désolation",
-      "label_en": "Desolation",
+      "label_fr": "Impuissance",
+      "label_en": "Helplessness",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -2024,13 +2024,13 @@
         "Z4_A2_second_hi",
         "Z5_A2_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_A2_second_lo",
-      "label_fr": "Abattement",
-      "label_en": "Dejection",
+      "label_fr": "Mélancolie",
+      "label_en": "Melancholy",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -2043,11 +2043,11 @@
       "group_fr": "Contrôle −",
       "group_en": "Control −",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.0,
       "uy": -1.0,
       "x": 0.0,
-      "y": -3.2,
+      "y": -4.0,
       "x_frontier": 0.0,
       "y_frontier": -8.0,
       "hedonic_polarity": "NEG",
@@ -2066,8 +2066,8 @@
         "Z4_A2_second_lo",
         "Z5_A2_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire A2 (axialControlNeg) : attente neutre (X = 0), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair A2 (axialControlNeg): neutral expectation (X = 0), objective action limit / low control (−Y)."
     },
     {
       "id": "Z2_D1_first",
@@ -2112,8 +2112,8 @@
     },
     {
       "id": "Z3_D1_first_hi",
-      "label_fr": "Enthousiasme",
-      "label_en": "Enthusiasm",
+      "label_fr": "Attrait",
+      "label_en": "Attraction",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -2149,13 +2149,13 @@
         "Z4_D1_first_hi",
         "Z5_D1_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z3_D1_first_lo",
-      "label_fr": "Attrait",
-      "label_en": "Attraction",
+      "label_fr": "Ardeur",
+      "label_en": "Ardor",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -2168,11 +2168,11 @@
       "group_fr": "Synergie +",
       "group_en": "Synergy +",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.5,
       "uy": 0.5,
-      "x": 0.8,
-      "y": 0.8,
+      "x": 1.0,
+      "y": 1.0,
       "x_frontier": 2.0,
       "y_frontier": 2.0,
       "hedonic_polarity": "POS",
@@ -2191,13 +2191,13 @@
         "Z4_D1_first_lo",
         "Z5_D1_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_D1_first_hi",
-      "label_fr": "Passion",
-      "label_en": "Passion",
+      "label_fr": "Estime",
+      "label_en": "Esteem",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -2233,13 +2233,13 @@
         "Z4_D1_first_hi",
         "Z5_D1_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_D1_first_lo",
-      "label_fr": "Affection",
-      "label_en": "Affection",
+      "label_fr": "Passion",
+      "label_en": "Passion",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -2252,11 +2252,11 @@
       "group_fr": "Synergie +",
       "group_en": "Synergy +",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.5,
       "uy": 0.5,
-      "x": 1.2,
-      "y": 1.2,
+      "x": 1.5,
+      "y": 1.5,
       "x_frontier": 3.0,
       "y_frontier": 3.0,
       "hedonic_polarity": "POS",
@@ -2275,13 +2275,13 @@
         "Z4_D1_first_lo",
         "Z5_D1_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_D1_first_hi",
-      "label_fr": "Amour",
-      "label_en": "Love",
+      "label_fr": "Intérêt",
+      "label_en": "Interest",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -2317,13 +2317,13 @@
         "Z4_D1_first_hi",
         "Z5_D1_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_D1_first_lo",
-      "label_fr": "Attachement",
-      "label_en": "Attachment",
+      "label_fr": "Appétence",
+      "label_en": "Appetence",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -2336,11 +2336,11 @@
       "group_fr": "Synergie +",
       "group_en": "Synergy +",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.5,
       "uy": 0.5,
-      "x": 1.6,
-      "y": 1.6,
+      "x": 2.0,
+      "y": 2.0,
       "x_frontier": 4.0,
       "y_frontier": 4.0,
       "hedonic_polarity": "POS",
@@ -2359,8 +2359,8 @@
         "Z4_D1_first_lo",
         "Z5_D1_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyPos) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyPos): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z2_D1_second",
@@ -2405,8 +2405,8 @@
     },
     {
       "id": "Z3_D1_second_hi",
-      "label_fr": "Révulsion",
-      "label_en": "Revulsion",
+      "label_fr": "Répulsion",
+      "label_en": "Repulsion",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -2442,13 +2442,13 @@
         "Z4_D1_second_hi",
         "Z5_D1_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z3_D1_second_lo",
-      "label_fr": "Malaise",
-      "label_en": "Unease",
+      "label_fr": "Écœurement",
+      "label_en": "Loathing",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -2461,11 +2461,11 @@
       "group_fr": "Synergie −",
       "group_en": "Synergy −",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.5,
       "uy": -0.5,
-      "x": -0.8,
-      "y": -0.8,
+      "x": -1.0,
+      "y": -1.0,
       "x_frontier": -2.0,
       "y_frontier": -2.0,
       "hedonic_polarity": "NEG",
@@ -2484,8 +2484,8 @@
         "Z4_D1_second_lo",
         "Z5_D1_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_D1_second_hi",
@@ -2526,13 +2526,13 @@
         "Z4_D1_second_hi",
         "Z5_D1_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_D1_second_lo",
-      "label_fr": "Écœurement",
-      "label_en": "Loathing",
+      "label_fr": "Répugnance",
+      "label_en": "Repugnance",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -2545,11 +2545,11 @@
       "group_fr": "Synergie −",
       "group_en": "Synergy −",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.5,
       "uy": -0.5,
-      "x": -1.2,
-      "y": -1.2,
+      "x": -1.5,
+      "y": -1.5,
       "x_frontier": -3.0,
       "y_frontier": -3.0,
       "hedonic_polarity": "NEG",
@@ -2568,13 +2568,13 @@
         "Z4_D1_second_lo",
         "Z5_D1_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_D1_second_hi",
-      "label_fr": "Répulsion",
-      "label_en": "Repulsion",
+      "label_fr": "Désintérêt",
+      "label_en": "Disinterest",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -2610,13 +2610,13 @@
         "Z4_D1_second_hi",
         "Z5_D1_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_D1_second_lo",
-      "label_fr": "Rejet durable",
-      "label_en": "Enduring rejection",
+      "label_fr": "Désabusement",
+      "label_en": "Disillusionment",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -2629,11 +2629,11 @@
       "group_fr": "Synergie −",
       "group_en": "Synergy −",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.5,
       "uy": -0.5,
-      "x": -1.6,
-      "y": -1.6,
+      "x": -2.0,
+      "y": -2.0,
       "x_frontier": -4.0,
       "y_frontier": -4.0,
       "hedonic_polarity": "NEG",
@@ -2652,8 +2652,8 @@
         "Z4_D1_second_lo",
         "Z5_D1_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D1 (diagonalSynergyNeg) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D1 (diagonalSynergyNeg): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z2_D2_first",
@@ -2735,13 +2735,13 @@
         "Z4_D2_first_hi",
         "Z5_D2_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z3_D2_first_lo",
-      "label_fr": "Agacement",
-      "label_en": "Annoyance",
+      "label_fr": "Crispation",
+      "label_en": "Crispation / Tension",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -2754,11 +2754,11 @@
       "group_fr": "Affrontement",
       "group_en": "Agentic confrontation",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.5,
       "uy": 0.5,
-      "x": -0.8,
-      "y": 0.8,
+      "x": -1.0,
+      "y": 1.0,
       "x_frontier": -2.0,
       "y_frontier": 2.0,
       "hedonic_polarity": "NEG",
@@ -2777,13 +2777,13 @@
         "Z4_D2_first_lo",
         "Z5_D2_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_D2_first_hi",
-      "label_fr": "Rage",
-      "label_en": "Rage",
+      "label_fr": "Frustration",
+      "label_en": "Frustration",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -2819,12 +2819,12 @@
         "Z4_D2_first_hi",
         "Z5_D2_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_D2_first_lo",
-      "label_fr": "Contrariété",
+      "label_fr": "Vexation",
       "label_en": "Vexation",
       "z": 4,
       "radius_l1": 6,
@@ -2838,11 +2838,11 @@
       "group_fr": "Affrontement",
       "group_en": "Agentic confrontation",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.5,
       "uy": 0.5,
-      "x": -1.2,
-      "y": 1.2,
+      "x": -1.5,
+      "y": 1.5,
       "x_frontier": -3.0,
       "y_frontier": 3.0,
       "hedonic_polarity": "NEG",
@@ -2861,13 +2861,13 @@
         "Z4_D2_first_lo",
         "Z5_D2_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_D2_first_hi",
-      "label_fr": "Haine",
-      "label_en": "Hatred",
+      "label_fr": "Insatisfaction",
+      "label_en": "Dissatisfaction",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -2903,13 +2903,13 @@
         "Z4_D2_first_hi",
         "Z5_D2_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_D2_first_lo",
-      "label_fr": "Rancœur",
-      "label_en": "Rancor",
+      "label_fr": "Mécontentement",
+      "label_en": "Discontent",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -2922,11 +2922,11 @@
       "group_fr": "Affrontement",
       "group_en": "Agentic confrontation",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.5,
       "uy": 0.5,
-      "x": -1.6,
-      "y": 1.6,
+      "x": -2.0,
+      "y": 2.0,
       "x_frontier": -4.0,
       "y_frontier": 4.0,
       "hedonic_polarity": "NEG",
@@ -2945,8 +2945,8 @@
         "Z4_D2_first_lo",
         "Z5_D2_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D2 (diagonalAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z2_D2_second",
@@ -2963,12 +2963,12 @@
       "quadrant": "Q4",
       "group_fr": "Accommodation",
       "group_en": "Accommodation",
-      "radial_tier": "interior_A_low",
-      "a": 0.35,
+      "radial_tier": "perimeter_A_high",
+      "a": 1.0,
       "ux": 0.5,
       "uy": -0.5,
-      "x": 0.35,
-      "y": -0.35,
+      "x": 1.0,
+      "y": -1.0,
       "x_frontier": 1.0,
       "y_frontier": -1.0,
       "hedonic_polarity": "POS",
@@ -2991,8 +2991,8 @@
     },
     {
       "id": "Z3_D2_second_hi",
-      "label_fr": "Délivrance",
-      "label_en": "Deliverance",
+      "label_fr": "Détente",
+      "label_en": "Relaxation",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -3028,13 +3028,13 @@
         "Z4_D2_second_hi",
         "Z5_D2_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z3_D2_second_lo",
-      "label_fr": "Apaisement",
-      "label_en": "Soothing",
+      "label_fr": "Relaxation",
+      "label_en": "Release",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -3047,11 +3047,11 @@
       "group_fr": "Accommodation",
       "group_en": "Accommodation",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.5,
       "uy": -0.5,
-      "x": 0.8,
-      "y": -0.8,
+      "x": 1.0,
+      "y": -1.0,
       "x_frontier": 2.0,
       "y_frontier": -2.0,
       "hedonic_polarity": "POS",
@@ -3070,13 +3070,13 @@
         "Z4_D2_second_lo",
         "Z5_D2_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_D2_second_hi",
-      "label_fr": "Soulagement",
-      "label_en": "Relief",
+      "label_fr": "Acceptation",
+      "label_en": "Acceptance",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -3112,13 +3112,13 @@
         "Z4_D2_second_hi",
         "Z5_D2_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_D2_second_lo",
-      "label_fr": "Quiétude",
-      "label_en": "Quietude",
+      "label_fr": "Légèreté",
+      "label_en": "Lightness",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -3131,11 +3131,11 @@
       "group_fr": "Accommodation",
       "group_en": "Accommodation",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.5,
       "uy": -0.5,
-      "x": 1.2,
-      "y": -1.2,
+      "x": 1.5,
+      "y": -1.5,
       "x_frontier": 3.0,
       "y_frontier": -3.0,
       "hedonic_polarity": "POS",
@@ -3154,13 +3154,13 @@
         "Z4_D2_second_lo",
         "Z5_D2_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_D2_second_hi",
-      "label_fr": "Sagesse apaisée",
-      "label_en": "Appeased wisdom",
+      "label_fr": "Satisfaction",
+      "label_en": "Satisfaction",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -3196,13 +3196,13 @@
         "Z4_D2_second_hi",
         "Z5_D2_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_D2_second_lo",
-      "label_fr": "Paix intérieure",
-      "label_en": "Inner peace",
+      "label_fr": "Contentement",
+      "label_en": "Contentment",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -3215,11 +3215,11 @@
       "group_fr": "Accommodation",
       "group_en": "Accommodation",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.5,
       "uy": -0.5,
-      "x": 1.6,
-      "y": -1.6,
+      "x": 2.0,
+      "y": -2.0,
       "x_frontier": 4.0,
       "y_frontier": -4.0,
       "hedonic_polarity": "POS",
@@ -3238,13 +3238,13 @@
         "Z4_D2_second_lo",
         "Z5_D2_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire D2 (diagonalAccommodation) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair D2 (diagonalAccommodation): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z3_L1_first_hi",
-      "label_fr": "Élan",
-      "label_en": "Drive / Surge",
+      "label_fr": "Gaieté",
+      "label_en": "Cheerfulness",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -3279,13 +3279,13 @@
         "Z4_L1_first_hi",
         "Z5_L1_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z3_L1_first_lo",
-      "label_fr": "Satisfaction",
-      "label_en": "Satisfaction",
+      "label_fr": "Liesse",
+      "label_en": "Jubilation / Glee",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -3298,11 +3298,11 @@
       "group_fr": "Attente + (lat.)",
       "group_en": "Expectation + (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.666667,
       "uy": 0.333333,
-      "x": 1.0667,
-      "y": 0.5333,
+      "x": 1.3333,
+      "y": 0.6667,
       "x_frontier": 2.6667,
       "y_frontier": 1.3333,
       "hedonic_polarity": "POS",
@@ -3320,8 +3320,8 @@
         "Z4_L1_first_lo",
         "Z5_L1_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_L1_first_hi",
@@ -3361,13 +3361,13 @@
         "Z4_L1_first_hi",
         "Z5_L1_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.90) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.90) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.90 (découplé de la mobilisation allostatique) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.90 (decoupled from allostatic mobilization) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_L1_first_lo",
-      "label_fr": "Estime",
-      "label_en": "Self-esteem",
+      "label_fr": "Épanouissement",
+      "label_en": "Flourishing",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -3380,11 +3380,11 @@
       "group_fr": "Attente + (lat.)",
       "group_en": "Expectation + (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.666667,
       "uy": 0.333333,
-      "x": 1.6,
-      "y": 0.8,
+      "x": 2.0,
+      "y": 1.0,
       "x_frontier": 4.0,
       "y_frontier": 2.0,
       "hedonic_polarity": "POS",
@@ -3402,13 +3402,13 @@
         "Z4_L1_first_lo",
         "Z5_L1_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_L1_first_hi",
-      "label_fr": "Optimisme actif",
-      "label_en": "Active optimism",
+      "label_fr": "Espoir",
+      "label_en": "Hope",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -3443,13 +3443,13 @@
         "Z4_L1_first_hi",
         "Z5_L1_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_L1_first_lo",
-      "label_fr": "Espoir",
-      "label_en": "Hope",
+      "label_fr": "Optimisme",
+      "label_en": "Optimism",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -3462,11 +3462,11 @@
       "group_fr": "Attente + (lat.)",
       "group_en": "Expectation + (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.666667,
       "uy": 0.333333,
-      "x": 2.1333,
-      "y": 1.0667,
+      "x": 2.6667,
+      "y": 1.3333,
       "x_frontier": 5.3333,
       "y_frontier": 2.6667,
       "hedonic_polarity": "POS",
@@ -3484,13 +3484,13 @@
         "Z4_L1_first_lo",
         "Z5_L1_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L1 (lateralEpistemicMastery) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L1 (lateralEpistemicMastery): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z3_L1_second_hi",
-      "label_fr": "Déception vive",
-      "label_en": "Sharp disappointment",
+      "label_fr": "Chagrin",
+      "label_en": "Grief / Sorrow",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -3525,13 +3525,13 @@
         "Z4_L1_second_hi",
         "Z5_L1_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z3_L1_second_lo",
-      "label_fr": "Découragement",
-      "label_en": "Discouragement",
+      "label_fr": "Détresse",
+      "label_en": "Distress",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -3544,11 +3544,11 @@
       "group_fr": "Contrôle − (lat.)",
       "group_en": "Control − (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.333333,
       "uy": -0.666667,
-      "x": -0.5333,
-      "y": -1.0667,
+      "x": -0.6667,
+      "y": -1.3333,
       "x_frontier": -1.3333,
       "y_frontier": -2.6667,
       "hedonic_polarity": "NEG",
@@ -3566,8 +3566,8 @@
         "Z4_L1_second_lo",
         "Z5_L1_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_L1_second_hi",
@@ -3607,13 +3607,13 @@
         "Z4_L1_second_hi",
         "Z5_L1_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.90) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.90) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.90 (découplé de la mobilisation allostatique) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.90 (decoupled from allostatic mobilization) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_L1_second_lo",
-      "label_fr": "Résignation",
-      "label_en": "Resignation",
+      "label_fr": "Vide",
+      "label_en": "Emptiness",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -3626,11 +3626,11 @@
       "group_fr": "Contrôle − (lat.)",
       "group_en": "Control − (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.333333,
       "uy": -0.666667,
-      "x": -0.8,
-      "y": -1.6,
+      "x": -1.0,
+      "y": -2.0,
       "x_frontier": -2.0,
       "y_frontier": -4.0,
       "hedonic_polarity": "NEG",
@@ -3648,8 +3648,8 @@
         "Z4_L1_second_lo",
         "Z5_L1_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_L1_second_hi",
@@ -3689,13 +3689,13 @@
         "Z4_L1_second_hi",
         "Z5_L1_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_L1_second_lo",
-      "label_fr": "Apathie",
-      "label_en": "Apathy",
+      "label_fr": "Pessimisme",
+      "label_en": "Pessimism",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -3708,11 +3708,11 @@
       "group_fr": "Contrôle − (lat.)",
       "group_en": "Control − (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.333333,
       "uy": -0.666667,
-      "x": -1.0667,
-      "y": -2.1333,
+      "x": -1.3333,
+      "y": -2.6667,
       "x_frontier": -2.6667,
       "y_frontier": -5.3333,
       "hedonic_polarity": "NEG",
@@ -3730,13 +3730,13 @@
         "Z4_L1_second_lo",
         "Z5_L1_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L1 (lateralAversiveDistress) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L1 (lateralAversiveDistress): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z3_L2_first_hi",
-      "label_fr": "Assurance",
-      "label_en": "Assurance",
+      "label_fr": "Euphorie",
+      "label_en": "Euphoria",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -3771,13 +3771,13 @@
         "Z4_L2_first_hi",
         "Z5_L2_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z3_L2_first_lo",
-      "label_fr": "Plaisir paisible",
-      "label_en": "Peaceful pleasure",
+      "label_fr": "Allégresse",
+      "label_en": "Elation",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -3790,11 +3790,11 @@
       "group_fr": "Contrôle + (lat.)",
       "group_en": "Control + (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.333333,
       "uy": 0.666667,
-      "x": 0.5333,
-      "y": 1.0667,
+      "x": 0.6667,
+      "y": 1.3333,
       "x_frontier": 1.3333,
       "y_frontier": 2.6667,
       "hedonic_polarity": "POS",
@@ -3812,13 +3812,13 @@
         "Z4_L2_first_lo",
         "Z5_L2_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_L2_first_hi",
-      "label_fr": "Exaltation",
-      "label_en": "Exaltation",
+      "label_fr": "Ferveur",
+      "label_en": "Fervor",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -3853,13 +3853,13 @@
         "Z4_L2_first_hi",
         "Z5_L2_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_L2_first_lo",
-      "label_fr": "Sérénité",
-      "label_en": "Serenity",
+      "label_fr": "Amour",
+      "label_en": "Love",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -3872,11 +3872,11 @@
       "group_fr": "Contrôle + (lat.)",
       "group_en": "Control + (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.38,
+      "a": 0.5,
       "ux": 0.333333,
       "uy": 0.666667,
-      "x": 0.76,
-      "y": 1.52,
+      "x": 1.0,
+      "y": 2.0,
       "x_frontier": 2.0,
       "y_frontier": 4.0,
       "hedonic_polarity": "POS",
@@ -3894,13 +3894,13 @@
         "Z4_L2_first_lo",
         "Z5_L2_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.38) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.38) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_L2_first_hi",
-      "label_fr": "Plénitude",
-      "label_en": "Fulfillment",
+      "label_fr": "Paix",
+      "label_en": "Peace",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -3935,13 +3935,13 @@
         "Z4_L2_first_hi",
         "Z5_L2_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_L2_first_lo",
-      "label_fr": "Sécurité",
-      "label_en": "Safety / Security",
+      "label_fr": "Attachement",
+      "label_en": "Attachment",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -3954,11 +3954,11 @@
       "group_fr": "Contrôle + (lat.)",
       "group_en": "Control + (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.333333,
       "uy": 0.666667,
-      "x": 1.0667,
-      "y": 2.1333,
+      "x": 1.3333,
+      "y": 2.6667,
       "x_frontier": 2.6667,
       "y_frontier": 5.3333,
       "hedonic_polarity": "POS",
@@ -3976,13 +3976,13 @@
         "Z4_L2_first_lo",
         "Z5_L2_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L2 (lateralApproachSynergy) : révisabilité épistémique ouverte (+X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L2 (lateralApproachSynergy): open epistemic revisability (+X), instrumental controllability (+Y)."
     },
     {
       "id": "Z3_L2_second_hi",
-      "label_fr": "Alarme",
-      "label_en": "Alarm",
+      "label_fr": "Effroi",
+      "label_en": "Dread",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -4017,13 +4017,13 @@
         "Z4_L2_second_hi",
         "Z5_L2_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z3_L2_second_lo",
-      "label_fr": "Anxiété",
-      "label_en": "Anxiety",
+      "label_fr": "Panique",
+      "label_en": "Panic",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -4036,11 +4036,11 @@
       "group_fr": "Attente − (lat.)",
       "group_en": "Expectation − (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.666667,
       "uy": -0.333333,
-      "x": -1.0667,
-      "y": -0.5333,
+      "x": -1.3333,
+      "y": -0.6667,
       "x_frontier": -2.6667,
       "y_frontier": -1.3333,
       "hedonic_polarity": "NEG",
@@ -4058,13 +4058,13 @@
         "Z4_L2_second_lo",
         "Z5_L2_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_L2_second_hi",
-      "label_fr": "Angoisse",
-      "label_en": "Anguish",
+      "label_fr": "Défiance",
+      "label_en": "Wariness",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -4099,13 +4099,13 @@
         "Z4_L2_second_hi",
         "Z5_L2_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_L2_second_lo",
-      "label_fr": "Appréhension diffuse",
-      "label_en": "Diffuse apprehension",
+      "label_fr": "Mépris",
+      "label_en": "Contempt",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -4118,11 +4118,11 @@
       "group_fr": "Attente − (lat.)",
       "group_en": "Expectation − (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.666667,
       "uy": -0.333333,
-      "x": -1.6,
-      "y": -0.8,
+      "x": -2.0,
+      "y": -1.0,
       "x_frontier": -4.0,
       "y_frontier": -2.0,
       "hedonic_polarity": "NEG",
@@ -4140,13 +4140,13 @@
         "Z4_L2_second_lo",
         "Z5_L2_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_L2_second_hi",
-      "label_fr": "Terreur",
-      "label_en": "Terror",
+      "label_fr": "Tourment",
+      "label_en": "Torment",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -4181,13 +4181,13 @@
         "Z4_L2_second_hi",
         "Z5_L2_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_L2_second_lo",
-      "label_fr": "Tourment",
-      "label_en": "Torment",
+      "label_fr": "Détachement",
+      "label_en": "Detachment",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -4200,11 +4200,11 @@
       "group_fr": "Attente − (lat.)",
       "group_en": "Expectation − (lat.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.666667,
       "uy": -0.333333,
-      "x": -2.1333,
-      "y": -1.0667,
+      "x": -2.6667,
+      "y": -1.3333,
       "x_frontier": -5.3333,
       "y_frontier": -2.6667,
       "hedonic_polarity": "NEG",
@@ -4222,13 +4222,13 @@
         "Z4_L2_second_lo",
         "Z5_L2_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L2 (lateralEpistemicClosure) : non-révisabilité / immunisation (−X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L2 (lateralEpistemicClosure): non-revisability / model lock-in (−X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z3_L3_first_hi",
-      "label_fr": "Frustration",
-      "label_en": "Frustration",
+      "label_fr": "Fureur",
+      "label_en": "Fury",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -4263,13 +4263,13 @@
         "Z4_L3_first_hi",
         "Z5_L3_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z3_L3_first_lo",
-      "label_fr": "Opposition",
-      "label_en": "Opposition",
+      "label_fr": "Irritation",
+      "label_en": "Irritation",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -4282,11 +4282,11 @@
       "group_fr": "Contrôle + (affr.)",
       "group_en": "Control + (confront.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.333333,
       "uy": 0.666667,
-      "x": -0.5333,
-      "y": 1.0667,
+      "x": -0.6667,
+      "y": 1.3333,
       "x_frontier": -1.3333,
       "y_frontier": 2.6667,
       "hedonic_polarity": "NEG",
@@ -4304,8 +4304,8 @@
         "Z4_L3_first_lo",
         "Z5_L3_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_L3_first_hi",
@@ -4345,13 +4345,13 @@
         "Z4_L3_first_hi",
         "Z5_L3_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_L3_first_lo",
-      "label_fr": "Ressentiment",
-      "label_en": "Resentment",
+      "label_fr": "Haine",
+      "label_en": "Hatred",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -4364,11 +4364,11 @@
       "group_fr": "Contrôle + (affr.)",
       "group_en": "Control + (confront.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.333333,
       "uy": 0.666667,
-      "x": -0.8,
-      "y": 1.6,
+      "x": -1.0,
+      "y": 2.0,
       "x_frontier": -2.0,
       "y_frontier": 4.0,
       "hedonic_polarity": "NEG",
@@ -4386,8 +4386,8 @@
         "Z4_L3_first_lo",
         "Z5_L3_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_L3_first_hi",
@@ -4427,13 +4427,13 @@
         "Z4_L3_first_hi",
         "Z5_L3_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_L3_first_lo",
-      "label_fr": "Amertume",
-      "label_en": "Bitterness",
+      "label_fr": "Détestation",
+      "label_en": "Loathing / Hatred",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -4446,11 +4446,11 @@
       "group_fr": "Contrôle + (affr.)",
       "group_en": "Control + (confront.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.333333,
       "uy": 0.666667,
-      "x": -1.0667,
-      "y": 2.1333,
+      "x": -1.3333,
+      "y": 2.6667,
       "x_frontier": -2.6667,
       "y_frontier": 5.3333,
       "hedonic_polarity": "NEG",
@@ -4468,13 +4468,13 @@
         "Z4_L3_first_lo",
         "Z5_L3_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L3 (lateralAgenticConfront) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L3 (lateralAgenticConfront): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z3_L3_second_hi",
-      "label_fr": "Résilience vive",
-      "label_en": "Active resilience",
+      "label_fr": "Émerveillement",
+      "label_en": "Wonder",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -4509,13 +4509,13 @@
         "Z4_L3_second_hi",
         "Z5_L3_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z3_L3_second_lo",
-      "label_fr": "Acceptation",
-      "label_en": "Acceptance",
+      "label_fr": "Fascination",
+      "label_en": "Fascination",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -4528,11 +4528,11 @@
       "group_fr": "Attente + (accomm.)",
       "group_en": "Expectation + (accomm.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.666667,
       "uy": -0.333333,
-      "x": 1.0667,
-      "y": -0.5333,
+      "x": 1.3333,
+      "y": -0.6667,
       "x_frontier": 2.6667,
       "y_frontier": -1.3333,
       "hedonic_polarity": "POS",
@@ -4550,13 +4550,13 @@
         "Z4_L3_second_lo",
         "Z5_L3_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_L3_second_hi",
-      "label_fr": "Endurance active",
-      "label_en": "Active endurance",
+      "label_fr": "Admiration",
+      "label_en": "Admiration",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -4591,13 +4591,13 @@
         "Z4_L3_second_hi",
         "Z5_L3_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_L3_second_lo",
-      "label_fr": "Patience",
-      "label_en": "Patience",
+      "label_fr": "Affection",
+      "label_en": "Affection",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -4610,11 +4610,11 @@
       "group_fr": "Attente + (accomm.)",
       "group_en": "Expectation + (accomm.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.666667,
       "uy": -0.333333,
-      "x": 1.6,
-      "y": -0.8,
+      "x": 2.0,
+      "y": -1.0,
       "x_frontier": 4.0,
       "y_frontier": -2.0,
       "hedonic_polarity": "POS",
@@ -4632,13 +4632,13 @@
         "Z4_L3_second_lo",
         "Z5_L3_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_L3_second_hi",
-      "label_fr": "Stoïcisme",
-      "label_en": "Stoicism",
+      "label_fr": "Respect",
+      "label_en": "Respect",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -4673,13 +4673,13 @@
         "Z4_L3_second_hi",
         "Z5_L3_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_L3_second_lo",
-      "label_fr": "Consentement lucide",
-      "label_en": "Lucid consent",
+      "label_fr": "Adoration",
+      "label_en": "Adoration",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -4692,11 +4692,11 @@
       "group_fr": "Attente + (accomm.)",
       "group_en": "Expectation + (accomm.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.666667,
       "uy": -0.333333,
-      "x": 2.1333,
-      "y": -1.0667,
+      "x": 2.6667,
+      "y": -1.3333,
       "x_frontier": 5.3333,
       "y_frontier": -2.6667,
       "hedonic_polarity": "POS",
@@ -4714,13 +4714,13 @@
         "Z4_L3_second_lo",
         "Z5_L3_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L3 (lateralReceptiveAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L3 (lateralReceptiveAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z3_L4_first_hi",
-      "label_fr": "Contestation",
-      "label_en": "Contestation",
+      "label_fr": "Agacement",
+      "label_en": "Annoyance",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -4755,8 +4755,8 @@
         "Z4_L4_first_hi",
         "Z5_L4_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z3_L4_first_lo",
@@ -4774,11 +4774,11 @@
       "group_fr": "Attente − (contest.)",
       "group_en": "Expectation − (contest.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.666667,
       "uy": 0.333333,
-      "x": -1.0667,
-      "y": 0.5333,
+      "x": -1.3333,
+      "y": 0.6667,
       "x_frontier": -2.6667,
       "y_frontier": 1.3333,
       "hedonic_polarity": "NEG",
@@ -4796,8 +4796,8 @@
         "Z4_L4_first_lo",
         "Z5_L4_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_L4_first_hi",
@@ -4837,13 +4837,13 @@
         "Z4_L4_first_hi",
         "Z5_L4_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z4_L4_first_lo",
-      "label_fr": "Mépris froid",
-      "label_en": "Cold contempt",
+      "label_fr": "Rancœur",
+      "label_en": "Rancor",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -4856,11 +4856,11 @@
       "group_fr": "Attente − (contest.)",
       "group_en": "Expectation − (contest.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.666667,
       "uy": 0.333333,
-      "x": -1.6,
-      "y": 0.8,
+      "x": -2.0,
+      "y": 1.0,
       "x_frontier": -4.0,
       "y_frontier": 2.0,
       "hedonic_polarity": "NEG",
@@ -4878,13 +4878,13 @@
         "Z4_L4_first_lo",
         "Z5_L4_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_L4_first_hi",
-      "label_fr": "Défiance combative",
-      "label_en": "Combative defiance",
+      "label_fr": "Aigreur",
+      "label_en": "Bitterness / Acrimony",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -4919,13 +4919,13 @@
         "Z4_L4_first_hi",
         "Z5_L4_first_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z5_L4_first_lo",
-      "label_fr": "Cynisme",
-      "label_en": "Cynicism",
+      "label_fr": "Impatience",
+      "label_en": "Impatience",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -4938,11 +4938,11 @@
       "group_fr": "Attente − (contest.)",
       "group_en": "Expectation − (contest.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": -0.666667,
       "uy": 0.333333,
-      "x": -2.1333,
-      "y": 1.0667,
+      "x": -2.6667,
+      "y": 1.3333,
       "x_frontier": -5.3333,
       "y_frontier": 2.6667,
       "hedonic_polarity": "NEG",
@@ -4960,13 +4960,13 @@
         "Z4_L4_first_lo",
         "Z5_L4_first_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L4 (lateralActiveContest) : non-révisabilité / immunisation (−X), contrôlabilité instrumentale (+Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L4 (lateralActiveContest): non-revisability / model lock-in (−X), instrumental controllability (+Y)."
     },
     {
       "id": "Z3_L4_second_hi",
-      "label_fr": "Répit vif",
-      "label_en": "Sharp respite",
+      "label_fr": "Soulagement",
+      "label_en": "Relief",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -5001,13 +5001,13 @@
         "Z4_L4_second_hi",
         "Z5_L4_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z3_L4_second_lo",
-      "label_fr": "Relâchement",
-      "label_en": "Release",
+      "label_fr": "Réconfort",
+      "label_en": "Comfort",
       "z": 3,
       "radius_l1": 4,
       "stratum_status": "taxonomie_etude1",
@@ -5020,11 +5020,11 @@
       "group_fr": "Contrôle − (accomm.)",
       "group_en": "Control − (accomm.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.333333,
       "uy": -0.666667,
-      "x": 0.5333,
-      "y": -1.0667,
+      "x": 0.6667,
+      "y": -1.3333,
       "x_frontier": 1.3333,
       "y_frontier": -2.6667,
       "hedonic_polarity": "POS",
@@ -5042,13 +5042,13 @@
         "Z4_L4_second_lo",
         "Z5_L4_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_L4_second_hi",
-      "label_fr": "Détachement",
-      "label_en": "Detachment",
+      "label_fr": "Apaisement",
+      "label_en": "Appeasement / Soothing",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -5083,13 +5083,13 @@
         "Z4_L4_second_hi",
         "Z5_L4_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z4_L4_second_lo",
-      "label_fr": "Lâcher-prise",
-      "label_en": "Letting go",
+      "label_fr": "Attendrissement",
+      "label_en": "Tenderness",
       "z": 4,
       "radius_l1": 6,
       "stratum_status": "taxonomie_etude1",
@@ -5102,11 +5102,11 @@
       "group_fr": "Contrôle − (accomm.)",
       "group_en": "Control − (accomm.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.333333,
       "uy": -0.666667,
-      "x": 0.8,
-      "y": -1.6,
+      "x": 1.0,
+      "y": -2.0,
       "x_frontier": 2.0,
       "y_frontier": -4.0,
       "hedonic_polarity": "POS",
@@ -5124,13 +5124,13 @@
         "Z4_L4_second_lo",
         "Z5_L4_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_L4_second_hi",
-      "label_fr": "Recul serein",
-      "label_en": "Serene stepping back",
+      "label_fr": "Tranquillité",
+      "label_en": "Tranquility",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -5165,13 +5165,13 @@
         "Z4_L4_second_hi",
         "Z5_L4_second_hi"
       ],
-      "desc_fr": "Périmètre à haute activation autonome (A = 0.92) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "High autonomous-activation perimeter (A = 0.92) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Périmètre canonique / engagement radial r₁ = 0.92 (découplé de la mobilisation allostatique) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Canonical perimeter / radial engagement r₁ = 0.92 (decoupled from allostatic mobilization) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     },
     {
       "id": "Z5_L4_second_lo",
-      "label_fr": "Abandon confiant",
-      "label_en": "Trusting surrender",
+      "label_fr": "Patience",
+      "label_en": "Patience",
       "z": 5,
       "radius_l1": 8,
       "stratum_status": "taxonomie_etude1",
@@ -5184,11 +5184,11 @@
       "group_fr": "Contrôle − (accomm.)",
       "group_en": "Control − (accomm.)",
       "radial_tier": "interior_A_low",
-      "a": 0.4,
+      "a": 0.5,
       "ux": 0.333333,
       "uy": -0.666667,
-      "x": 1.0667,
-      "y": -2.1333,
+      "x": 1.3333,
+      "y": -2.6667,
       "x_frontier": 2.6667,
       "y_frontier": -5.3333,
       "hedonic_polarity": "POS",
@@ -5206,8 +5206,8 @@
         "Z4_L4_second_lo",
         "Z5_L4_second_lo"
       ],
-      "desc_fr": "Surface intérieure à activation modérée/basse (A = 0.40) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
-      "desc_en": "Moderate/low autonomous-activation interior (A = 0.40) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
+      "desc_fr": "Compagnon intérieur ou tangentiel / engagement radial r₁ = 0.50 (découplé de la mobilisation allostatique) — Paire L4 (lateralSecondaryAccomm) : révisabilité épistémique ouverte (+X), limite objective d'action / faible contrôle (−Y).",
+      "desc_en": "Interior or tangential companion / radial engagement r₁ = 0.50 (decoupled from allostatic mobilization) — Pair L4 (lateralSecondaryAccomm): open epistemic revisability (+X), objective action limit / low control (−Y)."
     }
   ]
 }
