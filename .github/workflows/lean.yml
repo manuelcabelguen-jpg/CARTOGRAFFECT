@@ -53,12 +53,25 @@ jobs:
       - name: Static audit (0 sorry, 0 admit, 0 axiom, 0 native_decide, 0 noncomputable)
         run: |
           echo "Checking for forbidden keywords in Lean 4 core..."
-          if git grep -n -E "\b(sorry|admit|axiom|unsafe|implemented_by|noncomputable|native_decide|partial)\b" -- Cartograffect/ Cartograffect.lean; then
-            echo "Error: Uncertified sorry, axiom, native_decide, or unsafe construct found in Lean code!"
-            exit 1
-          fi
-          echo "Audit passed: 0 sorry, 0 native_decide, 0 uncertified axioms."
-
+          python3 -c '
+          import glob, re, sys
+          pattern = re.compile(r"\b(sorry|admit|axiom|unsafe|implemented_by|noncomputable|native_decide|partial)\b")
+          files = ["Cartograffect.lean"] + sorted(glob.glob("Cartograffect/**/*.lean", recursive=True))
+          errors = []
+          for path in files:
+              with open(path, encoding="utf-8") as f:
+                  code = f.read()
+              code = re.sub(r"/-.*?-/", lambda m: "\n" * m.group(0).count("\n"), code, flags=re.DOTALL)
+              code = re.sub(r"--.*", "", code)
+              for i, line in enumerate(code.splitlines(), 1):
+                  if pattern.search(line):
+                      errors.append(f"{path}:{i}: {line.strip()}")
+          if errors:
+              print("\n".join(errors))
+              print("Error: Uncertified sorry, axiom, native_decide, or unsafe construct found in Lean code!")
+              sys.exit(1)
+          print("Audit passed: 0 sorry, 0 native_decide, 0 uncertified axioms.")
+          '
   python-tests:
     name: Verify Isomorphic Python Engine (11 unit tests)
     runs-on: ubuntu-latest
