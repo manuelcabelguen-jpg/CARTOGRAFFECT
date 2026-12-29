@@ -1220,6 +1220,641 @@ theorem perseveration_traps_discharge_free (p : CircuitKernelParams)
       )
 
 /-!
+## 5bis. Bornage paramétrique P2, noyau asynchrone (Option 3b), primitivité `W³ > 0` & ergodicité `γ_a = 0` (`v3.1.0`)
+-/
+
+private theorem effectiveEpsScaled_pos_of_charged (M eps chi : Nat) (h_eps : eps ≤ M)
+    (h_pos : eps > 0 ∨ chi > 0) (h_M : M > 0) :
+    effectiveEpsScaled M eps chi true > 0 := by
+  unfold effectiveEpsScaled
+  rcases h_pos with he | hc
+  · have : M * eps > 0 := Nat.mul_pos h_M he
+    simp only [↓reduceIte]; omega
+  · by_cases heq : eps = M
+    · rw [heq]
+      have : M * M > 0 := Nat.mul_pos h_M h_M
+      simp only [↓reduceIte]; omega
+    · have hme : M - eps > 0 := by omega
+      have hcp : chi * (M - eps) > 0 := Nat.mul_pos hc hme
+      simp only [↓reduceIte]; omega
+
+private theorem effectiveEpsScaled_pos_of_uncharged (M eps chi : Nat) (h_eps : eps > 0) (h_M : M > 0) :
+    effectiveEpsScaled M eps chi false > 0 := by
+  unfold effectiveEpsScaled
+  exact Nat.mul_pos h_M h_eps
+
+private theorem effectiveEpsScaled_gt_uncharged (M eps chi : Nat) (h_eps_lt : eps < M) (h_chi : chi > 0) :
+    effectiveEpsScaled M eps chi false < effectiveEpsScaled M eps chi true := by
+  unfold effectiveEpsScaled
+  have hme : M - eps > 0 := by omega
+  have hcp : chi * (M - eps) > 0 := Nat.mul_pos h_chi hme
+  simp only [↓reduceIte, Bool.false_eq_true]
+  omega
+
+/--
+Bornage paramétrique exact de la prédiction P2 sur le noyau synchrone `circuitWeight` depuis `Peur = (A-, C0)` :
+- sous `2 * rho + deltaA < scale`, la masse de transition proximale (`d₁ = 2` : `Colère` et `Dégoût`)
+  est strictement supérieure à la masse distale (`d₁ = 4` : `Désir` et `Calme`) dès que `e2 > 0` ;
+- composante par composante dès que `0 < qPosC < scale`, `W(Peur → Colère) > W(Peur → Désir)` et
+  `W(Peur → Dégoût) > W(Peur → Calme)`.
+-/
+theorem circuitWeight_p2_peur_proximal_gt_distal (p : CircuitKernelParams)
+    (h_bound : 2 * p.rho + p.deltaA < p.scale)
+    (h_active : p.epsilon > 0 ∨ p.chi > 0) :
+    circuitWeight p ⟨.neg, .zero⟩ ⟨.neg, .pos⟩ + circuitWeight p ⟨.neg, .zero⟩ ⟨.neg, .neg⟩ >
+    circuitWeight p ⟨.neg, .zero⟩ ⟨.pos, .pos⟩ + circuitWeight p ⟨.neg, .zero⟩ ⟨.pos, .neg⟩ ∧
+    (0 < p.qPosC → p.qPosC < p.scale →
+      circuitWeight p ⟨.neg, .zero⟩ ⟨.neg, .pos⟩ > circuitWeight p ⟨.neg, .zero⟩ ⟨.pos, .pos⟩ ∧
+      circuitWeight p ⟨.neg, .zero⟩ ⟨.neg, .neg⟩ > circuitWeight p ⟨.neg, .zero⟩ ⟨.pos, .neg⟩) := by
+  have hM := p.h_scale_pos
+  have hMM : p.scale * p.scale > 0 := Nat.mul_pos hM hM
+  have he2 : effectiveEpsScaled p.scale p.epsilon p.chi true > 0 :=
+    effectiveEpsScaled_pos_of_charged p.scale p.epsilon p.chi p.h_eps_le h_active hM
+  have h_mwA_lt :
+      p.scale * p.scale * (2 * p.rho) <
+      p.scale * p.scale * (2 * p.scale - 2 * p.rho - 2 * p.deltaA) := by
+    exact Nat.mul_lt_mul_of_pos_left (by omega) hMM
+  have h_sum_pos :
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.qPosC +
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi true * (p.scale - p.qPosC) > 0 := by
+    have hq := p.h_qc_le
+    have hsum :
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.qPosC +
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi true * (p.scale - p.qPosC) =
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.scale := by
+      rw [← Nat.mul_add, Nat.add_sub_of_le hq]
+    rw [hsum]
+    exact Nat.mul_pos (Nat.mul_pos (by decide) he2) hM
+  refine ⟨?_, ?_⟩
+  · unfold circuitWeight marginalWeight attentionalWeightX2 attentionalWeightY2
+    dsimp [phiL1, isCharged]
+    rw [← Nat.mul_add]
+    have h_rhs_fact :
+        p.scale * p.scale * (2 * p.rho) * (2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.qPosC) +
+        p.scale * p.scale * (2 * p.rho) * (2 * effectiveEpsScaled p.scale p.epsilon p.chi true * (p.scale - p.qPosC)) =
+        p.scale * p.scale * (2 * p.rho) *
+          (2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.qPosC +
+           2 * effectiveEpsScaled p.scale p.epsilon p.chi true * (p.scale - p.qPosC)) :=
+      (Nat.mul_add _ _ _).symm
+    rw [Nat.mul_add, h_rhs_fact, ← Nat.mul_add]
+    exact Nat.mul_lt_mul_of_pos_right h_mwA_lt h_sum_pos
+  · intro hqp hql
+    unfold circuitWeight marginalWeight attentionalWeightX2 attentionalWeightY2
+    dsimp [phiL1, isCharged]
+    refine ⟨?_, ?_⟩
+    · exact Nat.mul_lt_mul_of_pos_right h_mwA_lt
+        (Nat.mul_pos (Nat.mul_pos (by decide) he2) hqp)
+    · exact Nat.mul_lt_mul_of_pos_right h_mwA_lt
+        (Nat.mul_pos (Nat.mul_pos (by decide) he2) (by omega))
+
+/--
+Bornage paramétrique exact de la prédiction P2 sur le noyau synchrone `circuitWeight` depuis `Tristesse = (A0, C-)` :
+sous `2 * kappa + deltaC < scale` et `epsilon > 0 ∨ chi > 0`, les transitions proximales (`d₁ = 2` : `Calme`, `Dégoût`)
+dominent strictement les transitions distales (`d₁ = 4` : `Désir`, `Colère`).
+-/
+theorem circuitWeight_p2_tristesse_proximal_gt_distal (p : CircuitKernelParams)
+    (h_bound : 2 * p.kappa + p.deltaC < p.scale)
+    (h_active : p.epsilon > 0 ∨ p.chi > 0) :
+    circuitWeight p ⟨.zero, .neg⟩ ⟨.pos, .neg⟩ + circuitWeight p ⟨.zero, .neg⟩ ⟨.neg, .neg⟩ >
+    circuitWeight p ⟨.zero, .neg⟩ ⟨.pos, .pos⟩ + circuitWeight p ⟨.zero, .neg⟩ ⟨.neg, .pos⟩ ∧
+    (0 < p.qPosA → p.qPosA < p.scale →
+      circuitWeight p ⟨.zero, .neg⟩ ⟨.pos, .neg⟩ > circuitWeight p ⟨.zero, .neg⟩ ⟨.pos, .pos⟩ ∧
+      circuitWeight p ⟨.zero, .neg⟩ ⟨.neg, .neg⟩ > circuitWeight p ⟨.zero, .neg⟩ ⟨.neg, .pos⟩) := by
+  have hM := p.h_scale_pos
+  have hMM : p.scale * p.scale > 0 := Nat.mul_pos hM hM
+  have he2 : effectiveEpsScaled p.scale p.epsilon p.chi true > 0 :=
+    effectiveEpsScaled_pos_of_charged p.scale p.epsilon p.chi p.h_eps_le h_active hM
+  have h_mwC_lt :
+      p.scale * p.scale * (2 * p.kappa) <
+      p.scale * p.scale * (2 * p.scale - 2 * p.kappa - 2 * p.deltaC) := by
+    exact Nat.mul_lt_mul_of_pos_left (by omega) hMM
+  have h_sum_pos :
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.qPosA +
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi true * (p.scale - p.qPosA) > 0 := by
+    have hq := p.h_qa_le
+    have hsum :
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.qPosA +
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi true * (p.scale - p.qPosA) =
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.scale := by
+      rw [← Nat.mul_add, Nat.add_sub_of_le hq]
+    rw [hsum]
+    exact Nat.mul_pos (Nat.mul_pos (by decide) he2) hM
+  refine ⟨?_, ?_⟩
+  · unfold circuitWeight marginalWeight attentionalWeightX2 attentionalWeightY2
+    dsimp [phiL1, isCharged]
+    rw [← Nat.add_mul, ← Nat.add_mul]
+    exact Nat.mul_lt_mul_of_pos_left h_mwC_lt h_sum_pos
+  · intro hqp hql
+    unfold circuitWeight marginalWeight attentionalWeightX2 attentionalWeightY2
+    dsimp [phiL1, isCharged]
+    refine ⟨?_, ?_⟩
+    · exact Nat.mul_lt_mul_of_pos_left h_mwC_lt
+        (Nat.mul_pos (Nat.mul_pos (by decide) he2) hqp)
+    · exact Nat.mul_lt_mul_of_pos_left h_mwC_lt
+        (Nat.mul_pos (Nat.mul_pos (by decide) he2) (by omega))
+
+/--
+Bornage paramétrique P2 pour les deux axiaux en Décharge (`Courage = (A+, C0)`, `Joie = (A0, C+)`) :
+pour `epsilon > 0`, dès que `(scale - epsilon) * (scale - gamma) > scale * epsilon`, la masse diagonale
+proximale (`d₁ = 2`) dépasse strictement la masse diagonale distale (`d₁ = 4`).
+-/
+theorem circuitWeight_p2_discharge_axials_bound (p : CircuitKernelParams)
+    (h_eps_pos : p.epsilon > 0) :
+    ((p.scale - p.epsilon) * (p.scale - p.gammaA) > p.scale * p.epsilon →
+      circuitWeight p ⟨.pos, .zero⟩ ⟨.pos, .pos⟩ + circuitWeight p ⟨.pos, .zero⟩ ⟨.pos, .neg⟩ >
+      circuitWeight p ⟨.pos, .zero⟩ ⟨.neg, .pos⟩ + circuitWeight p ⟨.pos, .zero⟩ ⟨.neg, .neg⟩) ∧
+    ((p.scale - p.epsilon) * (p.scale - p.gammaC) > p.scale * p.epsilon →
+      circuitWeight p ⟨.zero, .pos⟩ ⟨.pos, .pos⟩ + circuitWeight p ⟨.zero, .pos⟩ ⟨.neg, .pos⟩ >
+      circuitWeight p ⟨.zero, .pos⟩ ⟨.pos, .neg⟩ + circuitWeight p ⟨.zero, .pos⟩ ⟨.neg, .neg⟩) := by
+  have hM := p.h_scale_pos
+  have he2 : effectiveEpsScaled p.scale p.epsilon p.chi false > 0 :=
+    effectiveEpsScaled_pos_of_uncharged p.scale p.epsilon p.chi h_eps_pos hM
+  have h_sub_eq : p.scale * p.scale - p.scale * p.epsilon = p.scale * (p.scale - p.epsilon) :=
+    (Nat.mul_sub_left_distrib p.scale p.scale p.epsilon).symm
+  have h_sumC :
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi false * p.qPosC +
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi false * (p.scale - p.qPosC) > 0 := by
+    have hq := p.h_qc_le
+    have hsum :
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi false * p.qPosC +
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi false * (p.scale - p.qPosC) =
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi false * p.scale := by
+      rw [← Nat.mul_add, Nat.add_sub_of_le hq]
+    rw [hsum]
+    exact Nat.mul_pos (Nat.mul_pos (by decide) he2) hM
+  have h_sumA :
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi false * p.qPosA +
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi false * (p.scale - p.qPosA) > 0 := by
+    have hq := p.h_qa_le
+    have hsum :
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi false * p.qPosA +
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi false * (p.scale - p.qPosA) =
+        2 * effectiveEpsScaled p.scale p.epsilon p.chi false * p.scale := by
+      rw [← Nat.mul_add, Nat.add_sub_of_le hq]
+    rw [hsum]
+    exact Nat.mul_pos (Nat.mul_pos (by decide) he2) hM
+  refine ⟨?_, ?_⟩
+  · intro h_cond
+    unfold circuitWeight marginalWeight attentionalWeightX2 attentionalWeightY2
+    dsimp [phiL1, isCharged, effectiveEpsScaled]
+    rw [← Nat.mul_add, ← Nat.mul_add]
+    have h_mw_lt :
+        2 * p.scale * (p.scale * p.epsilon) <
+        (p.scale * p.scale - p.scale * p.epsilon) * (2 * p.scale - 2 * p.gammaA) := by
+      rw [h_sub_eq]
+      have h2g : 2 * p.scale - 2 * p.gammaA = 2 * (p.scale - p.gammaA) :=
+        (Nat.mul_sub_left_distrib 2 p.scale p.gammaA).symm
+      rw [h2g]
+      have h_rhs :
+          p.scale * (p.scale - p.epsilon) * (2 * (p.scale - p.gammaA)) =
+          2 * p.scale * ((p.scale - p.epsilon) * (p.scale - p.gammaA)) := by ac_rfl
+      rw [h_rhs]
+      exact Nat.mul_lt_mul_of_pos_left h_cond (Nat.mul_pos (by decide) hM)
+    have h_sumC' :
+        2 * (p.scale * p.epsilon) * p.qPosC + 2 * (p.scale * p.epsilon) * (p.scale - p.qPosC) > 0 := by
+      simpa [effectiveEpsScaled] using h_sumC
+    have h_rhs_fact :
+        2 * p.scale * (p.scale * p.epsilon) * (2 * (p.scale * p.epsilon) * p.qPosC) +
+        2 * p.scale * (p.scale * p.epsilon) * (2 * (p.scale * p.epsilon) * (p.scale - p.qPosC)) =
+        2 * p.scale * (p.scale * p.epsilon) *
+          (2 * (p.scale * p.epsilon) * p.qPosC + 2 * (p.scale * p.epsilon) * (p.scale - p.qPosC)) :=
+      (Nat.mul_add _ _ _).symm
+    rw [Nat.mul_add, h_rhs_fact]
+    exact Nat.mul_lt_mul_of_pos_right h_mw_lt h_sumC'
+  · intro h_cond
+    unfold circuitWeight marginalWeight attentionalWeightX2 attentionalWeightY2
+    dsimp [phiL1, isCharged, effectiveEpsScaled]
+    rw [← Nat.add_mul, ← Nat.add_mul]
+    have h_mw_lt :
+        2 * p.scale * (p.scale * p.epsilon) <
+        (p.scale * p.scale - p.scale * p.epsilon) * (2 * p.scale - 2 * p.gammaC) := by
+      rw [h_sub_eq]
+      have h2g : 2 * p.scale - 2 * p.gammaC = 2 * (p.scale - p.gammaC) :=
+        (Nat.mul_sub_left_distrib 2 p.scale p.gammaC).symm
+      rw [h2g]
+      have h_rhs :
+          p.scale * (p.scale - p.epsilon) * (2 * (p.scale - p.gammaC)) =
+          2 * p.scale * ((p.scale - p.epsilon) * (p.scale - p.gammaC)) := by ac_rfl
+      rw [h_rhs]
+      exact Nat.mul_lt_mul_of_pos_left h_cond (Nat.mul_pos (by decide) hM)
+    exact Nat.mul_lt_mul_of_pos_left h_mw_lt h_sumA
+
+/--
+Noyau asynchrone (Glauber mono-axe) exact sur les 9 couplages `(A, C)` :
+à chaque pas, une seule des deux boucles (Attente ou Contrôle) est tirée et mise à jour
+(somme sortante exactement constante `4 * scale ^ 3`).
+Ce mécanisme annule rigoureusement tout double saut simultané (`d₁ = 4`) en 1 pas,
+garantissant P2 sans restriction paramétrique sur `(rho, kappa)`.
+-/
+def circuitWeightAsync (p : CircuitKernelParams) (src dst : EngineCoupling) : Nat :=
+  let mwA := marginalWeight p.scale p.rho p.deltaA p.gammaA p.epsilon p.qPosA p.chi
+    (isCharged src.controle) (attentionalWeightX2 src) src.attente dst.attente
+  let mwC := marginalWeight p.scale p.kappa p.deltaC p.gammaC p.epsilon p.qPosC p.chi
+    (isCharged src.attente) (attentionalWeightY2 src) src.controle dst.controle
+  (if dst.controle == src.controle then mwA else 0) +
+  (if dst.attente == src.attente then mwC else 0)
+
+/-- Somme sortante sur les 9 cibles pour le noyau asynchrone `circuitWeightAsync`. -/
+def circuitRowSumAsync (p : CircuitKernelParams) (src : EngineCoupling) : Nat :=
+  (allCouplings.map (circuitWeightAsync p src)).foldl (· + ·) 0
+
+private theorem sum_nine_async (fA fC : Polarity → Nat) (sa sc : Polarity) :
+    (allCouplings.map fun dst =>
+      (if dst.controle == sc then fA dst.attente else 0) +
+      (if dst.attente == sa then fC dst.controle else 0)).foldl (· + ·) 0 =
+    (fA .zero + fA .neg + fA .pos) + (fC .zero + fC .neg + fC .pos) := by
+  cases sa <;> cases sc <;>
+    dsimp [allCouplings, List.map, List.foldl] <;>
+    simp only [Nat.zero_add] <;>
+    omega
+
+/-- Conservation stochastique exacte du noyau asynchrone : somme sortante toujours égale à `4 * scale ^ 3`. -/
+theorem circuitRowSumAsync_const (p : CircuitKernelParams) (src : EngineCoupling) :
+    circuitRowSumAsync p src = 4 * p.scale * p.scale * p.scale := by
+  unfold circuitRowSumAsync circuitWeightAsync
+  rw [sum_nine_async
+    (marginalWeight p.scale p.rho p.deltaA p.gammaA p.epsilon p.qPosA p.chi
+      (isCharged src.controle) (attentionalWeightX2 src) src.attente)
+    (marginalWeight p.scale p.kappa p.deltaC p.gammaC p.epsilon p.qPosC p.chi
+      (isCharged src.attente) (attentionalWeightY2 src) src.controle)
+    src.attente src.controle]
+  rw [marginalWeight_sum p.scale p.rho p.deltaA p.gammaA p.epsilon p.qPosA p.chi
+    (isCharged src.controle) (attentionalWeightX2 src) src.attente
+    p.h_rho_da_le p.h_ga_le p.h_eps_le p.h_qa_le p.h_chi_le (attentionalWeightX2_le_two src)]
+  rw [marginalWeight_sum p.scale p.kappa p.deltaC p.gammaC p.epsilon p.qPosC p.chi
+    (isCharged src.attente) (attentionalWeightY2 src) src.controle
+    p.h_kap_dc_le p.h_gc_le p.h_eps_le p.h_qc_le p.h_chi_le (attentionalWeightY2_le_two src)]
+  have h4 : (4 : Nat) = 2 + 2 := rfl
+  rw [h4, Nat.add_mul, Nat.add_mul, Nat.add_mul]
+
+/--
+Prédiction P2 inconditionnelle sous dynamique asynchrone (Glauber mono-axe) pour les pôles de Charge
+(`Peur` et `Tristesse`) : sans aucune borne sur `(rho, kappa)`, dès que `chi > 0` :
+- les doubles sauts simultanés (`d₁ = 4`) ont un poids exactement nul (`0`) en 1 pas ;
+- la somme des transitions diagonales proximales (`d₁ = 2`) est strictement positive (`> 0`).
+-/
+theorem circuitWeightAsync_p2_unconditional_charge (p : CircuitKernelParams)
+    (h_chi : p.chi > 0) :
+    circuitWeightAsync p ⟨.neg, .zero⟩ ⟨.pos, .pos⟩ = 0 ∧
+    circuitWeightAsync p ⟨.neg, .zero⟩ ⟨.pos, .neg⟩ = 0 ∧
+    circuitWeightAsync p ⟨.neg, .zero⟩ ⟨.neg, .pos⟩ +
+      circuitWeightAsync p ⟨.neg, .zero⟩ ⟨.neg, .neg⟩ > 0 ∧
+    circuitWeightAsync p ⟨.zero, .neg⟩ ⟨.pos, .pos⟩ = 0 ∧
+    circuitWeightAsync p ⟨.zero, .neg⟩ ⟨.neg, .pos⟩ = 0 ∧
+    circuitWeightAsync p ⟨.zero, .neg⟩ ⟨.pos, .neg⟩ +
+      circuitWeightAsync p ⟨.zero, .neg⟩ ⟨.neg, .neg⟩ > 0 := by
+  have hM := p.h_scale_pos
+  have he2 : effectiveEpsScaled p.scale p.epsilon p.chi true > 0 :=
+    effectiveEpsScaled_pos_of_charged p.scale p.epsilon p.chi p.h_eps_le (Or.inr h_chi) hM
+  have h_sumC :
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.qPosC +
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi true * (p.scale - p.qPosC) =
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.scale := by
+    rw [← Nat.mul_add, Nat.add_sub_of_le p.h_qc_le]
+  have h_sumA :
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.qPosA +
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi true * (p.scale - p.qPosA) =
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi true * p.scale := by
+    rw [← Nat.mul_add, Nat.add_sub_of_le p.h_qa_le]
+  refine ⟨rfl, rfl, ?_, rfl, rfl, ?_⟩
+  · unfold circuitWeightAsync marginalWeight
+    dsimp [isCharged]
+    rw [Nat.zero_add, Nat.zero_add, h_sumC]
+    exact Nat.mul_pos (Nat.mul_pos (by decide) he2) hM
+  · unfold circuitWeightAsync marginalWeight
+    dsimp [isCharged]
+    rw [h_sumA]
+    exact Nat.mul_pos (Nat.mul_pos (by decide) he2) hM
+
+/--
+Asymétrie Charge/Décharge exacte (Option 3b) sous dynamique asynchrone `circuitWeightAsync` :
+1. À bruit exogène nul (`epsilon = 0`), les pôles de Décharge (`Courage`, `Joie`) ont un poids
+   diagonale nul sur les 4 cibles diagonales, tandis que `Peur` et `Tristesse` fuient strictement
+   vers leurs diagonales proximales (`d₁ = 2`) dès `chi > 0`.
+2. Pour tout `0 < epsilon < scale` et `chi > 0`, la fuite diagonale proximale depuis `Peur`
+   dépasse strictement celle depuis `Courage` (et `Tristesse` > `Joie`), tandis que `d₁ = 4` reste nul.
+-/
+theorem circuitWeightAsync_option3b_asymmetry (p : CircuitKernelParams) (h_chi : p.chi > 0) :
+    (p.epsilon = 0 →
+      circuitWeightAsync p ⟨.pos, .zero⟩ ⟨.pos, .pos⟩ = 0 ∧
+      circuitWeightAsync p ⟨.pos, .zero⟩ ⟨.pos, .neg⟩ = 0 ∧
+      circuitWeightAsync p ⟨.pos, .zero⟩ ⟨.neg, .pos⟩ = 0 ∧
+      circuitWeightAsync p ⟨.pos, .zero⟩ ⟨.neg, .neg⟩ = 0 ∧
+      circuitWeightAsync p ⟨.zero, .pos⟩ ⟨.pos, .pos⟩ = 0 ∧
+      circuitWeightAsync p ⟨.zero, .pos⟩ ⟨.neg, .pos⟩ = 0 ∧
+      circuitWeightAsync p ⟨.zero, .pos⟩ ⟨.pos, .neg⟩ = 0 ∧
+      circuitWeightAsync p ⟨.zero, .pos⟩ ⟨.neg, .neg⟩ = 0 ∧
+      circuitWeightAsync p ⟨.neg, .zero⟩ ⟨.neg, .pos⟩ +
+        circuitWeightAsync p ⟨.neg, .zero⟩ ⟨.neg, .neg⟩ > 0 ∧
+      circuitWeightAsync p ⟨.zero, .neg⟩ ⟨.pos, .neg⟩ +
+        circuitWeightAsync p ⟨.zero, .neg⟩ ⟨.neg, .neg⟩ > 0) ∧
+    (p.epsilon > 0 → p.epsilon < p.scale →
+      circuitWeightAsync p ⟨.neg, .zero⟩ ⟨.neg, .pos⟩ +
+        circuitWeightAsync p ⟨.neg, .zero⟩ ⟨.neg, .neg⟩ >
+      circuitWeightAsync p ⟨.pos, .zero⟩ ⟨.pos, .pos⟩ +
+        circuitWeightAsync p ⟨.pos, .zero⟩ ⟨.pos, .neg⟩ ∧
+      circuitWeightAsync p ⟨.zero, .neg⟩ ⟨.pos, .neg⟩ +
+        circuitWeightAsync p ⟨.zero, .neg⟩ ⟨.neg, .neg⟩ >
+      circuitWeightAsync p ⟨.zero, .pos⟩ ⟨.pos, .pos⟩ +
+        circuitWeightAsync p ⟨.zero, .pos⟩ ⟨.neg, .pos⟩) := by
+  have hM := p.h_scale_pos
+  have h_sumC : ∀ b : Bool,
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi b * p.qPosC +
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi b * (p.scale - p.qPosC) =
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi b * p.scale := by
+    intro b
+    rw [← Nat.mul_add, Nat.add_sub_of_le p.h_qc_le]
+  have h_sumA : ∀ b : Bool,
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi b * p.qPosA +
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi b * (p.scale - p.qPosA) =
+      2 * effectiveEpsScaled p.scale p.epsilon p.chi b * p.scale := by
+    intro b
+    rw [← Nat.mul_add, Nat.add_sub_of_le p.h_qa_le]
+  refine ⟨?_, ?_⟩
+  · intro h_eps0
+    have h_p2 := circuitWeightAsync_p2_unconditional_charge p h_chi
+    refine ⟨?_, ?_, rfl, rfl, ?_, ?_, rfl, rfl, h_p2.2.2.1, h_p2.2.2.2.2.2⟩
+    all_goals
+      unfold circuitWeightAsync marginalWeight effectiveEpsScaled
+      dsimp [isCharged]
+      simp [h_eps0]
+  · intro _ h_eps_lt
+    have h_gt : effectiveEpsScaled p.scale p.epsilon p.chi false <
+        effectiveEpsScaled p.scale p.epsilon p.chi true :=
+      effectiveEpsScaled_gt_uncharged p.scale p.epsilon p.chi h_eps_lt h_chi
+    refine ⟨?_, ?_⟩
+    · unfold circuitWeightAsync marginalWeight
+      dsimp [isCharged]
+      rw [Nat.zero_add, Nat.zero_add, Nat.zero_add, Nat.zero_add, h_sumC false, h_sumC true]
+      exact Nat.mul_lt_mul_of_pos_right (Nat.mul_lt_mul_of_pos_left h_gt (by decide)) hM
+    · unfold circuitWeightAsync marginalWeight
+      dsimp [isCharged]
+      rw [h_sumA false, h_sumA true]
+      exact Nat.mul_lt_mul_of_pos_right (Nat.mul_lt_mul_of_pos_left h_gt (by decide)) hM
+
+/-- Produit matriciel entier exact sur l'espace des 9 couplages `allCouplings`. -/
+def circuitWeightMul (f g : EngineCoupling → EngineCoupling → Nat)
+    (src dst : EngineCoupling) : Nat :=
+  (allCouplings.map (fun mid => f src mid * g mid dst)).foldl (· + ·) 0
+
+/-- Puissance 2 du noyau synchrone `circuitWeight`. -/
+def circuitWeight2 (p : CircuitKernelParams) : EngineCoupling → EngineCoupling → Nat :=
+  circuitWeightMul (circuitWeight p) (circuitWeight p)
+
+/-- Puissance 3 du noyau synchrone `circuitWeight`. -/
+def circuitWeight3 (p : CircuitKernelParams) : EngineCoupling → EngineCoupling → Nat :=
+  circuitWeightMul (circuitWeight2 p) (circuitWeight p)
+
+/-- Puissance 2 du noyau asynchrone `circuitWeightAsync`. -/
+def circuitWeightAsync2 (p : CircuitKernelParams) : EngineCoupling → EngineCoupling → Nat :=
+  circuitWeightMul (circuitWeightAsync p) (circuitWeightAsync p)
+
+/-- Puissance 4 du noyau asynchrone `circuitWeightAsync`. -/
+def circuitWeightAsync4 (p : CircuitKernelParams) : EngineCoupling → EngineCoupling → Nat :=
+  circuitWeightMul (circuitWeightAsync2 p) (circuitWeightAsync2 p)
+
+private theorem foldl_add_ge_init (l : List Nat) (acc : Nat) :
+    acc ≤ l.foldl (· + ·) acc := by
+  induction l generalizing acc with
+  | nil => exact Nat.le_refl _
+  | cons x xs ih =>
+    simp only [List.foldl_cons]
+    exact Nat.le_trans (Nat.le_add_right acc x) (ih (acc + x))
+
+private theorem foldl_add_pos_of_mem (l : List Nat) (acc x : Nat) (hx : x ∈ l) (hpos : x > 0) :
+    l.foldl (· + ·) acc > 0 := by
+  induction l generalizing acc with
+  | nil => cases hx
+  | cons y ys ih =>
+    simp only [List.foldl_cons]
+    rcases List.mem_cons.mp hx with rfl | hmem
+    · have hge := foldl_add_ge_init ys (acc + x)
+      omega
+    · exact ih (acc + y) hmem
+
+private theorem circuitWeightMul_pos_of_witness (f g : EngineCoupling → EngineCoupling → Nat)
+    (src mid dst : EngineCoupling) (hf : f src mid > 0) (hg : g mid dst > 0) :
+    circuitWeightMul f g src dst > 0 := by
+  unfold circuitWeightMul
+  exact foldl_add_pos_of_mem _ 0 (f src mid * g mid dst)
+    (List.mem_map_of_mem (f := fun m => f src m * g m dst) (mem_allCouplings mid))
+    (Nat.mul_pos hf hg)
+
+/--
+**Primitivité exacte `W³ > 0` du noyau synchrone `circuitWeight` :**
+sous régime ergodique flexible (`0 < ε < M`, `χ < M`, `0 < qPos < M`, `ρ, κ, γ_A, γ_C > 0`),
+les `81` entrées de `W³` sont strictement positives (tout couplage rejoint tout autre en `3` pas).
+-/
+theorem circuitWeight3_pos (p : CircuitKernelParams)
+    (h_eps_pos : p.epsilon > 0) (h_eps_lt : p.epsilon < p.scale)
+    (h_chi_lt : p.chi < p.scale)
+    (h_qa_pos : p.qPosA > 0) (h_qa_lt : p.qPosA < p.scale)
+    (h_qc_pos : p.qPosC > 0) (h_qc_lt : p.qPosC < p.scale)
+    (h_rho : p.rho > 0) (h_kap : p.kappa > 0) (h_ga : p.gammaA > 0) (h_gc : p.gammaC > 0)
+    (src dst : EngineCoupling) :
+    circuitWeight3 p src dst > 0 := by
+  obtain ⟨mid, h1, h2⟩ := all_reach_veille_two_steps p h_eps_lt h_chi_lt h_rho h_kap h_ga h_gc src
+  have h_w2 : circuitWeight2 p src ⟨.zero, .zero⟩ > 0 :=
+    circuitWeightMul_pos_of_witness _ _ src mid ⟨.zero, .zero⟩ h1 h2
+  have h_w3 : circuitWeight p ⟨.zero, .zero⟩ dst > 0 :=
+    veille_reaches_all_one_step p h_eps_pos h_eps_lt h_qa_pos h_qa_lt h_qc_pos h_qc_lt dst
+  exact circuitWeightMul_pos_of_witness _ _ src ⟨.zero, .zero⟩ dst h_w2 h_w3
+
+private def axisStepB (src dst : Polarity) : Bool :=
+  match src, dst with
+  | .neg, .pos  => true
+  | .pos, .zero => true
+  | .pos, .neg  => true
+  | .zero, _    => true
+  | _, _        => false
+
+private def asyncEdgeB (src dst : EngineCoupling) : Bool :=
+  (dst.controle == src.controle && axisStepB src.attente dst.attente) ||
+  (dst.attente == src.attente && axisStepB src.controle dst.controle)
+
+private def asyncPath2B (src dst : EngineCoupling) : Bool :=
+  allCouplings.any (fun mid => asyncEdgeB src mid && asyncEdgeB mid dst)
+
+private def asyncPath4B (src dst : EngineCoupling) : Bool :=
+  allCouplings.any (fun mid => asyncPath2B src mid && asyncPath2B mid dst)
+
+private theorem all_pairs_asyncPath4B :
+    allCouplings.all (fun src => allCouplings.all (fun dst => asyncPath4B src dst)) = true := by
+  decide
+
+private theorem marginalWeight_pos_of_axisStepB (M rate delta deseng eps qPos chi : Nat)
+    (otherCharged : Bool) (w2 : Nat) (src dst : Polarity)
+    (h_M : M > 0) (h_w2 : w2 > 0)
+    (h_eps_pos : eps > 0) (h_eps_lt : eps < M) (h_chi_lt : chi < M)
+    (h_qp : qPos > 0) (h_ql : qPos < M)
+    (h_rate : rate > 0) (h_des : deseng > 0)
+    (h_step : axisStepB src dst = true) :
+    marginalWeight M rate delta deseng eps qPos chi otherCharged w2 src dst > 0 := by
+  have hMM : M * M > 0 := Nat.mul_pos h_M h_M
+  have he2_pos : effectiveEpsScaled M eps chi otherCharged > 0 := by
+    cases otherCharged
+    · exact effectiveEpsScaled_pos_of_uncharged M eps chi h_eps_pos h_M
+    · exact effectiveEpsScaled_pos_of_charged M eps chi (Nat.le_of_lt h_eps_lt) (Or.inl h_eps_pos) h_M
+  have he2_sub : M * M - effectiveEpsScaled M eps chi otherCharged > 0 :=
+    effectiveEpsScaled_sub_pos M eps chi otherCharged h_eps_lt h_chi_lt
+  cases src with
+  | neg =>
+    cases dst with
+    | pos  => dsimp [marginalWeight]; exact Nat.mul_pos hMM (Nat.mul_pos h_w2 h_rate)
+    | neg  => simp [axisStepB] at h_step
+    | zero => simp [axisStepB] at h_step
+  | zero =>
+    cases dst with
+    | zero => dsimp [marginalWeight]; exact Nat.mul_pos (Nat.mul_pos (by decide) h_M) he2_sub
+    | neg  => dsimp [marginalWeight]; exact Nat.mul_pos (Nat.mul_pos (by decide) he2_pos) (by omega)
+    | pos  => dsimp [marginalWeight]; exact Nat.mul_pos (Nat.mul_pos (by decide) he2_pos) h_qp
+  | pos =>
+    cases dst with
+    | zero => dsimp [marginalWeight]; exact Nat.mul_pos he2_sub (Nat.mul_pos h_w2 h_des)
+    | neg  => dsimp [marginalWeight]; exact Nat.mul_pos (Nat.mul_pos (by decide) h_M) he2_pos
+    | pos  => simp [axisStepB] at h_step
+
+/--
+**Primitivité exacte `W_async⁴ > 0` du noyau asynchrone `circuitWeightAsync` :**
+sous régime ergodique flexible (`0 < ε < M`, `χ < M`, `0 < qPos < M`, `ρ, κ, γ_A, γ_C > 0`),
+le diamètre du graphe des transitions mono-axe vaut au plus `4` (atteint pour `(-1, -1) → (0, 0)`
+et `(-1, -1) → (+1, +1)` lorsque `δ = 0`), de sorte que toutes les `81` entrées de `W_async⁴`
+sont strictement positives.
+-/
+theorem circuitWeightAsync4_pos (p : CircuitKernelParams)
+    (h_eps_pos : p.epsilon > 0) (h_eps_lt : p.epsilon < p.scale)
+    (h_chi_lt : p.chi < p.scale)
+    (h_qa_pos : p.qPosA > 0) (h_qa_lt : p.qPosA < p.scale)
+    (h_qc_pos : p.qPosC > 0) (h_qc_lt : p.qPosC < p.scale)
+    (h_rho : p.rho > 0) (h_kap : p.kappa > 0) (h_ga : p.gammaA > 0) (h_gc : p.gammaC > 0)
+    (src dst : EngineCoupling) :
+    circuitWeightAsync4 p src dst > 0 := by
+  have h_edge : ∀ s d : EngineCoupling, asyncEdgeB s d = true → circuitWeightAsync p s d > 0 := by
+    intro s d he
+    unfold asyncEdgeB at he
+    rw [Bool.or_eq_true] at he
+    unfold circuitWeightAsync
+    rcases he with hA | hC
+    · rw [Bool.and_eq_true] at hA
+      have hmw := marginalWeight_pos_of_axisStepB p.scale p.rho p.deltaA p.gammaA p.epsilon p.qPosA p.chi
+        (isCharged s.controle) (attentionalWeightX2 s) s.attente d.attente
+        p.h_scale_pos (attentionalWeightX2_pos s) h_eps_pos h_eps_lt h_chi_lt h_qa_pos h_qa_lt h_rho h_ga hA.2
+      simp only [hA.1, ↓reduceIte]
+      omega
+    · rw [Bool.and_eq_true] at hC
+      have hmw := marginalWeight_pos_of_axisStepB p.scale p.kappa p.deltaC p.gammaC p.epsilon p.qPosC p.chi
+        (isCharged s.attente) (attentionalWeightY2 s) s.controle d.controle
+        p.h_scale_pos (attentionalWeightY2_pos s) h_eps_pos h_eps_lt h_chi_lt h_qc_pos h_qc_lt h_kap h_gc hC.2
+      simp only [hC.1, ↓reduceIte]
+      omega
+  have h_p2 : ∀ s d : EngineCoupling, asyncPath2B s d = true → circuitWeightAsync2 p s d > 0 := by
+    intro s d hp
+    unfold asyncPath2B at hp
+    rw [List.any_eq_true] at hp
+    obtain ⟨m, _, hm⟩ := hp
+    rw [Bool.and_eq_true] at hm
+    exact circuitWeightMul_pos_of_witness _ _ s m d (h_edge s m hm.1) (h_edge m d hm.2)
+  have h_s : ∀ d ∈ allCouplings, asyncPath4B src d = true := by
+    have h1 := List.all_eq_true.mp all_pairs_asyncPath4B src (mem_allCouplings src)
+    exact List.all_eq_true.mp h1
+  have h_p4 : asyncPath4B src dst = true := h_s dst (mem_allCouplings dst)
+  unfold asyncPath4B at h_p4
+  rw [List.any_eq_true] at h_p4
+  obtain ⟨m, _, hm⟩ := h_p4
+  rw [Bool.and_eq_true] at hm
+  exact circuitWeightMul_pos_of_witness _ _ src m dst (h_p2 src m hm.1) (h_p2 m dst hm.2)
+
+/--
+Frontière d'ergodicité à `gammaA = 0` (cas `deltaA = 0`) :
+aucun état portant une attente non nulle ne peut rejoindre un état d'attente nulle (dont `Veille`),
+car `.neg → .zero` (`δ_A = 0`) et `.pos → .zero` (`γ_A = 0`) sont tous deux bloqués.
+-/
+theorem perseveration_traps_nonzero_when_delta_zero (p : CircuitKernelParams)
+    (h_ga : p.gammaA = 0) (h_da : p.deltaA = 0)
+    (src dst : EngineCoupling) (h_src : src.attente ≠ .zero) (h_dst : dst.attente = .zero) :
+    circuitWeight p src dst = 0 := by
+  have hA0 : marginalWeight p.scale p.rho p.deltaA p.gammaA p.epsilon p.qPosA p.chi
+      (isCharged src.controle) (attentionalWeightX2 src) src.attente dst.attente = 0 := by
+    cases ha : src.attente with
+    | zero => exact absurd ha h_src
+    | neg  => dsimp [marginalWeight]; rw [h_dst, h_da]; simp
+    | pos  => dsimp [marginalWeight]; rw [h_dst, h_ga]; simp
+  unfold circuitWeight
+  rw [hA0, Nat.zero_mul]
+
+/--
+Frontière d'ergodicité à `gammaA = 0` (cas `deltaA > 0`, `0 < epsilon < scale`, `chi < scale`) :
+malgré l'absence totale de désengagement direct (`γ_A = 0`), la chaîne rejoint toujours `Veille`
+en au plus `2` pas via la voie indirecte `.pos → .neg` (portée par `ε > 0`) suivie de `.neg → .zero`
+(portée par l'extinction passive `δ_A > 0`).
+-/
+theorem all_reach_veille_two_steps_with_passive_extinction (p : CircuitKernelParams)
+    (h_da : p.deltaA > 0)
+    (h_c_exit : (p.kappa > 0 ∧ p.gammaC > 0) ∨ p.deltaC > 0)
+    (h_eps_pos : p.epsilon > 0) (h_eps_lt : p.epsilon < p.scale)
+    (h_chi_lt : p.chi < p.scale)
+    (src : EngineCoupling) :
+    ∃ mid : EngineCoupling,
+      circuitWeight p src mid > 0 ∧ circuitWeight p mid ⟨.zero, .zero⟩ > 0 := by
+  have hM := p.h_scale_pos
+  have hMM : p.scale * p.scale > 0 := Nat.mul_pos hM hM
+  have he2_pos : ∀ b : Bool, effectiveEpsScaled p.scale p.epsilon p.chi b > 0 := fun b =>
+    match b with
+    | false => effectiveEpsScaled_pos_of_uncharged p.scale p.epsilon p.chi h_eps_pos hM
+    | true  => effectiveEpsScaled_pos_of_charged p.scale p.epsilon p.chi (Nat.le_of_lt h_eps_lt) (Or.inl h_eps_pos) hM
+  have he2_sub : ∀ b : Bool, p.scale * p.scale - effectiveEpsScaled p.scale p.epsilon p.chi b > 0 :=
+    fun b => effectiveEpsScaled_sub_pos p.scale p.epsilon p.chi b h_eps_lt h_chi_lt
+  let stepA : Polarity → Polarity
+    | .pos  => .neg
+    | .neg  => .zero
+    | .zero => .zero
+  have h_c_pair : ∃ mC : Polarity,
+      (∀ (o : Bool) (w2 : Nat), w2 > 0 →
+        marginalWeight p.scale p.kappa p.deltaC p.gammaC p.epsilon p.qPosC p.chi o w2 src.controle mC > 0) ∧
+      (∀ (o : Bool) (w2 : Nat), w2 > 0 →
+        marginalWeight p.scale p.kappa p.deltaC p.gammaC p.epsilon p.qPosC p.chi o w2 mC .zero > 0) := by
+    rcases h_c_exit with ⟨hkap, hgc⟩ | hdc
+    · cases src.controle with
+      | zero =>
+        refine ⟨.zero, ?_, ?_⟩ <;> (intro o _ _; dsimp [marginalWeight]; exact Nat.mul_pos (Nat.mul_pos (by decide) hM) (he2_sub o))
+      | pos =>
+        refine ⟨.zero, ?_, ?_⟩
+        · intro o w2 hw2; dsimp [marginalWeight]; exact Nat.mul_pos (he2_sub o) (Nat.mul_pos hw2 hgc)
+        · intro o _ _; dsimp [marginalWeight]; exact Nat.mul_pos (Nat.mul_pos (by decide) hM) (he2_sub o)
+      | neg =>
+        refine ⟨.pos, ?_, ?_⟩
+        · intro o w2 hw2; dsimp [marginalWeight]; exact Nat.mul_pos hMM (Nat.mul_pos hw2 hkap)
+        · intro o w2 hw2; dsimp [marginalWeight]; exact Nat.mul_pos (he2_sub o) (Nat.mul_pos hw2 hgc)
+    · cases src.controle with
+      | zero =>
+        refine ⟨.zero, ?_, ?_⟩ <;> (intro o _ _; dsimp [marginalWeight]; exact Nat.mul_pos (Nat.mul_pos (by decide) hM) (he2_sub o))
+      | pos =>
+        refine ⟨.neg, ?_, ?_⟩
+        · intro o _ _; dsimp [marginalWeight]; exact Nat.mul_pos (Nat.mul_pos (by decide) hM) (he2_pos o)
+        · intro o _ _; dsimp [marginalWeight]; exact Nat.mul_pos hMM (Nat.mul_pos (by decide) hdc)
+      | neg =>
+        refine ⟨.zero, ?_, ?_⟩
+        · intro o _ _; dsimp [marginalWeight]; exact Nat.mul_pos hMM (Nat.mul_pos (by decide) hdc)
+        · intro o _ _; dsimp [marginalWeight]; exact Nat.mul_pos (Nat.mul_pos (by decide) hM) (he2_sub o)
+  obtain ⟨mC, hmC1, hmC2⟩ := h_c_pair
+  let mid : EngineCoupling := ⟨stepA src.attente, mC⟩
+  refine ⟨mid, ?_, ?_⟩
+  · have hA1 : marginalWeight p.scale p.rho p.deltaA p.gammaA p.epsilon p.qPosA p.chi
+        (isCharged src.controle) (attentionalWeightX2 src) src.attente (stepA src.attente) > 0 := by
+      cases ha : src.attente with
+      | pos  => dsimp [marginalWeight, stepA]; exact Nat.mul_pos (Nat.mul_pos (by decide) hM) (he2_pos _)
+      | neg  => dsimp [marginalWeight, stepA]; exact Nat.mul_pos hMM (Nat.mul_pos (by decide) h_da)
+      | zero => dsimp [marginalWeight, stepA]; exact Nat.mul_pos (Nat.mul_pos (by decide) hM) (he2_sub _)
+    exact Nat.mul_pos hA1 (hmC1 (isCharged src.attente) (attentionalWeightY2 src) (attentionalWeightY2_pos src))
+  · have hA2 : marginalWeight p.scale p.rho p.deltaA p.gammaA p.epsilon p.qPosA p.chi
+        (isCharged mid.controle) (attentionalWeightX2 mid) mid.attente .zero > 0 := by
+      cases ha : src.attente with
+      | pos  => dsimp [mid, stepA]; rw [ha]; dsimp [marginalWeight]; exact Nat.mul_pos hMM (Nat.mul_pos (by decide) h_da)
+      | neg  => dsimp [mid, stepA]; rw [ha]; dsimp [marginalWeight]; exact Nat.mul_pos (Nat.mul_pos (by decide) hM) (he2_sub _)
+      | zero => dsimp [mid, stepA]; rw [ha]; dsimp [marginalWeight]; exact Nat.mul_pos (Nat.mul_pos (by decide) hM) (he2_sub _)
+    exact Nat.mul_pos hA2 (hmC2 (isCharged mid.attente) (attentionalWeightY2 mid) (attentionalWeightY2_pos mid))
+
+/-!
 ## 6. Circuit continu fermé à 6 opérateurs avec états cachés (`CircularCircuitState`, `circularCycle`)
 -/
 
@@ -1333,16 +1968,49 @@ def op6_perceptiveIn (s : CircularCircuitState) (ch : PerceptiveReturnChannel)
      controllable        := s.perceptiveHidden.controllable },
    s.bodyEnv)
 
-/-- Exécution d'un cycle complet fermé à travers les 6 opérations du circuit continu. -/
+/-- Exécution d'un cycle complet fermé à travers les 6 opérations du circuit continu,
+    respectant strictement la loi verticale pas-à-pas Option 2a (`ΔZ ∈ {-1, 0, +1}` sans `2 → 1`,
+    avec unique court-circuit descendant `2 → 0`). -/
 def circularCycle (s : CircularCircuitState) : CircularCircuitState :=
   let (_, perceptible) := op3_crossingI_perceptible s
   let (chSubj, chPerc) := op4_crossingII_retroactive s
-  let nextSubj := op5_subjectiveIn s chSubj perceptible
+  let nextSubjRaw := op5_subjectiveIn s chSubj perceptible
   let (nextPerc, nextEnv) := op6_perceptiveIn s chPerc perceptible
+  let cCurr : EngineCoupling := ⟨op1_subjectiveOut s, op2_perceptiveOut s⟩
+  let nextA : Polarity :=
+    if nextSubjRaw.modelDiscrepancy < s.resorptionThreshold then .zero
+    else if nextSubjRaw.revisable then .pos
+    else .neg
+  let nextC : Polarity :=
+    if nextPerc.afferentDiscrepancy < s.resorptionThreshold then .zero
+    else if nextPerc.controllable then .pos
+    else .neg
+  let cNext : EngineCoupling := ⟨nextA, nextC⟩
+  let (nextSusp, nextAtt) : Bool × AttentionalInterface :=
+    if cCurr.isGlobalNeutrality && !s.subjectiveHidden.descendingSuspension then
+      if cNext.isGlobalNeutrality then
+        (false, s.attentional)
+      else
+        (false, { s.attentional with
+          allocatedPrecision  := 0
+          engagementThreshold := max 1 s.attentional.engagementThreshold
+          persistenceDepth    := 0 })
+    else if !cCurr.isGlobalNeutrality && !s.attentional.isEngaged && !s.subjectiveHidden.descendingSuspension then
+      (false, s.attentional)
+    else if cNext.isGlobalNeutrality then
+      if !cCurr.isGlobalNeutrality then
+        (true, s.attentional)
+      else
+        match s.attentional.persistenceDepth with
+        | k + 1 => (true, { s.attentional with persistenceDepth := k })
+        | 0     => (false, s.attentional)
+    else
+      (s.subjectiveHidden.descendingSuspension, s.attentional)
   { s with
-    subjectiveHidden := nextSubj
+    subjectiveHidden := { nextSubjRaw with descendingSuspension := nextSusp }
     perceptiveHidden := nextPerc
-    bodyEnv          := nextEnv }
+    bodyEnv          := nextEnv
+    attentional      := nextAtt }
 
 /-- Toute itération du circuit continu émet un `CoreAffectPoint` géométriquement valide. -/
 theorem circularCycle_emits_valid_core_affect (s : CircularCircuitState) :
@@ -1354,6 +2022,116 @@ theorem circularCycle_veille_fixed_point :
     circularCycle default = default ∧
     (op3_crossingI_perceptible default).2.point = ⟨0, 0, 0⟩ := by
   exact ⟨rfl, rfl⟩
+
+/--
+Conformité stricte de `circularCycle` à la loi verticale pas-à-pas Option 2a (`v3.1.0`) :
+pour tout état `s : CircularCircuitState`, `op3_crossingI_perceptible` avant et après un cycle complet
+respecte `isValidVerticalStep2a` (`ΔZ ∈ {-1, 0, +1}` sans `2 → 1`, unique court-circuit `2 → 0`).
+-/
+theorem circularCycle_obeys_vertical_step_2a (s : CircularCircuitState) :
+    isValidVerticalStep2a
+      (op3_crossingI_perceptible s).2.point.z
+      (op3_crossingI_perceptible (circularCycle s)).2.point.z := by
+  have h_proj_z : ∀ (c : EngineCoupling) (z piA piC : Nat) (susp : Bool),
+      (projectPerceptibleState c z piA piC susp).point.z =
+        if c.isGlobalNeutrality then (if susp && decide (z ≥ 2) then z else 0) else z := by
+    intro c z piA piC susp
+    dsimp [projectPerceptibleState, projectPerceptible]
+    by_cases hcn : c.isGlobalNeutrality = true
+    · simp only [hcn, ↓reduceIte]
+      split <;> rfl
+    · have hcf : c.isGlobalNeutrality = false := Bool.eq_false_iff.mpr hcn
+      simp only [hcf, Bool.false_eq_true, ↓reduceIte]
+      cases z with
+      | zero => rfl
+      | succ n =>
+        cases n with
+        | zero => rfl
+        | succ d =>
+          cases c with
+          | mk a ctrl =>
+            cases a <;> cases ctrl
+            · rfl
+            · rfl
+            · rfl
+            · rfl
+            · exact absurd hcf (by decide)
+            · rfl
+            · rfl
+            · rfl
+            · rfl
+  have h_z_op3 : ∀ (t : CircularCircuitState),
+      (op3_crossingI_perceptible t).2.point.z =
+        let c : EngineCoupling := ⟨op1_subjectiveOut t, op2_perceptiveOut t⟩
+        if c.isGlobalNeutrality then
+          if t.subjectiveHidden.descendingSuspension then t.attentional.persistenceDepth + 2 else 0
+        else if !t.attentional.isEngaged then
+          if t.subjectiveHidden.descendingSuspension then t.attentional.persistenceDepth + 2 else 1
+        else
+          t.attentional.persistenceDepth + 2 := by
+    intro t
+    dsimp [op3_crossingI_perceptible]
+    rw [h_proj_z]
+    split
+    · cases t.subjectiveHidden.descendingSuspension <;> simp
+    · split <;> rfl
+  have h_step : ∀ (cCurr cNext : EngineCoupling) (susp : Bool) (att : AttentionalInterface),
+      let (nextSusp, nextAtt) :=
+        if cCurr.isGlobalNeutrality && !susp then
+          if cNext.isGlobalNeutrality then (false, att)
+          else (false, { att with allocatedPrecision := 0, engagementThreshold := max 1 att.engagementThreshold, persistenceDepth := 0 })
+        else if !cCurr.isGlobalNeutrality && !att.isEngaged && !susp then
+          (false, att)
+        else if cNext.isGlobalNeutrality then
+          if !cCurr.isGlobalNeutrality then (true, att)
+          else match att.persistenceDepth with
+            | k + 1 => (true, { att with persistenceDepth := k })
+            | 0     => (false, att)
+        else
+          (susp, att)
+      isValidVerticalStep2a
+        (if cCurr.isGlobalNeutrality then if susp then att.persistenceDepth + 2 else 0
+         else if !att.isEngaged then if susp then att.persistenceDepth + 2 else 1
+         else att.persistenceDepth + 2)
+        (if cNext.isGlobalNeutrality then if nextSusp then nextAtt.persistenceDepth + 2 else 0
+         else if !nextAtt.isEngaged then if nextSusp then nextAtt.persistenceDepth + 2 else 1
+         else nextAtt.persistenceDepth + 2) := by
+    intro cCurr cNext susp att
+    unfold isValidVerticalStep2a
+    by_cases hc : cCurr.isGlobalNeutrality = true
+    · cases susp
+      · simp only [hc, Bool.not_false, Bool.and_self, ↓reduceIte]
+        by_cases hcn : cNext.isGlobalNeutrality = true
+        · simp only [hcn, ↓reduceIte]; exact Or.inl trivial
+        · have hcn_f : cNext.isGlobalNeutrality = false := Bool.eq_false_iff.mpr hcn
+          have h_uneng : ({ att with allocatedPrecision := 0, engagementThreshold := max 1 att.engagementThreshold, persistenceDepth := 0 } : AttentionalInterface).isEngaged = false := by
+            unfold AttentionalInterface.isEngaged; dsimp only; exact decide_eq_false (by omega)
+          simp only [hcn_f, Bool.false_eq_true, ↓reduceIte, h_uneng, Bool.not_false]
+          exact Or.inr (Or.inl trivial)
+      · simp only [hc, Bool.not_true, Bool.and_false, Bool.false_eq_true, ↓reduceIte, Bool.false_and]
+        by_cases hcn : cNext.isGlobalNeutrality = true
+        · simp only [hcn, ↓reduceIte]
+          cases att.persistenceDepth with
+          | zero => simp
+          | succ k => simp
+        · have hcn_f : cNext.isGlobalNeutrality = false := Bool.eq_false_iff.mpr hcn
+          simp only [hcn_f, Bool.false_eq_true, ↓reduceIte]
+          cases att.isEngaged <;> simp
+    · have hc_f : cCurr.isGlobalNeutrality = false := Bool.eq_false_iff.mpr hc
+      cases susp
+      · cases h_e : att.isEngaged
+        · simp only [hc_f, h_e, Bool.not_false, Bool.and_self, Bool.false_and, Bool.false_eq_true, ↓reduceIte]
+          cases cNext.isGlobalNeutrality <;> simp
+        · simp only [hc_f, Bool.not_true, Bool.not_false, Bool.false_and, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+          cases cNext.isGlobalNeutrality <;> simp [h_e]
+      · simp only [hc_f, Bool.not_true, Bool.not_false, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+        cases cNext.isGlobalNeutrality <;> cases att.isEngaged <;> simp
+  rw [h_z_op3 s, h_z_op3 (circularCycle s)]
+  exact h_step
+    ⟨op1_subjectiveOut s, op2_perceptiveOut s⟩
+    ⟨op1_subjectiveOut (circularCycle s), op2_perceptiveOut (circularCycle s)⟩
+    s.subjectiveHidden.descendingSuspension
+    s.attentional
 
 private theorem op5_modelDiscrepancy_of_discharge (s : CircularCircuitState)
     (ch : SubjectiveReturnChannel) (p : CoreAffectState) (h : ch.regimeA = .discharge) :
@@ -1484,7 +2262,7 @@ instance : Inhabited UnifiedDynamicsParams where
     lambdaNum   := 800
     etaScaled   := 600
     betaAtt     := 2
-    alphaCharge := 50
+    alphaCharge := 25
     sigmoidK    := 100
     zMax        := 5
     thetaUp     := fun z => 600 + 200 * z

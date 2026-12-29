@@ -81,6 +81,49 @@ function generateLean() {
         sortedPairsLean.push('  ' + chunk);
     }
 
+    // Exact JS mirror of Lean `antagonist` and `scale8` for coords8 Nodup witnesses
+    function antagJS(xn, xd, yn, yd) {
+        const isZeroX = xn === 0;
+        const isZeroY = yn === 0;
+        const absEq = Math.abs(xn) * yd === Math.abs(yn) * xd;
+        if (isZeroX || isZeroY || absEq) {
+            return [[-xn, xd], [-yn, yd]];
+        }
+        const sx = xn > 0 ? 1 : -1;
+        const sy = yn > 0 ? 1 : -1;
+        return [[-sx * Math.abs(yn), yd], [-sy * Math.abs(xn), xd]];
+    }
+    const scale8JS = (n, d) => n * (8 / d);
+    const coords8WitnessLean = {};
+    for (const z of [2, 3, 4, 5]) {
+        const list = [];
+        for (const p of allPairs) {
+            if (p[0] !== z) continue;
+            const [z_, xn, xd, yn, yd] = p;
+            list.push([scale8JS(xn, xd), scale8JS(yn, yd)]);
+            const [[axn, axd], [ayn, ayd]] = antagJS(xn, xd, yn, yd);
+            list.push([scale8JS(axn, axd), scale8JS(ayn, ayd)]);
+        }
+        const indexed = list.map((pt, idx) => ({ x: pt[0], y: pt[1], idx }));
+        indexed.sort((a, b) => (a.x !== b.x ? a.x - b.x : a.y - b.y));
+        for (let i = 0; i + 1 < indexed.length; i++) {
+            if (indexed[i].x === indexed[i + 1].x && indexed[i].y === indexed[i + 1].y) {
+                throw new Error(`Duplicate coords8 at Z=${z}: (${indexed[i].x}, ${indexed[i].y})`);
+            }
+        }
+        const chunks = [];
+        for (let i = 0; i < indexed.length; i += 4) {
+            chunks.push(
+                '  ' +
+                    indexed
+                        .slice(i, i + 4)
+                        .map((e) => `((${leanInt(e.x)}, ${leanInt(e.y)}), ${e.idx})`)
+                        .join(', ')
+            );
+        }
+        coords8WitnessLean[z] = { count: list.length, body: chunks.join(',\n') };
+    }
+
     const lines = `/-
 Copyright (c) 2026 Manuel Cabelguen. All rights reserved.
 SPDX-License-Identifier: AGPL-3.0-or-later
@@ -97,6 +140,11 @@ Taxonomie étendue Voie B (arbitrage S4-b2, Z = 0..5, hors 8 modules normatifs c
 * Note S4-b2 : l'ancienne projection Voie A (198 états) est dépréciée au profit de la Voie B (246).
 * Zéro corpus tiers (0 DIMA, 0 NRC-VAD, 0 FANCat), zéro clause NC, Init seul, 0 sorry, 0 native_decide.
 -/
+
+import Cartograffect.CoreAffect
+import Cartograffect.AffectiveMatrix
+import Cartograffect.AffectiveTaxonomy
+import Cartograffect.OperantFactorization
 
 namespace Cartograffect.TaxonomyVoieB246
 
@@ -249,7 +297,7 @@ private theorem nodup_length_le_of_subset {α : Type} [DecidableEq α] :
     simp only [List.length_cons]
     omega
 
-private theorem mem_of_arr_getElem? {xs : List String} {i : Nat} {s : String}
+private theorem mem_of_arr_getElem? {α : Type} {xs : List α} {i : Nat} {s : α}
     (h : xs.toArray[i]? = some s) : s ∈ xs := by
   cases Nat.lt_or_ge i xs.toArray.size with
   | inr hge =>
@@ -451,6 +499,271 @@ theorem labels_voieB_unique : labelsVoieB.Nodup := by
     exact mem_of_arr_getElem? heq
   exact nodup_of_subset_same_len labelsVoieB
     (sortedLabelWitness.map Prod.fst) hkeys_nd hkeys_sub hkeys_len
+
+/-!
+## Zéro collision géométrique (\`(coords8 z).Nodup\`), ponts cœur et équivariance \`D4\` (\`v3.1.0\`)
+-/
+
+private def pairLt (a b : Int × Int) : Prop :=
+  a.1 < b.1 ∨ (a.1 = b.1 ∧ a.2 < b.2)
+
+private def pairLtB (a b : Int × Int) : Bool :=
+  decide (a.1 < b.1) || (a.1 == b.1 && decide (a.2 < b.2))
+
+private theorem pairLtB_iff (a b : Int × Int) : pairLtB a b = true ↔ pairLt a b := by
+  simp [pairLtB, pairLt]
+
+private theorem pairLt_irrefl (a : Int × Int) : ¬ pairLt a a := by
+  unfold pairLt; omega
+
+private theorem pairLt_trans {a b c : Int × Int} (h1 : pairLt a b) (h2 : pairLt b c) : pairLt a c := by
+  unfold pairLt at *; omega
+
+private def isStrictlySortedPairs : List (Int × Int) → Bool
+  | [] => true
+  | [_] => true
+  | a :: b :: rest => pairLtB a b && isStrictlySortedPairs (b :: rest)
+
+private theorem strictlySortedPairs_head_lt_all :
+    ∀ (a : Int × Int) (xs : List (Int × Int)),
+      isStrictlySortedPairs (a :: xs) = true → ∀ b ∈ xs, pairLt a b := by
+  intro a xs
+  induction xs generalizing a with
+  | nil => intro _ b hb; cases hb
+  | cons c rest ih =>
+    intro hs b hb
+    simp only [isStrictlySortedPairs, Bool.and_eq_true, pairLtB_iff] at hs
+    rcases List.mem_cons.mp hb with rfl | hb'
+    · exact hs.1
+    · exact pairLt_trans hs.1 (ih c hs.2 b hb')
+
+private theorem strictlySortedPairs_nodup :
+    ∀ (xs : List (Int × Int)), isStrictlySortedPairs xs = true → xs.Nodup := by
+  intro xs
+  induction xs with
+  | nil => intro _; exact List.nodup_nil
+  | cons a rest ih =>
+    intro hs
+    have h_all : ∀ b ∈ rest, pairLt a b := strictlySortedPairs_head_lt_all a rest hs
+    have h_not_mem : a ∉ rest := fun hmem => pairLt_irrefl a (h_all a hmem)
+    have h_rest : isStrictlySortedPairs rest = true := by
+      cases rest with
+      | nil => rfl
+      | cons c r' =>
+        simp only [isStrictlySortedPairs, Bool.and_eq_true] at hs
+        exact hs.2
+    exact List.nodup_cons.mpr ⟨h_not_mem, ih h_rest⟩
+
+private theorem nodup_of_pair_witness (z : Nat) (witness : List ((Int × Int) × Nat))
+    (hlen : witness.length = (coords8 z).length)
+    (hsorted : isStrictlySortedPairs (witness.map Prod.fst) = true)
+    (hall : witness.all (fun p => (coords8 z).toArray[p.2]? == some p.1) = true) :
+    (coords8 z).Nodup := by
+  have hkeys_nd : (witness.map Prod.fst).Nodup := strictlySortedPairs_nodup _ hsorted
+  have hkeys_len : (witness.map Prod.fst).length = (coords8 z).length := by
+    rw [List.length_map, hlen]
+  have hkeys_sub : ∀ pt ∈ witness.map Prod.fst, pt ∈ coords8 z := by
+    intro pt hpt
+    rcases List.mem_map.mp hpt with ⟨p, hp, rfl⟩
+    have hok : ((coords8 z).toArray[p.2]? == some p.1) = true := (List.all_eq_true.mp hall) p hp
+    exact mem_of_arr_getElem? (beq_iff_eq.mp hok)
+  exact nodup_of_subset_same_len (coords8 z) (witness.map Prod.fst) hkeys_nd hkeys_sub hkeys_len
+
+private def sortedCoords8Witness2 : List ((Int × Int) × Nat) := [
+${coords8WitnessLean[2].body}
+]
+
+private def sortedCoords8Witness3 : List ((Int × Int) × Nat) := [
+${coords8WitnessLean[3].body}
+]
+
+private def sortedCoords8Witness4 : List ((Int × Int) × Nat) := [
+${coords8WitnessLean[4].body}
+]
+
+private def sortedCoords8Witness5 : List ((Int × Int) × Nat) := [
+${coords8WitnessLean[5].body}
+]
+
+private theorem coords8_witness2_valid :
+    sortedCoords8Witness2.length = (coords8 2).length ∧
+    isStrictlySortedPairs (sortedCoords8Witness2.map Prod.fst) = true ∧
+    sortedCoords8Witness2.all (fun p => (coords8 2).toArray[p.2]? == some p.1) = true := by
+  set_option maxRecDepth 4096 in decide
+
+private theorem coords8_witness3_valid :
+    sortedCoords8Witness3.length = (coords8 3).length ∧
+    isStrictlySortedPairs (sortedCoords8Witness3.map Prod.fst) = true ∧
+    sortedCoords8Witness3.all (fun p => (coords8 3).toArray[p.2]? == some p.1) = true := by
+  set_option maxRecDepth 8192 in decide
+
+private theorem coords8_witness4_valid :
+    sortedCoords8Witness4.length = (coords8 4).length ∧
+    isStrictlySortedPairs (sortedCoords8Witness4.map Prod.fst) = true ∧
+    sortedCoords8Witness4.all (fun p => (coords8 4).toArray[p.2]? == some p.1) = true := by
+  set_option maxRecDepth 16384 in decide
+
+private theorem coords8_witness5_valid :
+    sortedCoords8Witness5.length = (coords8 5).length ∧
+    isStrictlySortedPairs (sortedCoords8Witness5.map Prod.fst) = true ∧
+    sortedCoords8Witness5.all (fun p => (coords8 5).toArray[p.2]? == some p.1) = true := by
+  set_option maxRecDepth 16384 in decide
+
+/-- Zéro collision géométrique sur \`Z = 2\` (\`8\` coordonnées distinctes). -/
+theorem coords8_nodup_z2 : (coords8 2).Nodup :=
+  nodup_of_pair_witness 2 sortedCoords8Witness2
+    coords8_witness2_valid.1 coords8_witness2_valid.2.1 coords8_witness2_valid.2.2
+
+/-- Zéro collision géométrique sur \`Z = 3\` (\`56\` coordonnées distinctes). -/
+theorem coords8_nodup_z3 : (coords8 3).Nodup :=
+  nodup_of_pair_witness 3 sortedCoords8Witness3
+    coords8_witness3_valid.1 coords8_witness3_valid.2.1 coords8_witness3_valid.2.2
+
+/-- Zéro collision géométrique sur \`Z = 4\` (\`88\` coordonnées distinctes). -/
+theorem coords8_nodup_z4 : (coords8 4).Nodup :=
+  nodup_of_pair_witness 4 sortedCoords8Witness4
+    coords8_witness4_valid.1 coords8_witness4_valid.2.1 coords8_witness4_valid.2.2
+
+/-- Zéro collision géométrique sur \`Z = 5\` (\`88\` coordonnées distinctes). -/
+theorem coords8_nodup_z5 : (coords8 5).Nodup :=
+  nodup_of_pair_witness 5 sortedCoords8Witness5
+    coords8_witness5_valid.1 coords8_witness5_valid.2.1 coords8_witness5_valid.2.2
+
+/-- **Zéro collision géométrique globale sur toute la taxonomie étendue Voie B (\`240\` périphériques).** -/
+theorem coords8_nodup_voieB :
+    (coords8 2).Nodup ∧ (coords8 3).Nodup ∧ (coords8 4).Nodup ∧ (coords8 5).Nodup :=
+  ⟨coords8_nodup_z2, coords8_nodup_z3, coords8_nodup_z4, coords8_nodup_z5⟩
+
+/-- **Pont vers \`CoreAffect.CentralOperator\` :** concordance exacte des 3 centres fondationnels \`Z ∈ {0, 1, 2}\`. -/
+theorem centresZ012_bridge_core :
+    centresZ012 =
+      [(CoreAffect.CentralOperator.pointDeVeille.toPoint.z, "Point de Veille"),
+       (CoreAffect.CentralOperator.surprise.toPoint.z, "Surprise"),
+       (CoreAffect.CentralOperator.anticipation.toPoint.z, "Anticipation")] := by
+  decide
+
+/-- **Pont vers \`AffectiveMatrix.PrimaryCrownPrototype\` et \`OperantFactorization.diagToContingency\` :**
+    les \`8\` pôles de \`pairsZ2\` coïncident exactement avec les \`8\` prototypes de la première couronne
+    et les \`2\` paires diagonales portent exactement la bijection Rolls \`2 × 2\`. -/
+theorem pairsZ2_bridge_prototypes :
+    (pairsZ2.flatMap fun p =>
+      let a := antagonist p.x p.y
+      [CoreAffect.CoreAffectPoint.mk p.x.num p.y.num p.z,
+       CoreAffect.CoreAffectPoint.mk a.1.num a.2.num p.z]) =
+    [AffectiveMatrix.PrimaryCrownPrototype.courage.toPoint,
+     AffectiveMatrix.PrimaryCrownPrototype.peur.toPoint,
+     AffectiveMatrix.PrimaryCrownPrototype.joie.toPoint,
+     AffectiveMatrix.PrimaryCrownPrototype.tristesse.toPoint,
+     AffectiveMatrix.PrimaryCrownPrototype.desir.toPoint,
+     AffectiveMatrix.PrimaryCrownPrototype.degout.toPoint,
+     AffectiveMatrix.PrimaryCrownPrototype.colere.toPoint,
+     AffectiveMatrix.PrimaryCrownPrototype.calme.toPoint] ∧
+    OperantFactorization.diagToContingency AffectiveMatrix.PrimaryCrownPrototype.desir.toPoint = some .rewPlus ∧
+    OperantFactorization.diagToContingency AffectiveMatrix.PrimaryCrownPrototype.degout.toPoint = some .punPlus ∧
+    OperantFactorization.diagToContingency AffectiveMatrix.PrimaryCrownPrototype.colere.toPoint = some .rewMinus ∧
+    OperantFactorization.diagToContingency AffectiveMatrix.PrimaryCrownPrototype.calme.toPoint = some .punMinus := by
+  decide
+
+private def isValidCoreB (pt : CoreAffect.CoreAffectPoint) : Bool :=
+  (pt.x == 0 && pt.y == 0) || (decide (pt.z ≥ 2) && decide (pt.displacementSum = CoreAffect.crownRadius pt.z))
+
+private theorem isValidCoreB_sound (pt : CoreAffect.CoreAffectPoint) (h : isValidCoreB pt = true) :
+    CoreAffect.isValidCoreAffect pt := by
+  simp only [isValidCoreB, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at h
+  rcases h with ⟨hx, hy⟩ | ⟨hz, hd⟩
+  · exact Or.inl ⟨hx, hy⟩
+  · exact Or.inr ⟨hz, hd⟩
+
+private theorem pairsCanon86_bridge_bool :
+    pairsCanon86.all (fun p =>
+      let a := antagonist p.x p.y
+      let ptL : CoreAffect.CoreAffectPoint := ⟨p.x.num, p.y.num, p.z⟩
+      let ptR : CoreAffect.CoreAffectPoint := ⟨a.1.num, a.2.num, p.z⟩
+      p.x.den == 1 && p.y.den == 1 &&
+      isValidCoreB ptL && isValidCoreB ptR &&
+      ptR == AffectiveMatrix.antagonistPoint ptL) = true := by
+  decide
+
+/-- **Pont intégral \`CANON86 ↔ CoreAffect & AffectiveMatrix\` :**
+    toutes les \`40\` paires entières de \`pairsCanon86\` ont dénominateur \`1\`, leurs \`80\` pôles
+    satisfont \`CoreAffect.isValidCoreAffect\`, et \`TaxonomyVoieB246.antagonist\` coïncide exactement
+    avec \`AffectiveMatrix.antagonistPoint\`. -/
+theorem pairsCanon86_bridge_core_affect (p : Pair) (hp : p ∈ pairsCanon86) :
+    let a := antagonist p.x p.y
+    let ptL : CoreAffect.CoreAffectPoint := ⟨p.x.num, p.y.num, p.z⟩
+    let ptR : CoreAffect.CoreAffectPoint := ⟨a.1.num, a.2.num, p.z⟩
+    p.x.den = 1 ∧ p.y.den = 1 ∧
+    CoreAffect.isValidCoreAffect ptL ∧
+    CoreAffect.isValidCoreAffect ptR ∧
+    ptR = AffectiveMatrix.antagonistPoint ptL := by
+  have h := (List.all_eq_true.mp pairsCanon86_bridge_bool) p hp
+  simp only [Bool.and_eq_true, beq_iff_eq] at h
+  rcases h with ⟨⟨⟨⟨hdx, hdy⟩, hL⟩, hR⟩, hEq⟩
+  exact ⟨hdx, hdy, isValidCoreB_sound _ hL, isValidCoreB_sound _ hR, hEq⟩
+
+/-- **Surface pleine Voie B (\`Arbitrage 2A\`) :** à l'échelle entière \`×8\`, les \`120\` paires
+    et leurs antagonistes satisfont \`|8x| + |8y| ≤ 8 * R(Z)\`. -/
+theorem pairsVoieB_scale8_valid_filled :
+    pairsVoieB.all (fun p =>
+      let a := antagonist p.x p.y
+      p.z ≥ 2 &&
+      p.x.scale8.natAbs + p.y.scale8.natAbs ≤ 8 * CoreAffect.crownRadius p.z &&
+      a.1.scale8.natAbs + a.2.scale8.natAbs ≤ 8 * CoreAffect.crownRadius p.z) = true := by
+  decide
+
+/-- Générateur de Coxeter \`D4\` : réflexion horizontale \`(x, y) ↦ (-x, y)\`. -/
+def d4ReflX (pt : Frac × Frac) : Frac × Frac := (pt.1.neg, pt.2)
+
+/-- Générateur de Coxeter \`D4\` : transposition diagonale \`(x, y) ↦ (y, x)\`. -/
+def d4Swap (pt : Frac × Frac) : Frac × Frac := (pt.2, pt.1)
+
+/-- Équivariance algébrique exacte de \`antagonist\` sous la réflexion \`(x, y) ↦ (-x, y)\`. -/
+theorem antagonist_equivariant_reflX (x y : Frac) :
+    antagonist x.neg y = d4ReflX (antagonist x y) := by
+  unfold antagonist d4ReflX Frac.neg Frac.isZero Frac.absEq
+  have hneg_zero : ((-x.num) == 0) = (x.num == 0) := by
+    by_cases hx : x.num = 0
+    · simp [hx]
+    · have hne : -x.num ≠ 0 := by omega
+      simp [beq_false_of_ne hx, beq_false_of_ne hne]
+  have hneg_abs : (-x.num).natAbs = x.num.natAbs := Int.natAbs_neg x.num
+  simp only [hneg_zero, hneg_abs]
+  split
+  · simp [Int.neg_neg]
+  · by_cases hx_pos : x.num > 0
+    · have hnx : ¬ (-x.num > 0) := by omega
+      simp only [hx_pos, hnx, ↓reduceIte]
+      ext <;> simp [Int.neg_mul]
+    · have hnx : -x.num > 0 := by
+        have hnot : ¬(x.num = 0) := by
+          intro hx
+          rename_i hcond
+          apply hcond
+          simp [hx]
+        omega
+      simp only [hx_pos, hnx, ↓reduceIte]
+      ext <;> simp [Int.neg_mul]
+
+/-- Équivariance algébrique exacte de \`antagonist\` sous la transposition \`(x, y) ↦ (y, x)\`. -/
+theorem antagonist_equivariant_swap (x y : Frac) :
+    antagonist y x = d4Swap (antagonist x y) := by
+  unfold antagonist d4Swap Frac.neg Frac.isZero Frac.absEq
+  have h_or : (y.num == 0 || x.num == 0 || y.num.natAbs * x.den == x.num.natAbs * y.den) =
+              (x.num == 0 || y.num == 0 || x.num.natAbs * y.den == y.num.natAbs * x.den) := by
+    rw [Bool.or_comm (y.num == 0) (x.num == 0)]
+    by_cases heq : x.num.natAbs * y.den = y.num.natAbs * x.den
+    · simp [heq]
+    · have heq' : y.num.natAbs * x.den ≠ x.num.natAbs * y.den := fun h => heq h.symm
+      simp [beq_false_of_ne heq, beq_false_of_ne heq']
+  rw [h_or]
+  split <;> rfl
+
+/-- **Équivariance \`D4\` globale de \`antagonist\`** (commutation avec les deux générateurs de Coxeter,
+    en contraste explicite avec la brisure de symétrie dynamique P2 Option 3b). -/
+theorem d4_equivariance_antagonist (x y : Frac) :
+    antagonist x.neg y = d4ReflX (antagonist x y) ∧
+    antagonist y x = d4Swap (antagonist x y) :=
+  ⟨antagonist_equivariant_reflX x y, antagonist_equivariant_swap x y⟩
 
 end Cartograffect.TaxonomyVoieB246
 `;

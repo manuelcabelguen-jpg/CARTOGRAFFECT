@@ -19,8 +19,8 @@
     "reference_prover": "Lean 4",
     "prover_version": "4.35.0",
     "normative_modules_count": 8,
-    "theorems_substantial": 148,
-    "exported_declarations": 169,
+    "theorems_substantial": 162,
+    "exported_declarations": 183,
     "auxiliary_lemmas": 21,
     "pillar_theorems_count": 8,
     "sorry_count": 0,
@@ -52,8 +52,8 @@
       "path": "Cartograffect/AllostaticKinetics.lean",
       "python_tests_path": "python/test_allostatic_kinetics.py",
       "option": "Option A2-beta",
-      "exported_declarations": 11,
-      "python_unit_tests_count": 6,
+      "exported_declarations": 15,
+      "python_unit_tests_count": 7,
       "sorry_count": 0,
       "native_decide_count": 0,
       "feedback_on_rho_kappa": false
@@ -63,7 +63,7 @@
       "source_js_path": "extensions/tableau1b/tableau1b_data.js",
       "generator_script": "scripts/export_taxonomy_voie_b_246.js",
       "tests_path": "tests/test_taxonomy_voie_b_246.py",
-      "exported_declarations": 14,
+      "exported_declarations": 26,
       "states_count": 246,
       "inclusion_chain": "11 subset 86 subset 246",
       "sorry_count": 0,
@@ -78,8 +78,8 @@
         "entrypoint": "Cartograffect.lean",
         "directory": "Cartograffect",
         "normative_modules_count": 8,
-        "theorems_substantial": 148,
-        "exported_declarations": 169,
+        "theorems_substantial": 162,
+        "exported_declarations": 183,
         "auxiliary_lemmas": 21,
         "pillar_theorems_count": 8
       }
@@ -141,7 +141,7 @@
     "python_isomorphic_engine": {
       "engine_path": "python/cartograffect_predictive_engine.py",
       "tests_path": "python/test_predictive_engine.py",
-      "unit_tests_count": 11
+      "unit_tests_count": 14
     }
   },
   "exploratory_annexes": {

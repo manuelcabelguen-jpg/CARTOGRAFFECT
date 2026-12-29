@@ -8,10 +8,10 @@ pour le compendium CARTOGRAFFECT (bibliothèque standard Python 3.10+ uniquement
 Sources de vérité :
   - `VERSION` (SemVer strict X.Y.Z)
   - `Cartograffect/Lexicon176.lean` (SHA-256 brut de l'annexe exploratoire)
-  - Compteurs normatifs v3.0.0 issus de `FORMAL_AUDIT_PACK.md` :
-      8 modules normatifs, 148 théorèmes substantiels (169 déclarations exportées,
+  - Compteurs normatifs v3.1.0 issus de `FORMAL_AUDIT_PACK.md` (`main` v3.0.1 figé à 148/169) :
+      8 modules normatifs, 162 théorèmes substantiels (183 déclarations exportées,
       21 auxiliaires, 8 piliers), extension PredictiveEngineCanonical (16 + 5 = 21),
-      11 tests unitaires Python.
+      14 tests unitaires Python (+ 7 tests cinétiques A2-β).
 
 Cibles synchronisées :
   - `CITATION.cff`
@@ -39,14 +39,14 @@ from typing import Callable
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+$")
 
 V3_NORMATIVE_MODULES = 8
-V3_THEOREMS_SUBSTANTIAL = 148
-V3_EXPORTED_DECLARATIONS = 169
+V3_THEOREMS_SUBSTANTIAL = 162
+V3_EXPORTED_DECLARATIONS = 183
 V3_AUXILIARY_LEMMAS = 21
 V3_PILLAR_THEOREMS = 8
 V3_CANONICAL_EXT_OWN = 16
 V3_CANONICAL_EXT_AUX = 5
 V3_CANONICAL_EXT_TOTAL = 21
-V3_PYTHON_UNIT_TESTS = 11
+V3_PYTHON_UNIT_TESTS = 14
 
 
 def _configure_stdio() -> None:

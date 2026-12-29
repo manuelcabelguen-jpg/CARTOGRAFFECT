@@ -94,19 +94,58 @@ def pointL1Dist (p q : CoreAffectPoint) : Nat :=
 def verticalJump (p q : CoreAffectPoint) : Nat :=
   ((q.z : Int) - (p.z : Int)).natAbs
 
-/-- Vitesse de transition pondérée sur la trajectoire dans `(X, Y, Z)`. -/
+/-- Échelle entière exacte de normalisation radiale (`lcm(1, 2, 4, 6, 8) = 24`,
+    zéro troncature sur toutes les strates normatives `Z = 0..5`, Arbitrage 2A). -/
+def radialNormScale : Nat := 24
+
+/-- Rayon effectif de normalisation `max(1, max(R(z_prev), R(z_curr)))`
+    (`1` sur `Z ≤ 1`, puis `2, 4, 6, 8` sur `Z = 2..5`). -/
+def effectiveCrownRadius (p q : CoreAffectPoint) : Nat :=
+  max 1 (max (crownRadius p.z) (crownRadius q.z))
+
+/-- Vitesse horizontale normalisée par `R(Z)` à l'échelle exacte `radialNormScale = 24` :
+    `floor(24 * d_1(p, q) / R_eff)`. -/
+def normalizedHorizontalStep (p q : CoreAffectPoint) : Nat :=
+  (radialNormScale * pointL1Dist p q) / effectiveCrownRadius p q
+
+/-- Vitesse de transition pondérée normalisée par `R(Z)` sur la trajectoire dans `(X, Y, Z)` (Arbitrage 2A). -/
 def transitionVelocity (k : AllostaticKineticsParams) (p q : CoreAffectPoint) : Nat :=
-  k.wXY * pointL1Dist p q + k.wZ * verticalJump p q
+  k.wXY * normalizedHorizontalStep p q + k.wZ * radialNormScale * verticalJump p q
 
 /-- Nombre de gradients en régime de Charge (`-`) dans le couplage courant (`0`, `1` ou `2`). -/
 def chargeCount (c : EngineCoupling) : Nat :=
   (if c.attente == .neg then 1 else 0) + (if c.controle == .neg then 1 else 0)
 
-/-- Mobilisation allostatique aiguë phasique `M_t` dérivée de la vitesse de transition,
-    de la charge courante et de la précision ascendante `piEps`. -/
+/-- Numérateur de l'engagement attentionnel radial `r₁ = (|X| + |Y|) / R(Z) ∈ [0, 1]` (Arbitrage 2A). -/
+def radialEngagementNum (p : CoreAffectPoint) : Nat :=
+  p.displacementSum
+
+/-- Dénominateur de l'engagement attentionnel radial `max(1, R(Z))` (Arbitrage 2A). -/
+def radialEngagementDen (p : CoreAffectPoint) : Nat :=
+  max 1 (crownRadius p.z)
+
+/-- Correspondance exacte entre la polarité d'un gradient et le signe d'une coordonnée. -/
+def polarityMatchesCoord (pol : Polarity) (v : Int) : Bool :=
+  match pol with
+  | .zero => v == 0
+  | .pos  => v > 0
+  | .neg  => v < 0
+
+/-- Cohérence géométrique exacte entre un couplage `(A, C)` et un point `(X, Y, Z)`
+    sur la surface pleine `isValidFilledCoreAffect` (Arbitrage 2A). -/
+def isCouplingPointCoherent (c : EngineCoupling) (p : CoreAffectPoint) : Prop :=
+  isValidFilledCoreAffect p ∧
+  if p.z ≤ 1 || c.isGlobalNeutrality then
+    p.isCentral
+  else
+    p.isCentral ∨
+    (polarityMatchesCoord c.attente p.x = true ∧ polarityMatchesCoord c.controle p.y = true)
+
+/-- Mobilisation allostatique aiguë phasique `M_t` normalisée par `R(Z)` (échelle `radialNormScale = 24`),
+    dérivée de la vitesse de transition, de la charge courante et de la précision ascendante `piEps`. -/
 def acuteMobilization (k : AllostaticKineticsParams) (pPrev pCurr : CoreAffectPoint)
     (cCurr : EngineCoupling) (piEps : Nat) : Nat :=
-  piEps * (transitionVelocity k pPrev pCurr + k.wCharge * chargeCount cCurr)
+  piEps * (transitionVelocity k pPrev pCurr + k.wCharge * radialNormScale * chargeCount cCurr)
 
 /-- Mobilisation aiguë plafonnée à `k.mMax` pour la mise à jour de la charge cumulée `L_t`. -/
 def cappedAcuteMobilization (k : AllostaticKineticsParams) (pPrev pCurr : CoreAffectPoint)
@@ -209,7 +248,8 @@ theorem kinetics_preserves_antagonist
 theorem acuteMobilization_zero_at_veille_rest
     (k : AllostaticKineticsParams) (piEps : Nat) :
     acuteMobilization k ⟨0, 0, 0⟩ ⟨0, 0, 0⟩ ⟨.zero, .zero⟩ piEps = 0 := by
-  unfold acuteMobilization transitionVelocity pointL1Dist verticalJump chargeCount
+  unfold acuteMobilization transitionVelocity normalizedHorizontalStep effectiveCrownRadius
+    pointL1Dist verticalJump chargeCount
   simp
 
 /-- [4/11] Monotonie de la mobilisation aiguë `M_t` vis-à-vis de la précision ascendante `piEps`. -/
@@ -220,23 +260,29 @@ theorem acuteMobilization_monotone_in_piEps
   unfold acuteMobilization
   exact Nat.mul_le_mul_right _ h
 
-/-- [5/11] Dissociation clinique exacte entre intensité aiguë `M_t` et charge allostatique cumulée `L_t` :
-    deux trajectoires aboutissant exactement au même état `(X, Y, Z) = (-1, -3, 3)` et au même
-    couplage `(A-, C-)` produisent :
-    - crise aiguë sur terrain reposé (`M = 120`, `L = 120`) ;
-    - épuisement chronique ralenti (`M = 2`, `L = 1602`). -/
+/-- [5] Dissociation clinique exacte entre intensité aiguë `M_t` et charge allostatique cumulée `L_t`
+    sur une transition **strictement conforme Option 2a** (`Z = 2 → Z = 3`, `ΔZ = +1`) et cohérente
+    géométriquement (`Dégoût (-1, -1, 2) → (-1, -3, 3)`, `piEps = 5` vs `piEps = 1`) :
+    - crise aiguë sur terrain reposé (`M = 540`, `L = 540`) ;
+    - épuisement chronique ralenti (`M = 48`, `L = 1648`). -/
 theorem acute_vs_cumulated_dissociation :
     let k : AllostaticKineticsParams := default
+    let startPt  : CoreAffectPoint := ⟨-1, -1, 2⟩
     let targetPt : CoreAffectPoint := ⟨-1, -3, 3⟩
     let targetC  : EngineCoupling  := ⟨.neg, .neg⟩
-    let mAcute := acuteMobilization k ⟨0, 0, 0⟩ targetPt targetC 10
-    let lAcute := nextAllostaticLoad k 0 ⟨0, 0, 0⟩ targetPt ⟨.zero, .zero⟩ targetC 10
+    let mAcute   := acuteMobilization k startPt targetPt targetC 5
+    let lAcute   := nextAllostaticLoad k 0 startPt targetPt targetC targetC 5
     let mExhaust := acuteMobilization k targetPt targetPt targetC 1
     let lExhaust := nextAllostaticLoad k 2000 targetPt targetPt targetC targetC 1
-    mAcute = 120 ∧ lAcute = 120 ∧
-    mExhaust = 2 ∧ lExhaust = 1602 ∧
+    isValidVerticalStep2a startPt.z targetPt.z ∧
+    isCouplingPointCoherent targetC startPt ∧
+    isCouplingPointCoherent targetC targetPt ∧
+    mAcute = 540 ∧ lAcute = 540 ∧
+    mExhaust = 48 ∧ lExhaust = 1648 ∧
     mAcute > mExhaust ∧ lAcute < lExhaust := by
-  decide
+  refine ⟨Or.inr (Or.inl rfl), ?_, ?_, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  · exact ⟨Or.inr ⟨by decide, by decide⟩, Or.inr ⟨rfl, rfl⟩⟩
+  · exact ⟨Or.inr ⟨by decide, by decide⟩, Or.inr ⟨rfl, rfl⟩⟩
 
 /-- [6/11] Invariance de la borne supérieure exacte `L_max = floor(S * M_max / (S - λ_L))`
     pour la charge allostatique cumulée `L_t` (analogue exact de `charge_accumulator_bounded`). -/
@@ -281,7 +327,8 @@ theorem allostaticLoad_bounded
 private theorem veilleRecoveryStep_eq (k : AllostaticKineticsParams) (load : Nat) :
     veilleRecoveryStep k load = (k.lambdaL * load) / (2 * k.halfScale) - k.etaRec := by
   unfold veilleRecoveryStep nextAllostaticLoad cappedAcuteMobilization acuteMobilization
-    transitionVelocity pointL1Dist verticalJump chargeCount recoveryBonus isVeillePoint
+    transitionVelocity normalizedHorizontalStep effectiveCrownRadius
+    pointL1Dist verticalJump chargeCount recoveryBonus isVeillePoint
   simp
 
 /-- [7/11] Décroissance stricte de la charge cumulée `L_t` lors de chaque pas de récupération à `Veille`. -/
@@ -344,40 +391,119 @@ theorem veille_recovery_monotone
   rw [veilleRecoveryStep_eq, veilleRecoveryStep_eq]
   exact Nat.sub_le_sub_right (Nat.div_le_div_right (Nat.mul_le_mul_left k.lambdaL hle)) k.etaRec
 
-/-- [11/11] Avantage strict de la résolution active (`Charge → Décharge`) sur l'extinction passive
-    (`Charge → Neutre` hors `Veille`) pour réduire la charge allostatique cumulée `L_{t+1}`. -/
+/-- Avantage strict de la résolution active (`Charge → Décharge`) sur l'extinction passive
+    (`Charge → Neutre` hors `Veille`) pour réduire la charge allostatique cumulée `L_{t+1}`,
+    évalué sur **deux extrémités distinctes et géométriquement cohérentes `pAct` et `pPass`**
+    respectant `isValidVerticalStep2a` et `isCouplingPointCoherent`. -/
 theorem active_resolution_beats_passive_on_load
     (k : AllostaticKineticsParams) (load : Nat)
-    (pPrev pCurr : CoreAffectPoint) (cPrev cAct cPass : EngineCoupling) (piEps : Nat)
-    (h_not_veille : isVeillePoint pCurr = false)
+    (pPrev pAct pPass : CoreAffectPoint) (cPrev cAct cPass : EngineCoupling) (piEps : Nat)
+    (_h_coh_prev : isCouplingPointCoherent cPrev pPrev)
+    (_h_coh_act  : isCouplingPointCoherent cAct pAct)
+    (_h_coh_pass : isCouplingPointCoherent cPass pPass)
+    (_h_2a_act   : isValidVerticalStep2a pPrev.z pAct.z)
+    (_h_2a_pass  : isValidVerticalStep2a pPrev.z pPass.z)
+    (h_act_not_veille  : isVeillePoint pAct = false)
+    (h_pass_not_veille : isVeillePoint pPass = false)
     (h_act  : activeResolutionCount cPrev cAct > 0)
     (h_pass : activeResolutionCount cPrev cPass = 0)
-    (h_chg  : chargeCount cAct ≤ chargeCount cPass)
+    (h_cap_le :
+      cappedAcuteMobilization k pPrev pAct cAct piEps ≤
+      cappedAcuteMobilization k pPrev pPass cPass piEps)
     (h_pos  : (k.lambdaL * load) / (2 * k.halfScale)
-              + cappedAcuteMobilization k pPrev pCurr cAct piEps > 0) :
-    nextAllostaticLoad k load pPrev pCurr cPrev cAct piEps <
-    nextAllostaticLoad k load pPrev pCurr cPrev cPass piEps := by
-  have h_bon_act : recoveryBonus k pCurr cPrev cAct = k.etaRec := by
+              + cappedAcuteMobilization k pPrev pAct cAct piEps > 0) :
+    nextAllostaticLoad k load pPrev pAct cPrev cAct piEps <
+    nextAllostaticLoad k load pPrev pPass cPrev cPass piEps := by
+  have h_bon_act : recoveryBonus k pAct cPrev cAct = k.etaRec := by
     unfold recoveryBonus
-    rw [h_not_veille]
+    rw [h_act_not_veille]
     simp [h_act]
-  have h_bon_pass : recoveryBonus k pCurr cPrev cPass = 0 := by
+  have h_bon_pass : recoveryBonus k pPass cPrev cPass = 0 := by
     unfold recoveryBonus
-    rw [h_not_veille]
+    rw [h_pass_not_veille]
     simp [h_pass]
-  have h_cap_le :
-      cappedAcuteMobilization k pPrev pCurr cAct piEps ≤
-      cappedAcuteMobilization k pPrev pCurr cPass piEps := by
-    unfold cappedAcuteMobilization acuteMobilization
-    have h_inner :
-        piEps * (transitionVelocity k pPrev pCurr + k.wCharge * chargeCount cAct) ≤
-        piEps * (transitionVelocity k pPrev pCurr + k.wCharge * chargeCount cPass) :=
-      Nat.mul_le_mul_left piEps (Nat.add_le_add_left (Nat.mul_le_mul_left k.wCharge h_chg) _)
-    exact Nat.le_min.mpr ⟨Nat.le_trans (Nat.min_le_left _ _) h_inner, Nat.min_le_right _ _⟩
   have h_eta := k.h_eta_pos
   unfold nextAllostaticLoad
   rw [h_bon_act, h_bon_pass, Nat.sub_zero]
   omega
+
+/-- Témoin canonique fermé d'`active_resolution_beats_passive_on_load` (Arbitrage 2A & Option 2a) :
+    depuis `Colère (-1, 1, 2)` (`cPrev = (-, +)`), la résolution active vers `Désir (1, 1, 2)` (`(+, +)`)
+    réduit strictement davantage la charge cumulée que l'extinction passive vers `Joie (0, 2, 2)` (`(0, +)`),
+    les deux cibles étant à même distance `d₁ = 2`, même `ΔZ = 0`, et géométriquement cohérentes. -/
+theorem active_resolution_beats_passive_canonical_witness :
+    let k : AllostaticKineticsParams := default
+    let pPrev : CoreAffectPoint := ⟨-1, 1, 2⟩
+    let pAct  : CoreAffectPoint := ⟨1, 1, 2⟩
+    let pPass : CoreAffectPoint := ⟨0, 2, 2⟩
+    let cPrev : EngineCoupling  := ⟨.neg, .pos⟩
+    let cAct  : EngineCoupling  := ⟨.pos, .pos⟩
+    let cPass : EngineCoupling  := ⟨.zero, .pos⟩
+    isCouplingPointCoherent cPrev pPrev ∧
+    isCouplingPointCoherent cAct pAct ∧
+    isCouplingPointCoherent cPass pPass ∧
+    isValidVerticalStep2a pPrev.z pAct.z ∧
+    isValidVerticalStep2a pPrev.z pPass.z ∧
+    pointL1Dist pPrev pAct = pointL1Dist pPrev pPass ∧
+    nextAllostaticLoad k 1000 pPrev pAct cPrev cAct 2 <
+      nextAllostaticLoad k 1000 pPrev pPass cPrev cPass 2 ∧
+    nextAllostaticLoad k 1000 pPrev pPass cPrev cPass 2 -
+      nextAllostaticLoad k 1000 pPrev pAct cPrev cAct 2 = k.etaRec := by
+  refine ⟨?_, ?_, ?_, Or.inl rfl, Or.inl rfl, by decide, by decide, by decide⟩
+  · exact ⟨Or.inr ⟨by decide, by decide⟩, Or.inr ⟨rfl, rfl⟩⟩
+  · exact ⟨Or.inr ⟨by decide, by decide⟩, Or.inr ⟨rfl, rfl⟩⟩
+  · exact ⟨Or.inr ⟨by decide, by decide⟩, Or.inr ⟨rfl, rfl⟩⟩
+
+/-- Invariance exacte par homothétie entre strates (Arbitrage 2A) :
+    un quart de couronne sur `Z = 2` (`d₁ = 2, R = 2`) et le quart homothétique sur `Z = 5` (`d₁ = 8, R = 8`)
+    produisent rigoureusement la même vitesse horizontale normalisée (`24`) et la même mobilisation aiguë. -/
+theorem acuteMobilization_homothety_invariant (k : AllostaticKineticsParams)
+    (c : EngineCoupling) (piEps : Nat) :
+    normalizedHorizontalStep ⟨-2, 0, 2⟩ ⟨-1, 1, 2⟩ = 24 ∧
+    normalizedHorizontalStep ⟨-8, 0, 5⟩ ⟨-4, 4, 5⟩ = 24 ∧
+    acuteMobilization k ⟨-2, 0, 2⟩ ⟨-1, 1, 2⟩ c piEps =
+      acuteMobilization k ⟨-8, 0, 5⟩ ⟨-4, 4, 5⟩ c piEps := by
+  have h1 : normalizedHorizontalStep ⟨-2, 0, 2⟩ ⟨-1, 1, 2⟩ = 24 := by decide
+  have h2 : normalizedHorizontalStep ⟨-8, 0, 5⟩ ⟨-4, 4, 5⟩ = 24 := by decide
+  have hv1 : verticalJump ⟨-2, 0, 2⟩ ⟨-1, 1, 2⟩ = 0 := by decide
+  have hv2 : verticalJump ⟨-8, 0, 5⟩ ⟨-4, 4, 5⟩ = 0 := by decide
+  refine ⟨h1, h2, ?_⟩
+  unfold acuteMobilization transitionVelocity
+  rw [h1, h2, hv1, hv2]
+
+/-- Découplage formel entre l'engagement attentionnel radial `r₁ = (|X| + |Y|) / R(Z)` (surface pleine)
+    et la mobilisation allostatique transversale `(M_t, L_t)` (Arbitrage 2A) :
+    (a) un même point intérieur `(-1, -1, 3)` (`r₁ = 1/2`) admet des `(M_t, L_t)` strictement distincts ;
+    (b) `Calme (+1, -1, 2)` au périmètre (`r₁ = 1`) maintenu stationnaire a `M = 240` (seule la charge
+        pragmatique résiduelle `-Y` contribue), strictement inférieur au point intérieur en transition
+        `(-1, -1, 2) → (-1, -1, 3)` (`r₁ = 1/2`, `M = 480`). -/
+theorem radial_engagement_decoupled_from_mobilization :
+    let k : AllostaticKineticsParams := default
+    let pInt   : CoreAffectPoint := ⟨-1, -1, 3⟩
+    let pCalme : CoreAffectPoint := ⟨1, -1, 2⟩
+    isValidFilledCoreAffect pInt ∧
+    radialEngagementNum pInt = 2 ∧ radialEngagementDen pInt = 4 ∧
+    acuteMobilization k ⟨-1, -1, 2⟩ pInt ⟨.neg, .neg⟩ 5 >
+      acuteMobilization k pInt pInt ⟨.neg, .neg⟩ 1 ∧
+    nextAllostaticLoad k 0 ⟨-1, -1, 2⟩ pInt ⟨.neg, .neg⟩ ⟨.neg, .neg⟩ 5 <
+      nextAllostaticLoad k 2000 pInt pInt ⟨.neg, .neg⟩ ⟨.neg, .neg⟩ 1 ∧
+    isValidCoreAffect pCalme ∧
+    radialEngagementNum pCalme = 2 ∧ radialEngagementDen pCalme = 2 ∧
+    acuteMobilization k pCalme pCalme ⟨.pos, .neg⟩ 10 = 240 ∧
+    acuteMobilization k ⟨-1, -1, 2⟩ pInt ⟨.neg, .neg⟩ 5 >
+      acuteMobilization k pCalme pCalme ⟨.pos, .neg⟩ 10 := by
+  refine ⟨Or.inr ⟨by decide, by decide⟩, by decide, by decide, by decide, by decide,
+    Or.inr ⟨by decide, by decide⟩, by decide, by decide, by decide, by decide⟩
+
+/-- Conformité verticale stricte Option 2a de `stepKinetics` lorsque l'état courant est synchronisé
+    avec `projectToCoreAffect sCurr`. -/
+theorem stepKinetics_obeys_vertical_step_2a
+    (k : AllostaticKineticsParams) (st : AllostaticKineticState)
+    (sCurr : PredictiveEngineState) (piEps : Nat)
+    (h_sync : st.point = projectToCoreAffect sCurr) :
+    isValidVerticalStep2a st.point.z (stepKinetics k st (engineStep sCurr) piEps).point.z := by
+  rw [h_sync]
+  exact engineStep_obeys_vertical_step_2a sCurr
 
 end AllostaticKinetics
 

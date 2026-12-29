@@ -54,13 +54,8 @@ def couplingToZ2Contingency (c : EngineCoupling) : Option RollsContingency :=
   | .pos, .neg => some .punMinus
   | _,    _    => none
 
-/-- Prédicat exact de la loi verticale pas-à-pas de l'Option 2a (`ΔZ ∈ {-1, 0, +1}` sans `2 → 1`,
-    plus l'unique court-circuit descendant `2 → 0`). -/
-def isValidVerticalStep2a (zSrc zDst : Nat) : Prop :=
-  zDst = zSrc ∨
-  zDst = zSrc + 1 ∨
-  (zSrc ≥ 3 ∧ zDst + 1 = zSrc) ∨
-  ((zSrc = 1 ∨ zSrc = 2) ∧ zDst = 0)
+-- `isValidVerticalStep2a` est défini canoniquement dans `CoreAffect` (Option 2a)
+-- et directement accessible via `open CoreAffect`.
 
 /-- Évaluation complète reliant la loi unifiée `(R_t, Z_t, π_A, π_C)` et l'amplitude de mobilisation `a` à `TaxonomicState`. -/
 def evaluateUnifiedTaxonomy (p : UnifiedDynamicsParams) (c : EngineCoupling)

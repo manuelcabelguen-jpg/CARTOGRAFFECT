@@ -56,7 +56,7 @@ alias compté en double (`lateral_reachable` et `all176Entries_reachable_by_engi
 #print axioms engineStep_remanence
 #print axioms engineStep_phase_progression
 
--- 2. Module `Cartograffect.CoreAffect` (37 théorèmes exportés)
+-- 2. Module `Cartograffect.CoreAffect` (40 théorèmes exportés)
 #print axioms crownRadius_eq_formula
 #print axioms natAbs_neg_ofNat
 #print axioms natAbs_pos_ofNat
@@ -94,6 +94,9 @@ alias compté en double (`lateral_reachable` et `all176Entries_reachable_by_engi
 #print axioms dissipation_reaches_veille
 #print axioms remanence_preserves_state
 #print axioms cooperative_step_leaves_crown
+#print axioms isValidFilledCoreAffectB_iff
+#print axioms isValidCoreAffect_implies_filled
+#print axioms engineStep_obeys_vertical_step_2a
 
 -- 3. Module `Cartograffect.AffectiveMatrix` (22 théorèmes exportés)
 #print axioms HedonicPolarity.invert_involutive
@@ -152,7 +155,7 @@ alias compté en double (`lateral_reachable` et `all176Entries_reachable_by_engi
 #print axioms classifyTaxonomicGroup_maximizes_membership
 #print axioms lateral_has_overlapping_attractors
 
--- 6. Module `Cartograffect.PredictiveCircuit` (53 théorèmes exportés)
+-- 6. Module `Cartograffect.PredictiveCircuit` (64 théorèmes exportés)
 #print axioms allCircuitOperations_card
 #print axioms mem_allCircuitOperations
 #print axioms circuit_covers_interfaces_both_sides
@@ -206,6 +209,17 @@ alias compté en double (`lateral_reachable` et `all176Entries_reachable_by_engi
 #print axioms projectUnifiedState_valid
 #print axioms projectUnifiedState_crown_budget
 #print axioms projectUnifiedState_reaches_lateral_agentic_confront
+#print axioms circuitWeight_p2_peur_proximal_gt_distal
+#print axioms circuitWeight_p2_tristesse_proximal_gt_distal
+#print axioms circuitWeight_p2_discharge_axials_bound
+#print axioms circuitRowSumAsync_const
+#print axioms circuitWeightAsync_p2_unconditional_charge
+#print axioms circuitWeightAsync_option3b_asymmetry
+#print axioms circuitWeight3_pos
+#print axioms circuitWeightAsync4_pos
+#print axioms perseveration_traps_nonzero_when_delta_zero
+#print axioms all_reach_veille_two_steps_with_passive_extinction
+#print axioms circularCycle_obeys_vertical_step_2a
 
 -- 7. Module `Cartograffect.OperantFactorization` (8 théorèmes exportés)
 #print axioms manhattanDistXY_origin
@@ -229,7 +243,7 @@ alias compté en double (`lateral_reachable` et `all176Entries_reachable_by_engi
 ## PHASE 1B : Extensions canoniques & taxonomiques vérifiées (hors 8 modules normatifs cœur v3.0)
 -/
 
--- E1. Extension canonique `Cartograffect.AllostaticKinetics` (Option A2-β, v3.1.0 — 11 théorèmes exportés)
+-- E1. Extension canonique `Cartograffect.AllostaticKinetics` (Option A2-β, v3.1.0 — 15 théorèmes exportés)
 #print axioms AllostaticKinetics.kinetics_preserves_core_projection
 #print axioms AllostaticKinetics.kinetics_preserves_antagonist
 #print axioms AllostaticKinetics.acuteMobilization_zero_at_veille_rest
@@ -241,8 +255,12 @@ alias compté en double (`lateral_reachable` et `all176Entries_reachable_by_engi
 #print axioms AllostaticKinetics.veille_recovery_reaches_zero
 #print axioms AllostaticKinetics.veille_recovery_monotone
 #print axioms AllostaticKinetics.active_resolution_beats_passive_on_load
+#print axioms AllostaticKinetics.active_resolution_beats_passive_canonical_witness
+#print axioms AllostaticKinetics.acuteMobilization_homothety_invariant
+#print axioms AllostaticKinetics.radial_engagement_decoupled_from_mobilization
+#print axioms AllostaticKinetics.stepKinetics_obeys_vertical_step_2a
 
--- E2. Extension taxonomique `Cartograffect.TaxonomyVoieB246` (S4-b2, 11 ⊂ 86 ⊂ 246 — 14 théorèmes exportés)
+-- E2. Extension taxonomique `Cartograffect.TaxonomyVoieB246` (S4-b2, 11 ⊂ 86 ⊂ 246 — 26 théorèmes exportés)
 #print axioms TaxonomyVoieB246.centres_card
 #print axioms TaxonomyVoieB246.pairsVoieB_card
 #print axioms TaxonomyVoieB246.canon11_card
@@ -257,6 +275,18 @@ alias compté en double (`lateral_reachable` et `all176Entries_reachable_by_engi
 #print axioms TaxonomyVoieB246.d4_generators_closed_voieB
 #print axioms TaxonomyVoieB246.labels_voieB_card
 #print axioms TaxonomyVoieB246.labels_voieB_unique
+#print axioms TaxonomyVoieB246.coords8_nodup_z2
+#print axioms TaxonomyVoieB246.coords8_nodup_z3
+#print axioms TaxonomyVoieB246.coords8_nodup_z4
+#print axioms TaxonomyVoieB246.coords8_nodup_z5
+#print axioms TaxonomyVoieB246.coords8_nodup_voieB
+#print axioms TaxonomyVoieB246.centresZ012_bridge_core
+#print axioms TaxonomyVoieB246.pairsZ2_bridge_prototypes
+#print axioms TaxonomyVoieB246.pairsCanon86_bridge_core_affect
+#print axioms TaxonomyVoieB246.pairsVoieB_scale8_valid_filled
+#print axioms TaxonomyVoieB246.antagonist_equivariant_reflX
+#print axioms TaxonomyVoieB246.antagonist_equivariant_swap
+#print axioms TaxonomyVoieB246.d4_equivariance_antagonist
 
 /-!
 ## PHASE 2 : Tests d'Inhabitation et Évaluation Concrète (#eval) — Alignement v3.0
@@ -405,9 +435,9 @@ def invertedPhenomenologicalMapping : PhenomenologicalMapping := {
        nextStratumR5 (default : UnifiedDynamicsParams) 3 100)
 #eval (projectUnifiedState (default : UnifiedDynamicsParams) ⟨.neg, .pos⟩ 3 10 90 true).point
 
--- 12. Option A2-β (`AllostaticKinetics`, v3.1.0) : crise aiguë vs épuisement & récupération vers Veille
-#eval (AllostaticKinetics.acuteMobilization default ⟨0, 0, 0⟩ ⟨-1, -3, 3⟩ ⟨.neg, .neg⟩ 10,
-       AllostaticKinetics.nextAllostaticLoad default 0 ⟨0, 0, 0⟩ ⟨-1, -3, 3⟩ ⟨.zero, .zero⟩ ⟨.neg, .neg⟩ 10)
+-- 12. Option A2-β (`AllostaticKinetics`, v3.1.0) : crise aiguë (Option 2a : Z=2 → Z=3) vs épuisement & récupération vers Veille
+#eval (AllostaticKinetics.acuteMobilization default ⟨-1, -1, 2⟩ ⟨-1, -3, 3⟩ ⟨.neg, .neg⟩ 5,
+       AllostaticKinetics.nextAllostaticLoad default 0 ⟨-1, -1, 2⟩ ⟨-1, -3, 3⟩ ⟨.zero, .zero⟩ ⟨.neg, .neg⟩ 5)
 #eval (AllostaticKinetics.acuteMobilization default ⟨-1, -3, 3⟩ ⟨-1, -3, 3⟩ ⟨.neg, .neg⟩ 1,
        AllostaticKinetics.nextAllostaticLoad default 2000 ⟨-1, -3, 3⟩ ⟨-1, -3, 3⟩ ⟨.neg, .neg⟩ ⟨.neg, .neg⟩ 1)
 #eval (AllostaticKinetics.veilleRecoveryStep default 120,

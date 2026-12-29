@@ -167,16 +167,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Expectation +",
             "z2": {"fr": "Courage", "en": "Courage", "a": 0.72, "rolls": None, "p2_unstable": False},
             "z3": {
-                "hi": {"fr": "Audace", "en": "Boldness", "a": 0.92},
-                "lo": {"fr": "Curiosité", "en": "Curiosity", "a": 0.40},
+                "hi": {"fr": "Curiosité", "en": "Curiosity", "a": 0.92},
+                "lo": {"fr": "Audace", "en": "Boldness", "a": 0.50},
             },
             "z4": {
-                "hi": {"fr": "Détermination", "en": "Determination", "a": 0.92},
-                "lo": {"fr": "Confiance", "en": "Trust / Confidence", "a": 0.40},
+                "hi": {"fr": "Assurance", "en": "Assurance", "a": 0.92},
+                "lo": {"fr": "Croyance", "en": "Belief", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Conviction", "en": "Conviction", "a": 0.92},
-                "lo": {"fr": "Lucidité", "en": "Lucidity", "a": 0.40},
+                "hi": {"fr": "Confiance", "en": "Trust / Confidence", "a": 0.92},
+                "lo": {"fr": "Foi", "en": "Faith", "a": 0.50},
             },
         },
         "pole_b": {
@@ -191,16 +191,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Expectation −",
             "z2": {"fr": "Peur", "en": "Fear", "a": 0.86, "rolls": None, "p2_unstable": True},
             "z3": {
-                "hi": {"fr": "Frayeur", "en": "Fright", "a": 0.92},
-                "lo": {"fr": "Inquiétude", "en": "Worry", "a": 0.40},
+                "hi": {"fr": "Crainte", "en": "Fear / Dread", "a": 0.92},
+                "lo": {"fr": "Appréhension", "en": "Apprehension", "a": 0.50},
             },
             "z4": {
-                "hi": {"fr": "Effroi", "en": "Dread", "a": 0.92},
-                "lo": {"fr": "Méfiance", "en": "Distrust", "a": 0.40},
+                "hi": {"fr": "Doute", "en": "Doubt", "a": 0.92},
+                "lo": {"fr": "Incertitude", "en": "Uncertainty", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Épouvante", "en": "Horror / Terror-dread", "a": 0.92},
-                "lo": {"fr": "Insécurité", "en": "Insecurity", "a": 0.40},
+                "hi": {"fr": "Méfiance", "en": "Distrust", "a": 0.92},
+                "lo": {"fr": "Suspicion", "en": "Suspicion", "a": 0.50},
             },
         },
     },
@@ -226,16 +226,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Control +",
             "z2": {"fr": "Joie", "en": "Joy", "a": 0.78, "rolls": None, "p2_unstable": False},
             "z3": {
-                "hi": {"fr": "Allégresse", "en": "Elation", "a": 0.92},
-                "lo": {"fr": "Contentement", "en": "Contentment", "a": 0.40},
+                "hi": {"fr": "Enthousiasme", "en": "Enthusiasm", "a": 0.92},
+                "lo": {"fr": "Plaisir", "en": "Pleasure", "a": 0.50},
             },
             "z4": {
-                "hi": {"fr": "Euphorie", "en": "Euphoria", "a": 0.92},
-                "lo": {"fr": "Bien-être", "en": "Well-being", "a": 0.40},
+                "hi": {"fr": "Exaltation", "en": "Exaltation", "a": 0.92},
+                "lo": {"fr": "Félicité", "en": "Bliss", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Jubilation", "en": "Jubilation", "a": 0.92},
-                "lo": {"fr": "Épanouissement", "en": "Flourishing", "a": 0.40},
+                "hi": {"fr": "Puissance", "en": "Potency / Power", "a": 0.92},
+                "lo": {"fr": "Exubérance", "en": "Exuberance", "a": 0.50},
             },
         },
         "pole_b": {
@@ -250,16 +250,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Control −",
             "z2": {"fr": "Tristesse", "en": "Sadness", "a": 0.56, "rolls": None, "p2_unstable": True},
             "z3": {
-                "hi": {"fr": "Chagrin", "en": "Grief / Sorrow", "a": 0.92},
-                "lo": {"fr": "Mélancolie", "en": "Melancholy", "a": 0.40},
+                "hi": {"fr": "Ennui", "en": "Boredom", "a": 0.92},
+                "lo": {"fr": "Déplaisir", "en": "Displeasure", "a": 0.50},
             },
             "z4": {
-                "hi": {"fr": "Affliction", "en": "Affliction", "a": 0.92},
-                "lo": {"fr": "Lassitude", "en": "Weariness", "a": 0.40},
+                "hi": {"fr": "Langueur", "en": "Languor", "a": 0.92},
+                "lo": {"fr": "Affliction", "en": "Affliction", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Désolation", "en": "Desolation", "a": 0.92},
-                "lo": {"fr": "Abattement", "en": "Dejection", "a": 0.40},
+                "hi": {"fr": "Impuissance", "en": "Helplessness", "a": 0.92},
+                "lo": {"fr": "Mélancolie", "en": "Melancholy", "a": 0.50},
             },
         },
     },
@@ -285,16 +285,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Synergy +",
             "z2": {"fr": "Désir", "en": "Desire", "a": 0.82, "rolls": "Rew+", "p2_unstable": False},
             "z3": {
-                "hi": {"fr": "Enthousiasme", "en": "Enthusiasm", "a": 0.92},
-                "lo": {"fr": "Attrait", "en": "Attraction", "a": 0.40},
+                "hi": {"fr": "Attrait", "en": "Attraction", "a": 0.92},
+                "lo": {"fr": "Ardeur", "en": "Ardor", "a": 0.50},
             },
             "z4": {
-                "hi": {"fr": "Passion", "en": "Passion", "a": 0.92},
-                "lo": {"fr": "Affection", "en": "Affection", "a": 0.40},
+                "hi": {"fr": "Estime", "en": "Esteem", "a": 0.92},
+                "lo": {"fr": "Passion", "en": "Passion", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Amour", "en": "Love", "a": 0.92},
-                "lo": {"fr": "Attachement", "en": "Attachment", "a": 0.40},
+                "hi": {"fr": "Intérêt", "en": "Interest", "a": 0.92},
+                "lo": {"fr": "Appétence", "en": "Appetence", "a": 0.50},
             },
         },
         "pole_b": {
@@ -309,16 +309,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Synergy −",
             "z2": {"fr": "Dégoût", "en": "Disgust", "a": 0.76, "rolls": "Pun+", "p2_unstable": False},
             "z3": {
-                "hi": {"fr": "Révulsion", "en": "Revulsion", "a": 0.92},
-                "lo": {"fr": "Malaise", "en": "Unease", "a": 0.40},
+                "hi": {"fr": "Répulsion", "en": "Repulsion", "a": 0.92},
+                "lo": {"fr": "Écœurement", "en": "Loathing", "a": 0.50},
             },
             "z4": {
                 "hi": {"fr": "Aversion", "en": "Aversion", "a": 0.92},
-                "lo": {"fr": "Écœurement", "en": "Loathing", "a": 0.40},
+                "lo": {"fr": "Répugnance", "en": "Repugnance", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Répulsion", "en": "Repulsion", "a": 0.92},
-                "lo": {"fr": "Rejet durable", "en": "Enduring rejection", "a": 0.40},
+                "hi": {"fr": "Désintérêt", "en": "Disinterest", "a": 0.92},
+                "lo": {"fr": "Désabusement", "en": "Disillusionment", "a": 0.50},
             },
         },
     },
@@ -345,15 +345,15 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "z2": {"fr": "Colère", "en": "Anger", "a": 0.90, "rolls": "Rew−", "p2_unstable": False},
             "z3": {
                 "hi": {"fr": "Exaspération", "en": "Exasperation", "a": 0.92},
-                "lo": {"fr": "Agacement", "en": "Annoyance", "a": 0.40},
+                "lo": {"fr": "Crispation", "en": "Crispation / Tension", "a": 0.50},
             },
             "z4": {
-                "hi": {"fr": "Rage", "en": "Rage", "a": 0.92},
-                "lo": {"fr": "Contrariété", "en": "Vexation", "a": 0.40},
+                "hi": {"fr": "Frustration", "en": "Frustration", "a": 0.92},
+                "lo": {"fr": "Vexation", "en": "Vexation", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Haine", "en": "Hatred", "a": 0.92},
-                "lo": {"fr": "Rancœur", "en": "Rancor", "a": 0.40},
+                "hi": {"fr": "Insatisfaction", "en": "Dissatisfaction", "a": 0.92},
+                "lo": {"fr": "Mécontentement", "en": "Discontent", "a": 0.50},
             },
         },
         "pole_b": {
@@ -366,18 +366,18 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "quadrant": "Q4",
             "group_fr": "Accommodation",
             "group_en": "Accommodation",
-            "z2": {"fr": "Calme", "en": "Calm", "a": 0.35, "rolls": "Pun−", "p2_unstable": False},
+            "z2": {"fr": "Calme", "en": "Calm", "a": 1.0, "rolls": "Pun−", "p2_unstable": False},
             "z3": {
-                "hi": {"fr": "Délivrance", "en": "Deliverance", "a": 0.92},
-                "lo": {"fr": "Apaisement", "en": "Soothing", "a": 0.40},
+                "hi": {"fr": "Détente", "en": "Relaxation", "a": 0.92},
+                "lo": {"fr": "Relaxation", "en": "Release", "a": 0.50},
             },
             "z4": {
-                "hi": {"fr": "Soulagement", "en": "Relief", "a": 0.92},
-                "lo": {"fr": "Quiétude", "en": "Quietude", "a": 0.40},
+                "hi": {"fr": "Acceptation", "en": "Acceptance", "a": 0.92},
+                "lo": {"fr": "Légèreté", "en": "Lightness", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Sagesse apaisée", "en": "Appeased wisdom", "a": 0.92},
-                "lo": {"fr": "Paix intérieure", "en": "Inner peace", "a": 0.40},
+                "hi": {"fr": "Satisfaction", "en": "Satisfaction", "a": 0.92},
+                "lo": {"fr": "Contentement", "en": "Contentment", "a": 0.50},
             },
         },
     },
@@ -403,16 +403,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Expectation + (lat.)",
             "z2": None,
             "z3": {
-                "hi": {"fr": "Élan", "en": "Drive / Surge", "a": 0.92},
-                "lo": {"fr": "Satisfaction", "en": "Satisfaction", "a": 0.40},
+                "hi": {"fr": "Gaieté", "en": "Cheerfulness", "a": 0.92},
+                "lo": {"fr": "Liesse", "en": "Jubilation / Glee", "a": 0.50},
             },
             "z4": {
                 "hi": {"fr": "Fierté", "en": "Pride", "a": 0.90},
-                "lo": {"fr": "Estime", "en": "Self-esteem", "a": 0.40},
+                "lo": {"fr": "Épanouissement", "en": "Flourishing", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Optimisme actif", "en": "Active optimism", "a": 0.92},
-                "lo": {"fr": "Espoir", "en": "Hope", "a": 0.40},
+                "hi": {"fr": "Espoir", "en": "Hope", "a": 0.92},
+                "lo": {"fr": "Optimisme", "en": "Optimism", "a": 0.50},
             },
         },
         "pole_b": {
@@ -427,16 +427,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Control − (lat.)",
             "z2": None,
             "z3": {
-                "hi": {"fr": "Déception vive", "en": "Sharp disappointment", "a": 0.92},
-                "lo": {"fr": "Découragement", "en": "Discouragement", "a": 0.40},
+                "hi": {"fr": "Chagrin", "en": "Grief / Sorrow", "a": 0.92},
+                "lo": {"fr": "Détresse", "en": "Distress", "a": 0.50},
             },
             "z4": {
                 "hi": {"fr": "Honte", "en": "Shame", "a": 0.90},
-                "lo": {"fr": "Résignation", "en": "Resignation", "a": 0.40},
+                "lo": {"fr": "Vide", "en": "Emptiness", "a": 0.50},
             },
             "z5": {
                 "hi": {"fr": "Désespoir", "en": "Despair", "a": 0.92},
-                "lo": {"fr": "Apathie", "en": "Apathy", "a": 0.40},
+                "lo": {"fr": "Pessimisme", "en": "Pessimism", "a": 0.50},
             },
         },
     },
@@ -462,16 +462,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Control + (lat.)",
             "z2": None,
             "z3": {
-                "hi": {"fr": "Assurance", "en": "Assurance", "a": 0.92},
-                "lo": {"fr": "Plaisir paisible", "en": "Peaceful pleasure", "a": 0.40},
+                "hi": {"fr": "Euphorie", "en": "Euphoria", "a": 0.92},
+                "lo": {"fr": "Allégresse", "en": "Elation", "a": 0.50},
             },
             "z4": {
-                "hi": {"fr": "Exaltation", "en": "Exaltation", "a": 0.92},
-                "lo": {"fr": "Sérénité", "en": "Serenity", "a": 0.38},
+                "hi": {"fr": "Ferveur", "en": "Fervor", "a": 0.92},
+                "lo": {"fr": "Amour", "en": "Love", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Plénitude", "en": "Fulfillment", "a": 0.92},
-                "lo": {"fr": "Sécurité", "en": "Safety / Security", "a": 0.40},
+                "hi": {"fr": "Paix", "en": "Peace", "a": 0.92},
+                "lo": {"fr": "Attachement", "en": "Attachment", "a": 0.50},
             },
         },
         "pole_b": {
@@ -486,16 +486,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Expectation − (lat.)",
             "z2": None,
             "z3": {
-                "hi": {"fr": "Alarme", "en": "Alarm", "a": 0.92},
-                "lo": {"fr": "Anxiété", "en": "Anxiety", "a": 0.40},
+                "hi": {"fr": "Effroi", "en": "Dread", "a": 0.92},
+                "lo": {"fr": "Panique", "en": "Panic", "a": 0.50},
             },
             "z4": {
-                "hi": {"fr": "Angoisse", "en": "Anguish", "a": 0.92},
-                "lo": {"fr": "Appréhension diffuse", "en": "Diffuse apprehension", "a": 0.40},
+                "hi": {"fr": "Défiance", "en": "Wariness", "a": 0.92},
+                "lo": {"fr": "Mépris", "en": "Contempt", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Terreur", "en": "Terror", "a": 0.92},
-                "lo": {"fr": "Tourment", "en": "Torment", "a": 0.40},
+                "hi": {"fr": "Tourment", "en": "Torment", "a": 0.92},
+                "lo": {"fr": "Détachement", "en": "Detachment", "a": 0.50},
             },
         },
     },
@@ -521,16 +521,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Control + (confront.)",
             "z2": None,
             "z3": {
-                "hi": {"fr": "Frustration", "en": "Frustration", "a": 0.92},
-                "lo": {"fr": "Opposition", "en": "Opposition", "a": 0.40},
+                "hi": {"fr": "Fureur", "en": "Fury", "a": 0.92},
+                "lo": {"fr": "Irritation", "en": "Irritation", "a": 0.50},
             },
             "z4": {
                 "hi": {"fr": "Hostilité", "en": "Hostility", "a": 0.92},
-                "lo": {"fr": "Ressentiment", "en": "Resentment", "a": 0.40},
+                "lo": {"fr": "Haine", "en": "Hatred", "a": 0.50},
             },
             "z5": {
                 "hi": {"fr": "Révolte", "en": "Revolt", "a": 0.92},
-                "lo": {"fr": "Amertume", "en": "Bitterness", "a": 0.40},
+                "lo": {"fr": "Détestation", "en": "Loathing / Hatred", "a": 0.50},
             },
         },
         "pole_b": {
@@ -545,16 +545,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Expectation + (accomm.)",
             "z2": None,
             "z3": {
-                "hi": {"fr": "Résilience vive", "en": "Active resilience", "a": 0.92},
-                "lo": {"fr": "Acceptation", "en": "Acceptance", "a": 0.40},
+                "hi": {"fr": "Émerveillement", "en": "Wonder", "a": 0.92},
+                "lo": {"fr": "Fascination", "en": "Fascination", "a": 0.50},
             },
             "z4": {
-                "hi": {"fr": "Endurance active", "en": "Active endurance", "a": 0.92},
-                "lo": {"fr": "Patience", "en": "Patience", "a": 0.40},
+                "hi": {"fr": "Admiration", "en": "Admiration", "a": 0.92},
+                "lo": {"fr": "Affection", "en": "Affection", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Stoïcisme", "en": "Stoicism", "a": 0.92},
-                "lo": {"fr": "Consentement lucide", "en": "Lucid consent", "a": 0.40},
+                "hi": {"fr": "Respect", "en": "Respect", "a": 0.92},
+                "lo": {"fr": "Adoration", "en": "Adoration", "a": 0.50},
             },
         },
     },
@@ -580,16 +580,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Expectation − (contest.)",
             "z2": None,
             "z3": {
-                "hi": {"fr": "Contestation", "en": "Contestation", "a": 0.92},
-                "lo": {"fr": "Dépit", "en": "Spite / Pique", "a": 0.40},
+                "hi": {"fr": "Agacement", "en": "Annoyance", "a": 0.92},
+                "lo": {"fr": "Dépit", "en": "Spite / Pique", "a": 0.50},
             },
             "z4": {
                 "hi": {"fr": "Indignation", "en": "Indignation", "a": 0.92},
-                "lo": {"fr": "Mépris froid", "en": "Cold contempt", "a": 0.40},
+                "lo": {"fr": "Rancœur", "en": "Rancor", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Défiance combative", "en": "Combative defiance", "a": 0.92},
-                "lo": {"fr": "Cynisme", "en": "Cynicism", "a": 0.40},
+                "hi": {"fr": "Aigreur", "en": "Bitterness / Acrimony", "a": 0.92},
+                "lo": {"fr": "Impatience", "en": "Impatience", "a": 0.50},
             },
         },
         "pole_b": {
@@ -604,16 +604,16 @@ PAIRS_SPEC: list[dict[str, Any]] = [
             "group_en": "Control − (accomm.)",
             "z2": None,
             "z3": {
-                "hi": {"fr": "Répit vif", "en": "Sharp respite", "a": 0.92},
-                "lo": {"fr": "Relâchement", "en": "Release", "a": 0.40},
+                "hi": {"fr": "Soulagement", "en": "Relief", "a": 0.92},
+                "lo": {"fr": "Réconfort", "en": "Comfort", "a": 0.50},
             },
             "z4": {
-                "hi": {"fr": "Détachement", "en": "Detachment", "a": 0.92},
-                "lo": {"fr": "Lâcher-prise", "en": "Letting go", "a": 0.40},
+                "hi": {"fr": "Apaisement", "en": "Appeasement / Soothing", "a": 0.92},
+                "lo": {"fr": "Attendrissement", "en": "Tenderness", "a": 0.50},
             },
             "z5": {
-                "hi": {"fr": "Recul serein", "en": "Serene stepping back", "a": 0.92},
-                "lo": {"fr": "Abandon confiant", "en": "Trusting surrender", "a": 0.40},
+                "hi": {"fr": "Tranquillité", "en": "Tranquility", "a": 0.92},
+                "lo": {"fr": "Patience", "en": "Patience", "a": 0.50},
             },
         },
     },
@@ -627,17 +627,17 @@ PRESETS_SPEC: list[dict[str, Any]] = [
         "title_en": "Pride ↔ Shame (L1 · |X|↔|Y|)",
         "focus_label": "Fierté",
         "z": 4,
-        "note_fr": "Échange contralatéral iso-énergétique : Fierté (+b, +a) ↔ Honte (−a, −b) en Z = 4.",
-        "note_en": "Iso-energetic contralateral swap: Pride (+b, +a) ↔ Shame (−a, −b) at Z = 4.",
+        "note_fr": "Échange contralatéral iso-radial : Fierté (+4, +2, 4) ↔ Honte (−2, −4, 4) en Z = 4.",
+        "note_en": "Iso-radial contralateral swap: Pride (+4, +2, 4) ↔ Shame (−2, −4, 4) at Z = 4.",
     },
     {
-        "id": "preset_l2_serenite_angoisse",
-        "title_fr": "Sérénité [A bas] ↔ Angoisse [A haut] (L2)",
-        "title_en": "Serenity [low A] ↔ Anguish [high A] (L2)",
-        "focus_label": "Sérénité",
+        "id": "preset_l2_ferveur_defiance",
+        "title_fr": "Ferveur ↔ Défiance (L2 · CANON86 Z=4)",
+        "title_en": "Fervor ↔ Wariness (L2 · CANON86 Z=4)",
+        "focus_label": "Ferveur",
         "z": 4,
-        "note_fr": "Antagonisme cognitif à activation A asymétrique (découplé de A′ = A) en Z = 4.",
-        "note_en": "Cognitive antagonism with asymmetric activation A (decoupled from A′ = A) at Z = 4.",
+        "note_fr": "Antagonisme cognitif L2 en Z = 4 (CANON86) : Ferveur (+1, +5, 4) ↔ Défiance (−5, −1, 4).",
+        "note_en": "L2 cognitive antagonism at Z = 4 (CANON86): Fervor (+1, +5, 4) ↔ Wariness (−5, −1, 4).",
     },
     {
         "id": "preset_d2_colere_calme",
@@ -645,8 +645,8 @@ PRESETS_SPEC: list[dict[str, Any]] = [
         "title_en": "Anger [Rew−] ↔ Calm [Pun−] (D2 · Z=2)",
         "focus_label": "Colère",
         "z": 2,
-        "note_fr": "Bijection 2×2 de Rolls bornée à Z = 2 : affrontement (−1,+1) vs accommodation (+1,−1).",
-        "note_en": "Rolls 2×2 bijection bounded to Z = 2: confrontation (−1,+1) vs accommodation (+1,−1).",
+        "note_fr": "Bijection 2×2 de Rolls bornée à Z = 2 : affrontement (−1,+1) vs accommodation (+1,−1), Calme r₁=1.",
+        "note_en": "Rolls 2×2 bijection bounded to Z = 2: confrontation (−1,+1) vs accommodation (+1,−1), Calm r₁=1.",
     },
     {
         "id": "preset_d1_desir_degout",
@@ -667,13 +667,13 @@ PRESETS_SPEC: list[dict[str, Any]] = [
         "note_en": "Option 3b: only Fear (−2,0,2) undergoes P2 axial instability toward diagonals, not Courage.",
     },
     {
-        "id": "preset_l3_hostilite_patience",
-        "title_fr": "Hostilité ↔ Patience (L3 · Z=4)",
-        "title_en": "Hostility ↔ Patience (L3 · Z=4)",
+        "id": "preset_l3_hostilite_admiration",
+        "title_fr": "Hostilité ↔ Admiration (L3 · Z=4)",
+        "title_en": "Hostility ↔ Admiration (L3 · Z=4)",
         "focus_label": "Hostilité",
         "z": 4,
-        "note_fr": "Affrontement agentique (−a, +b) opposé à l'accommodation réceptive (+b, −a).",
-        "note_en": "Agentic confrontation (−a, +b) opposed to receptive accommodation (+b, −a).",
+        "note_fr": "Affrontement agentique (−1, +5, 4) opposé à l'accommodation réceptive (+5, −1, 4).",
+        "note_en": "Agentic confrontation (−1, +5, 4) opposed to receptive accommodation (+5, −1, 4).",
     },
     {
         "id": "preset_l1_espoir_desespoir",
@@ -694,8 +694,8 @@ SCENARIOS_SPEC: list[dict[str, Any]] = [
         "title_en": "Clinical Vignette — Exasperation → Shame → Despair → Hope",
         "badge_fr": "Trajectoire & Leviers (+X vs +Y)",
         "badge_en": "Trajectory & Levers (+X vs +Y)",
-        "text_fr": "Une évaluation perçue comme injuste déclenche Surprise (Z=1), puis Exaspération (Z=3, −X/+Y), bascule vers Honte (Z=4, −X/−Y) et Désespoir (Z=5). Le levier épistémique (+X) ouvre vers Abandon confiant puis Espoir (+X, +Y) avant le retour pas-à-pas vers Point de Veille (0,0,0).",
-        "text_en": "An unfair evaluation triggers Surprise (Z=1), Exasperation (Z=3, −X/+Y), shifts into Shame (Z=4, −X/−Y) and Despair (Z=5). The epistemic lever (+X) unlocks Trusting surrender then Hope (+X, +Y) before stepwise return to Wake Point (0,0,0).",
+        "text_fr": "Une évaluation perçue comme injuste déclenche Surprise (Z=1), puis Exaspération (Z=3, −X/+Y), bascule vers Honte (Z=4, −X/−Y) et Désespoir (Z=5). Le levier épistémique (+X) ouvre vers Tranquillité puis Espoir (+X, +Y) avant le retour pas-à-pas vers Point de Veille (0,0,0).",
+        "text_en": "An unfair evaluation triggers Surprise (Z=1), Exasperation (Z=3, −X/+Y), shifts into Shame (Z=4, −X/−Y) and Despair (Z=5). The epistemic lever (+X) unlocks Tranquility then Hope (+X, +Y) before stepwise return to Wake Point (0,0,0).",
         "steps": [
             "Point de Veille",
             "Surprise",
@@ -703,7 +703,7 @@ SCENARIOS_SPEC: list[dict[str, Any]] = [
             "Exaspération",
             "Honte",
             "Désespoir",
-            "Abandon confiant",
+            "Tranquillité",
             "Espoir",
             "Recul",
             "Réserve",
@@ -718,9 +718,9 @@ SCENARIOS_SPEC: list[dict[str, Any]] = [
         "title_en": "Section 7.3 — From Spoiled Coffee to Despair",
         "badge_fr": "Escalade verticale Z=1 → Z=5",
         "badge_en": "Vertical escalation Z=1 → Z=5",
-        "text_fr": "Un écart sensoriel immédiat produit Surprise (0,0,1) puis Dégoût (−1,−1,2). Si l'inférence s'impute à l'image de soi, la même polarité négative escalade via Malaise (Z=3) vers Honte (Z=4) et Désespoir (Z=5).",
-        "text_en": "A sensory prediction error triggers Surprise (0,0,1) then Disgust (−1,−1,2). If attributed to self-worth, the negative polarity escalates via Unease (Z=3) to Shame (Z=4) and Despair (Z=5).",
-        "steps": ["Point de Veille", "Surprise", "Dégoût", "Malaise", "Honte", "Désespoir"],
+        "text_fr": "Un écart sensoriel immédiat produit Surprise (0,0,1) puis Dégoût (−1,−1,2). Si l'inférence s'impute à l'image de soi, la même polarité négative escalade via Écœurement (Z=3, r₁=1/2) vers Honte (Z=4) et Désespoir (Z=5).",
+        "text_en": "A sensory prediction error triggers Surprise (0,0,1) then Disgust (−1,−1,2). If attributed to self-worth, the negative polarity escalates via Loathing (Z=3, r₁=1/2) to Shame (Z=4) and Despair (Z=5).",
+        "steps": ["Point de Veille", "Surprise", "Dégoût", "Écœurement", "Honte", "Désespoir"],
     },
     {
         "id": "instabilite_p2",
@@ -733,21 +733,21 @@ SCENARIOS_SPEC: list[dict[str, Any]] = [
         "steps": ["Point de Veille", "Surprise", "Peur", "Colère", "Calme", "Point de Veille"],
     },
     {
-        "id": "serenite_interieure",
-        "title_fr": "Option 1A — Surface intérieure (Sérénité, A bas) & Dissipation 2 → 0",
-        "title_en": "Option 1A — Interior Surface (Serenity, low A) & 2 → 0 Dissipation",
-        "badge_fr": "Découplage Y / mobilisation allostatique",
-        "badge_en": "Decoupled Y / allostatic mobilization",
-        "text_fr": "En Z = 4, Exaltation (A = 0,92) et Sérénité (A = 0,38) partagent le même sous-secteur directionnel Q1 dom. +Y (+a, +b) tout en différant par la mobilisation allostatique transversale, avant résolution vers Sécurité (Z=5) puis dissipation pas-à-pas (5→4→3→2→0).",
-        "text_en": "At Z = 4, Exaltation (A = 0.92) and Serenity (A = 0.38) share the same Q1 dom. +Y directional subsector (+a, +b) while differing in transversal allostatic mobilization, before resolving into Safety (Z=5) and stepwise dissipation (5→4→3→2→0).",
+        "id": "engagement_radial_2a",
+        "title_fr": "Arbitrage 2A — Engagement radial r₁ vs Mobilisation & Dissipation 2 → 0",
+        "title_en": "Arbitration 2A — Radial engagement r₁ vs Mobilization & 2 → 0 Dissipation",
+        "badge_fr": "Découplage r₁ / (M_t, L_t)",
+        "badge_en": "Decoupled r₁ / (M_t, L_t)",
+        "text_fr": "En Z = 3 et Z = 4, l'engagement attentionnel radial r₁ = (|X|+|Y|)/R(Z) (ex. Plaisir r₁=1/2 vs Exaltation r₁=1) est formellement découplé de la mobilisation allostatique transversale (M_t, L_t), avant dissipation pas-à-pas (5→4→3→2→0).",
+        "text_en": "At Z = 3 and Z = 4, radial attentional engagement r₁ = (|X|+|Y|)/R(Z) (e.g., Pleasure r₁=1/2 vs Exaltation r₁=1) is formally decoupled from transversal allostatic mobilization (M_t, L_t), before stepwise dissipation (5→4→3→2→0).",
         "steps": [
             "Point de Veille",
             "Surprise",
             "Désir",
-            "Assurance",
+            "Plaisir",
             "Exaltation",
-            "Sérénité",
-            "Sécurité",
+            "Félicité",
+            "Paix",
             "Recul",
             "Réserve",
             "Émoi",
@@ -816,11 +816,11 @@ def _describe_entry(
         tier_fr = "Prototype canonique (Z = 2)"
         tier_en = "Canonical prototype (Z = 2)"
     elif radial_tier == "perimeter_A_high":
-        tier_fr = f"Périmètre à haute activation autonome (A = {a_val:.2f})"
-        tier_en = f"High autonomous-activation perimeter (A = {a_val:.2f})"
+        tier_fr = f"Périmètre canonique / engagement radial r₁ = {a_val:.2f} (découplé de la mobilisation allostatique)"
+        tier_en = f"Canonical perimeter / radial engagement r₁ = {a_val:.2f} (decoupled from allostatic mobilization)"
     else:
-        tier_fr = f"Surface intérieure à activation modérée/basse (A = {a_val:.2f})"
-        tier_en = f"Moderate/low autonomous-activation interior (A = {a_val:.2f})"
+        tier_fr = f"Compagnon intérieur ou tangentiel / engagement radial r₁ = {a_val:.2f} (découplé de la mobilisation allostatique)"
+        tier_en = f"Interior or tangential companion / radial engagement r₁ = {a_val:.2f} (decoupled from allostatic mobilization)"
 
     extra_fr = ""
     extra_en = ""

@@ -140,3 +140,35 @@ def test_hygiene_zero_third_party_zero_nc() -> None:
         txt = path.read_text(encoding="utf-8")
         assert not re.search(r"CC[- ]?BY[- ]?NC[- ]?SA", txt, re.I), path
         assert not re.search(r"\b(NRC-VAD|FANCat|DIMA)\b", txt, re.I) or "0 DIMA" in txt, path
+
+
+def test_v31_nodup_bridge_d4_and_crispation() -> None:
+    js_text = JS_SRC.read_text(encoding="utf-8")
+    lean_text = LEAN_OUT.read_text(encoding="utf-8")
+
+    # Resynchronisation Lot 1 S1 (2A) : Crispation remplace Rage en Z=3 DYAD_R 1/2
+    assert "'Crispation'" in js_text
+    assert '"Crispation"' in lean_text
+    assert "'Rage'" not in js_text
+    assert '"Rage"' not in lean_text
+
+    # Nouveaux théorèmes certifiés Lean 4 (0 sorry, 0 native_decide)
+    for thm in (
+        "coords8_nodup_z2",
+        "coords8_nodup_z3",
+        "coords8_nodup_z4",
+        "coords8_nodup_z5",
+        "coords8_nodup_voieB",
+        "centresZ012_bridge_core",
+        "pairsZ2_bridge_prototypes",
+        "pairsCanon86_bridge_core_affect",
+        "pairsVoieB_scale8_valid_filled",
+        "antagonist_equivariant_reflX",
+        "antagonist_equivariant_swap",
+        "d4_equivariance_antagonist",
+    ):
+        assert f"theorem {thm}" in lean_text, f"Théorème manquant : {thm}"
+    body = lean_text.split("namespace Cartograffect.TaxonomyVoieB246", 1)[1]
+    body_no_comments = re.sub(r"/-.*?-/", "", body, flags=re.S)
+    body_no_comments = re.sub(r"--[^\n]*", "", body_no_comments)
+    assert not re.search(r"\b(?:sorry|native_decide)\b", body_no_comments)

@@ -274,8 +274,8 @@ def build_site_payload(root: Path) -> dict[str, Any]:
 
     if (
         normative_modules_count != 8
-        or theorems_substantial != 148
-        or exported_declarations != 169
+        or theorems_substantial != 162
+        or exported_declarations != 183
         or auxiliary_lemmas != 21
         or pillar_theorems_count != 8
         or sorry_count != 0
@@ -283,7 +283,7 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         or custom_axioms_count != 0
     ):
         raise ValueError(
-            "Invariants formels Strate 0 v3.0.0 invalides dans manifest.json : "
+            "Invariants formels Strate 0 v3.1.0 invalides dans manifest.json : "
             f"modules={normative_modules_count}, substantial={theorems_substantial}, "
             f"exported={exported_declarations}, aux={auxiliary_lemmas}, pillars={pillar_theorems_count}, "
             f"sorry={sorry_count}, native_decide={native_decide_count}, axioms={custom_axioms_count}"
@@ -297,8 +297,8 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         if not (resolved / lf).is_file():
             raise FileNotFoundError(f"Module normatif Lean 4 manquant sur disque : {lf}")
 
-    if "148" not in audit_pack_text or "169" not in audit_pack_text:
-        raise ValueError("FORMAL_AUDIT_PACK.md ne recoupe pas les compteurs 148 / 169.")
+    if "162" not in audit_pack_text or "183" not in audit_pack_text:
+        raise ValueError("FORMAL_AUDIT_PACK.md ne recoupe pas les compteurs 162 / 183.")
     if f"{theorems_substantial} substantial theorems" not in cff_text:
         raise ValueError(
             f"Incohérence théorèmes : manifest.json={theorems_substantial} non recoupé dans CITATION.cff."
@@ -313,8 +313,8 @@ def build_site_payload(root: Path) -> dict[str, Any]:
         )
 
     python_unit_tests = int(py_meta.get("unit_tests_count", 0))
-    if python_unit_tests != 11:
-        raise ValueError(f"python_isomorphic_engine.unit_tests_count={python_unit_tests} != 11.")
+    if python_unit_tests != 14:
+        raise ValueError(f"python_isomorphic_engine.unit_tests_count={python_unit_tests} != 14.")
 
     predictions_count = int(manuscript_meta.get("predictions_count", 0))
     canonical_states_count = int(manuscript_meta.get("canonical_states_count", 0))

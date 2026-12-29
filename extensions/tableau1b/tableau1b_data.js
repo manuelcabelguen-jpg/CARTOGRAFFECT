@@ -34,7 +34,7 @@
         [3, 2,1, 2,1, 'Attrait', 'Répulsion', 'CANON86', 'D1', 'canon'],
         [3, 1,1, 1,1, 'Ardeur', 'Écœurement', 'DYAD_R', 'D1', '1/2'],
         [3, -2,1, 2,1, 'Exaspération', 'Détente', 'CANON86', 'D2', 'canon'],
-        [3, -1,1, 1,1, 'Rage', 'Relaxation', 'DYAD_R', 'D2', '1/2'],
+        [3, -1,1, 1,1, 'Crispation', 'Relaxation', 'DYAD_R', 'D2', '1/2'],
 
         [3, 5,2, 3,2, 'Exultation', 'Horreur', 'DYAD_T', 'L1', '1/2'],
         [3, 3,1, 1,1, 'Gaieté', 'Chagrin', 'CANON86', 'L1', 'canon'],
@@ -495,14 +495,14 @@
         },
         serenite: {
             id: 'serenite',
-            btn_fr: 'Sérénité intérieure (1A)',
-            btn_en: 'Interior Serenity (1A)',
-            title_fr: 'Option 1A : Surface intérieure (Sérénité) & Dissipation 5 → 0',
-            title_en: 'Option 1A: Interior Surface (Serenity) & 5 → 0 Dissipation',
-            badge_fr: 'Axe Y instrumental & mobilisation transversale',
-            badge_en: 'Instrumental Y & transversal mobilization',
-            text_fr: 'Progression dans le secteur Q1/L2 (Désir Z=2 → Allégresse Z=3 → Exaltation Z=4) puis repli interne sur la coupe Z=4 vers Sérénité (+3/4, +21/4, 4, anneau ¾) et Sécurité (+3/2, +13/2, 5, anneau ½) avant la dissipation 5→4→3→2→0.',
-            text_en: 'Ascent along Q1/L2 (Desire Z=2 → Cheerfulness Z=3 → Exaltation Z=4), interior shift at Z=4 to Serenity (+3/4, +21/4, 4) and Safety (+3/2, +13/2, 5), then 5→4→3→2→0 dissipation.',
+            btn_fr: 'Sérénité tangentielle (1A)',
+            btn_en: 'Tangential Serenity (1A)',
+            title_fr: 'Option 1A : Glissement tangentiel DYAD_T (Sérénité / Sécurité) & Dissipation 5 → 0',
+            title_en: 'Option 1A: Tangential DYAD_T Shift (Serenity / Safety) & 5 → 0 Dissipation',
+            badge_fr: 'Périmètre externe r₁ = 1,00 & mobilisation basse (2A)',
+            badge_en: 'Outer perimeter r₁ = 1.00 & low mobilization (2A)',
+            text_fr: 'Progression dans le secteur Q1/L2 (Désir Z=2 → Allégresse Z=3 → Exaltation Z=4) puis glissement tangentiel sur le périmètre externe (DYAD_T, r₁ = 1,00) vers Sérénité (+3/4, +21/4, 4, |X|+|Y|=6=R(4)) et Sécurité (+3/2, +13/2, 5, |X|+|Y|=8=R(5)), à mobilisation allostatique transversale basse (note 2A), avant la dissipation 5→4→3→2→0.',
+            text_en: 'Ascent along Q1/L2 (Desire Z=2 → Cheerfulness Z=3 → Exaltation Z=4), tangential outer-perimeter shift (DYAD_T, r₁ = 1.00) to Serenity (+3/4, +21/4, 4, |X|+|Y|=6=R(4)) and Safety (+3/2, +13/2, 5, |X|+|Y|=8=R(5)) with low transversal allostatic mobilization (note 2A), then 5→4→3→2→0 dissipation.',
             steps: ['Point de Veille', 'Surprise', 'Désir', 'Allégresse', 'Exaltation', 'Sérénité', 'Sécurité', 'Recul', 'Réserve', 'Émoi', 'Anticipation', 'Point de Veille']
         }
     };
@@ -593,7 +593,9 @@
     function getClinicalReading(node, en) {
         const maxR = node.z >= 2 ? 2 * node.z - 2 : 0;
         const l1 = Math.abs(node.x) + Math.abs(node.y);
-        const radialA = (node.kind === 'CENTRE' || maxR === 0) ? (en ? '0.00 (center)' : '0.00 (centre)') : (l1 / maxR).toFixed(2);
+        const radialA = (node.kind === 'CENTRE' || maxR === 0)
+            ? (en ? '0.00 (center · r₁ attentional engagement ≠ allostatic mobilization)' : '0.00 (centre · r₁ engagement attentionnel ≠ mobilisation allostatique)')
+            : `${(l1 / maxR).toFixed(2)} (r₁ ${en ? 'attentional ≠ allostatic' : 'attentionnel ≠ allostatique'})`;
         const evalX = node.x > 0
             ? (en ? 'Revisable expectations (+X: epistemic discharge)' : 'Attentes révisables (+X : décharge épistémique)')
             : (node.x < 0

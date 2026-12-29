@@ -1,6 +1,6 @@
-# FORMAL_AUDIT_PACK — Noyau Formel de Référence Lean 4 (CARTOGRAFFECT v3.0)
+# FORMAL_AUDIT_PACK — Noyau Formel de Référence Lean 4 (CARTOGRAFFECT v3.1.0, Lot 2)
 
-**Branche :** `v3.0.0-dev` · **Prouveur de référence unique :** Lean 4 (`v4.35.0`, Lake `5.0.0`, sans dépendance Mathlib — `Init` uniquement) · **Option de compilation :** `warningAsError := true`
+**Branche :** `feat/v3.1-option-a2-kinetics` (`main` `v3.0.1`, commit `d4bda0d`, reste figée à `148/169`) · **Prouveur de référence unique :** Lean 4 (`v4.35.0`, Lake `5.0.0`, sans dépendance Mathlib — `Init` uniquement) · **Option de compilation :** `warningAsError := true`
 
 > [!IMPORTANT]
 > ### Top 8 théorèmes piliers v3.0 (lecture prioritaire en 30 min pour vérificateur humain)
@@ -26,27 +26,27 @@ Ce dossier d'audit recense de manière **exhaustive, dédupliquée et vérifiabl
 - **0 alias compté en double** : les deux alias redondants de v2.1 (`AffectiveDynamics.lateral_reachable` et `Lexicon176.all176Entries_reachable_by_engine`) ont été supprimés.
 - **0 lemme vide** : tous les lemmes reposant sur la soustraction tronquée `Nat` (`informationReductionGap`, `hartley_bits_reduction_nonneg`, dérives signées) ou sur des arguments ignorés (`directProjectToAttentional` ignorant `zOperability`) ont été éliminés ou reformulés en identités signées exactes sur `ℤ`.
 - **Séparation stricte du cœur normatif et des annexes exploratoires** : aucun des 8 modules du cœur normatif (`Cartograffect/`) ni `PredictiveEngineCanonical.lean` n'importe `Cartograffect/Lexicon176.lean`, et tout relèvement universel des contingences de Rolls `{Rew+, Rew−, Pun+, Pun−}` (anciennement notées de façon ambiguë `{R+, R-, P+, P-}`) sur `Z ≥ 3` a été retiré.
-- **Transparence axiomatique sur `Classical.choice`** : `84` déclarations du cœur normatif sollicitent l'axiome standard `Classical.choice` de la fondation Lean 4 (principalement via le solveur d'arithmétique linéaire entière `omega` et les disjonctions décidables classiques). En conséquence, **aucun théorème dépendant de `Classical.choice` n'est qualifié de « constructif »**, et toute référence à la théorie intuitionniste des types de Martin-Löf (1984) a été retirée du manuscrit [`docs/01-Article_Cartograffect.md`](docs/01-Article_Cartograffect.md).
+- **Transparence axiomatique sur `Classical.choice`** : `87/183` déclarations du cœur normatif `v3.1.0` (branche `feat/v3.1-option-a2-kinetics` ; `84/169` sur `main` `v3.0.1` figée) sollicitent l'axiome standard `Classical.choice` de la fondation Lean 4 (principalement via le solveur d'arithmétique linéaire entière `omega` et les disjonctions décidables classiques). En conséquence, **aucun théorème dépendant de `Classical.choice` n'est qualifié de « constructif »**, et toute référence à la théorie intuitionniste des types de Martin-Löf (1984) a été retirée du manuscrit [`docs/01-Article_Cartograffect.md`](docs/01-Article_Cartograffect.md).
 
-### Décompte exact et dédupliqué (Cœur normatif `Cartograffect/` — 8 modules)
+### Décompte exact et dédupliqué (Cœur normatif `Cartograffect/` — 8 modules, `v3.1.0` Lot 2)
 
-Afin de faciliter l'audit par un vérificateur mathématique indépendant, les **169 déclarations `theorem` exportées** par les 8 modules du cœur normatif (`Cartograffect/AuditTests.lean`) sont scindées explicitement entre :
-1. **148 théorèmes substantiels non triviaux** (listés individuellement en Section 2) ;
+Sur la branche `feat/v3.1-option-a2-kinetics`, les **183 déclarations `theorem` exportées** par les 8 modules du cœur normatif (`Cartograffect/AuditTests.lean` ; la branche `main` `v3.0.1` reste figée à `148/169`) sont scindées explicitement entre :
+1. **162 théorèmes substantiels non triviaux** (`148` initiaux en Section 2 + `14` ajouts Lot 2 en Section 7.3) ;
 2. **21 lemmes élémentaires de définition, de cardinalité finie ou de projection de champs** (isolés à part en Section 3 afin de ne gonfler aucun décompte).
 
-| Module du cœur normatif v3.0 | Déclarations `theorem` exportées | Lemmes élémentaires (Section 3) | **Théorèmes non triviaux dédupliqués (Section 2)** | `[aucun axiome]` (non triviaux / total) | `[propext]` (non triviaux / total) | `[propext, Quot.sound]` (non triviaux / total) | `[propext, Classical.choice, Quot.sound]` (non triviaux / total) |
+| Module du cœur normatif (`v3.1.0` Lot 2) | Déclarations `theorem` exportées | Lemmes élémentaires (Section 3) | **Théorèmes non triviaux dédupliqués** | `[aucun axiome]` (total) | `[propext]` (total) | `[propext, Quot.sound]` (total) | `[propext, Classical.choice, Quot.sound]` (total) |
 |:---|---:|---:|---:|---:|---:|---:|---:|
-| `Cartograffect/PredictiveEngine.lean` | 14 | 8 | **6** | 4 / 8 | 1 / 5 | 1 / 1 | 0 / 0 |
-| `Cartograffect/CoreAffect.lean` | 37 | 5 | **32** | 4 / 6 | 1 / 1 | 4 / 4 | 23 / 26 |
-| `Cartograffect/AffectiveMatrix.lean` | 22 | 3 | **19** | 2 / 5 | 4 / 4 | 2 / 2 | 11 / 11 |
-| `Cartograffect/AffectiveTaxonomy.lean` | 16 | 0 | **16** | 0 / 0 | 0 / 0 | 4 / 4 | 12 / 12 |
-| `Cartograffect/AffectiveDynamics.lean` | 13 | 0 | **13** | 0 / 0 | 0 / 0 | 0 / 0 | 13 / 13 |
-| `Cartograffect/PredictiveCircuit.lean` | 53 | 5 | **48** | 12 / 16 | 8 / 9 | 17 / 17 | 11 / 11 |
-| `Cartograffect/OperantFactorization.lean` | 8 | 0 | **8** | 1 / 1 | 1 / 1 | 0 / 0 | 6 / 6 |
-| `Cartograffect/EndToEndBridge.lean` | 6 | 0 | **6** | 0 / 0 | 0 / 0 | 1 / 1 | 5 / 5 |
-| **TOTAL CŒUR NORMATIF (`Cartograffect/`)** | **169** | **21** | **148** | **23 / 36** | **15 / 20** | **29 / 29** | **81 / 84** |
+| `Cartograffect/PredictiveEngine.lean` | 14 | 8 | **6** | 8 | 5 | 1 | 0 |
+| `Cartograffect/CoreAffect.lean` | 40 | 5 | **35** | 7 | 1 | 4 | 28 |
+| `Cartograffect/AffectiveMatrix.lean` | 22 | 3 | **19** | 5 | 4 | 2 | 11 |
+| `Cartograffect/AffectiveTaxonomy.lean` | 16 | 0 | **16** | 0 | 0 | 4 | 12 |
+| `Cartograffect/AffectiveDynamics.lean` | 13 | 0 | **13** | 0 | 0 | 0 | 13 |
+| `Cartograffect/PredictiveCircuit.lean` | 64 | 5 | **59** | 16 | 10 | 26 | 12 |
+| `Cartograffect/OperantFactorization.lean` | 8 | 0 | **8** | 1 | 1 | 0 | 6 |
+| `Cartograffect/EndToEndBridge.lean` | 6 | 0 | **6** | 0 | 0 | 1 | 5 |
+| **TOTAL CŒUR NORMATIF (`v3.1.0`, 8 modules)** | **183** | **21** | **162** | **37** | **21** | **38** | **87** |
 
-> **Extension formelle dédiée (`extensions/predictive_engine/PredictiveEngineCanonical.lean`, cible Lake `PredictiveEngineCanonical`) :** **21 déclarations `theorem` exportées** additionnelles, scindées avec la même rigueur en **16 théorèmes propres non triviaux** (Section 4.1) et **5 lemmes auxiliaires élémentaires / corollaires d'encapsulation** incluant explicitement `veille_disjoint_from_attentional_point` (Section 4.2 ; profil axiomatique total : `5` sans axiome, `2` `[propext]`, `6` `[propext, Quot.sound]`, `8` `[propext, Classical.choice, Quot.sound]`).
+> **Extensions formelles vérifiées hors 8 modules cœur (`v3.1.0` Lot 2) :** `PredictiveEngineCanonical.lean` (**21** déclarations : `16` propres + `5` auxiliaires), `Cartograffect/AllostaticKinetics.lean` (**15** déclarations, `2` `[none]`, `1` `[propext, Quot.sound]`, `12` `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0 native_decide`), et `Cartograffect/TaxonomyVoieB246.lean` (**26** déclarations, `10` `[none]`, `1` `[propext, Quot.sound]`, `15` `[propext, Classical.choice, Quot.sound]`, `0 sorry`, `0 native_decide`).
 
 ### Liaison entre le noyau formel Lean 4, la géométrie en surface remplie et le Tableau 1b
 
@@ -570,3 +570,32 @@ Auto-généré de manière déterministe depuis `extensions/tableau1b/tableau1b_
 | B12 | `Cartograffect/TaxonomyVoieB246.lean:552` | `d4_generators_closed_voieB` | Clôture effective des générateurs `D_4` sur `Z ∈ {2, 3, 4, 5}` | `[propext, Classical.choice, Quot.sound]` |
 | B13 | `Cartograffect/TaxonomyVoieB246.lean:569` | `labels_voieB_card` | Cardinalité exacte des libellés (`246`) | `[propext, Quot.sound]` |
 | B14 | `Cartograffect/TaxonomyVoieB246.lean:578` | `labels_voieB_unique` | Unicité deux à deux des `246` libellés (`Nodup`, témoin trié sans `native_decide`) | `[propext, Classical.choice, Quot.sound]` |
+
+### 7.3. Ajouts Lot 2 (`v3.1.0`, branche `feat/v3.1-option-a2-kinetics` ; `0 sorry`, `0 native_decide`)
+
+`30` nouvelles déclarations publiques vérifiées par `#print axioms` (`Cartograffect/AuditTests.lean`) : `3` dans `CoreAffect` (`37 → 40`), `11` dans `PredictiveCircuit` (`53 → 64`), `4` dans `AllostaticKinetics` (`11 → 15`), `12` dans `TaxonomyVoieB246` (`14 → 26`). La branche `main` (`v3.0.1`, `d4bda0d`) conserve ses 8 modules cœur figés à `148/169`.
+
+| Module | Identifiant Lean 4 | Axiomes (`#print axioms`) |
+|:---|:---|:---|
+| `CoreAffect` | `isValidFilledCoreAffectB_iff` | `[propext, Classical.choice, Quot.sound]` |
+| `CoreAffect` | `isValidCoreAffect_implies_filled` | `[none]` |
+| `CoreAffect` | `engineStep_obeys_vertical_step_2a` | `[propext, Classical.choice, Quot.sound]` |
+| `PredictiveCircuit` | `circuitWeight_p2_peur_proximal_gt_distal` | `[propext, Quot.sound]` |
+| `PredictiveCircuit` | `circuitWeight_p2_tristesse_proximal_gt_distal` | `[propext, Quot.sound]` |
+| `PredictiveCircuit` | `circuitWeight_p2_discharge_axials_bound` | `[propext, Quot.sound]` |
+| `PredictiveCircuit` | `circuitRowSumAsync_const` | `[propext, Quot.sound]` |
+| `PredictiveCircuit` | `circuitWeightAsync_p2_unconditional_charge` | `[propext, Quot.sound]` |
+| `PredictiveCircuit` | `circuitWeightAsync_option3b_asymmetry` | `[propext, Quot.sound]` |
+| `PredictiveCircuit` | `circuitWeight3_pos` | `[propext, Quot.sound]` |
+| `PredictiveCircuit` | `circuitWeightAsync4_pos` | `[propext, Quot.sound]` |
+| `PredictiveCircuit` | `perseveration_traps_nonzero_when_delta_zero` | `[propext]` |
+| `PredictiveCircuit` | `all_reach_veille_two_steps_with_passive_extinction` | `[propext, Quot.sound]` |
+| `PredictiveCircuit` | `circularCycle_obeys_vertical_step_2a` | `[propext, Classical.choice, Quot.sound]` |
+| `AllostaticKinetics` | `active_resolution_beats_passive_canonical_witness` | `[propext, Classical.choice, Quot.sound]` |
+| `AllostaticKinetics` | `acuteMobilization_homothety_invariant` | `[none]` |
+| `AllostaticKinetics` | `radial_engagement_decoupled_from_mobilization` | `[propext, Classical.choice, Quot.sound]` |
+| `AllostaticKinetics` | `stepKinetics_obeys_vertical_step_2a` | `[propext, Classical.choice, Quot.sound]` |
+| `TaxonomyVoieB246` | `coords8_nodup_z2`, `coords8_nodup_z3`, `coords8_nodup_z4`, `coords8_nodup_z5`, `coords8_nodup_voieB` | `[propext, Classical.choice, Quot.sound]` |
+| `TaxonomyVoieB246` | `centresZ012_bridge_core` | `[none]` |
+| `TaxonomyVoieB246` | `pairsZ2_bridge_prototypes`, `pairsCanon86_bridge_core_affect`, `pairsVoieB_scale8_valid_filled` | `[propext, Classical.choice, Quot.sound]` |
+| `TaxonomyVoieB246` | `antagonist_equivariant_reflX`, `antagonist_equivariant_swap`, `d4_equivariance_antagonist` | `[propext, Classical.choice, Quot.sound]` |
