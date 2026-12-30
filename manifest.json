@@ -197,7 +197,7 @@
   "v3_locked_arbitrations": {
     "s1_licenses_three_perimeters": {
       "main_branch_policy": "Strict 2-perimeter separation on main: AGPL-3.0-or-later (code, scripts, Lean 4 proofs, Tableau 1b HTML) and CC-BY-4.0 (manuscript, docs, exports/tableau1b_v3.json); zero third-party corpora and zero non-commercial (NC) clause.",
-      "isolated_branch_note": "Operational Base 86 / Normothymie third-party-derived export scoping (S1 3-perimeter policy) remains isolated on branch feat/lexicon176-radial-surface and documented in DATA_PROVENANCE.md."
+      "isolated_branch_note": "The legacy Base 86 third-party branch (feat/lexicon176-radial-surface) has been retired; only the clean Normothymie / ESM dynamic protocol rewired on CANON86 (zero third-party corpora, zero NC) is integrated on main and documented in DATA_PROVENANCE.md."
     },
     "s4_b2_taxonomy_counts": {
       "canonical_foundation_states": 11,

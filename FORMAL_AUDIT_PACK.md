@@ -1,6 +1,6 @@
 # FORMAL_AUDIT_PACK — Noyau Formel de Référence Lean 4 (CARTOGRAFFECT v3.1.0, Lot 2)
 
-**Branche :** `feat/v3.1-option-a2-kinetics` (`main` `v3.0.1`, commit `d4bda0d`, reste figée à `148/169`) · **Prouveur de référence unique :** Lean 4 (`v4.35.0`, Lake `5.0.0`, sans dépendance Mathlib — `Init` uniquement) · **Option de compilation :** `warningAsError := true`
+**Branche :** `main` (`v3.1.0` fusionnée via PR #15 ; le tag `v3.0.1`, commit `d4bda0d`, reste figé à `148/169`) · **Prouveur de référence unique :** Lean 4 (`v4.35.0`, Lake `5.0.0`, sans dépendance Mathlib — `Init` uniquement) · **Option de compilation :** `warningAsError := true`
 
 > [!IMPORTANT]
 > ### Top 8 théorèmes piliers v3.0 (lecture prioritaire en 30 min pour vérificateur humain)
@@ -26,11 +26,11 @@ Ce dossier d'audit recense de manière **exhaustive, dédupliquée et vérifiabl
 - **0 alias compté en double** : les deux alias redondants de v2.1 (`AffectiveDynamics.lateral_reachable` et `Lexicon176.all176Entries_reachable_by_engine`) ont été supprimés.
 - **0 lemme vide** : tous les lemmes reposant sur la soustraction tronquée `Nat` (`informationReductionGap`, `hartley_bits_reduction_nonneg`, dérives signées) ou sur des arguments ignorés (`directProjectToAttentional` ignorant `zOperability`) ont été éliminés ou reformulés en identités signées exactes sur `ℤ`.
 - **Séparation stricte du cœur normatif et des annexes exploratoires** : aucun des 8 modules du cœur normatif (`Cartograffect/`) ni `PredictiveEngineCanonical.lean` n'importe `Cartograffect/Lexicon176.lean`, et tout relèvement universel des contingences de Rolls `{Rew+, Rew−, Pun+, Pun−}` (anciennement notées de façon ambiguë `{R+, R-, P+, P-}`) sur `Z ≥ 3` a été retiré.
-- **Transparence axiomatique sur `Classical.choice`** : `87/183` déclarations du cœur normatif `v3.1.0` (branche `feat/v3.1-option-a2-kinetics` ; `84/169` sur `main` `v3.0.1` figée) sollicitent l'axiome standard `Classical.choice` de la fondation Lean 4 (principalement via le solveur d'arithmétique linéaire entière `omega` et les disjonctions décidables classiques). En conséquence, **aucun théorème dépendant de `Classical.choice` n'est qualifié de « constructif »**, et toute référence à la théorie intuitionniste des types de Martin-Löf (1984) a été retirée du manuscrit [`docs/01-Article_Cartograffect.md`](docs/01-Article_Cartograffect.md).
+- **Transparence axiomatique sur `Classical.choice`** : `87/183` déclarations du cœur normatif `v3.1.0` (sur `main` ; `84/169` sur le tag `v3.0.1` `d4bda0d` figé) sollicitent l'axiome standard `Classical.choice` de la fondation Lean 4 (principalement via le solveur d'arithmétique linéaire entière `omega` et les disjonctions décidables classiques). En conséquence, **aucun théorème dépendant de `Classical.choice` n'est qualifié de « constructif »**, et toute référence à la théorie intuitionniste des types de Martin-Löf (1984) a été retirée du manuscrit [`docs/01-Article_Cartograffect.md`](docs/01-Article_Cartograffect.md).
 
 ### Décompte exact et dédupliqué (Cœur normatif `Cartograffect/` — 8 modules, `v3.1.0` Lot 2)
 
-Sur la branche `feat/v3.1-option-a2-kinetics`, les **183 déclarations `theorem` exportées** par les 8 modules du cœur normatif (`Cartograffect/AuditTests.lean` ; la branche `main` `v3.0.1` reste figée à `148/169`) sont scindées explicitement entre :
+Sur `main` (`v3.1.0` ; le tag `v3.0.1` `d4bda0d` reste figé à `148/169`), les **183 déclarations `theorem` exportées** par les 8 modules du cœur normatif (`Cartograffect/AuditTests.lean` ; la branche `main` `v3.0.1` reste figée à `148/169`) sont scindées explicitement entre :
 1. **162 théorèmes substantiels non triviaux** (`148` initiaux en Section 2 + `14` ajouts Lot 2 en Section 7.3) ;
 2. **21 lemmes élémentaires de définition, de cardinalité finie ou de projection de champs** (isolés à part en Section 3 afin de ne gonfler aucun décompte).
 
@@ -573,7 +573,7 @@ Auto-généré de manière déterministe depuis `extensions/tableau1b/tableau1b_
 
 ### 7.3. Ajouts Lot 2 (`v3.1.0`, branche `feat/v3.1-option-a2-kinetics` ; `0 sorry`, `0 native_decide`)
 
-`30` nouvelles déclarations publiques vérifiées par `#print axioms` (`Cartograffect/AuditTests.lean`) : `3` dans `CoreAffect` (`37 → 40`), `11` dans `PredictiveCircuit` (`53 → 64`), `4` dans `AllostaticKinetics` (`11 → 15`), `12` dans `TaxonomyVoieB246` (`14 → 26`). La branche `main` (`v3.0.1`, `d4bda0d`) conserve ses 8 modules cœur figés à `148/169`.
+`30` nouvelles déclarations publiques vérifiées par `#print axioms` (`Cartograffect/AuditTests.lean`) : `3` dans `CoreAffect` (`37 → 40`), `11` dans `PredictiveCircuit` (`53 → 64`), `4` dans `AllostaticKinetics` (`11 → 15`), `12` dans `TaxonomyVoieB246` (`14 → 26`). Le tag `v3.0.1` (`d4bda0d`) conserve ses 8 modules cœur figés à `148/169`.
 
 | Module | Identifiant Lean 4 | Axiomes (`#print axioms`) |
 |:---|:---|:---|

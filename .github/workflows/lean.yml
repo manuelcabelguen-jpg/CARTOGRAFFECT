@@ -52,28 +52,60 @@ jobs:
 
       - name: Static audit (0 sorry, 0 admit, 0 axiom, 0 native_decide, 0 noncomputable)
         run: |
-          echo "Checking for forbidden keywords in Lean 4 core..."
-          python3 -c '
-          import glob, re, sys
-          pattern = re.compile(r"\b(sorry|admit|axiom|unsafe|implemented_by|noncomputable|native_decide|partial)\b")
-          files = ["Cartograffect.lean"] + sorted(glob.glob("Cartograffect/**/*.lean", recursive=True))
+          echo "Checking for forbidden keywords in Lean 4 core (ignoring comments)..."
+          python3 - <<'EOF'
+          import pathlib, re, sys
+
+          PATTERN = re.compile(r"\b(sorry|admit|axiom|unsafe|implemented_by|noncomputable|native_decide|partial)\b")
+
+          def strip_lean_comments(src: str) -> str:
+              out = []
+              i, n, depth = 0, len(src), 0
+              while i < n:
+                  if depth > 0:
+                      if src[i:i+2] == "/-":
+                          depth += 1; out.append("  "); i += 2
+                      elif src[i:i+2] == "-/":
+                          depth -= 1; out.append("  "); i += 2
+                      else:
+                          out.append("\n" if src[i] == "\n" else " "); i += 1
+                  elif src[i:i+2] == "/-":
+                      depth = 1; out.append("  "); i += 2
+                  elif src[i:i+2] == "--":
+                      while i < n and src[i] != "\n":
+                          out.append(" "); i += 1
+                  elif src[i] == '"':
+                      out.append(" "); i += 1
+                      while i < n and src[i] != '"':
+                          if src[i] == "\\" and i + 1 < n:
+                              out.append("  "); i += 2
+                          else:
+                              out.append("\n" if src[i] == "\n" else " "); i += 1
+                      if i < n:
+                          out.append(" "); i += 1
+                  else:
+                      out.append(src[i]); i += 1
+              return "".join(out)
+
+          files = list(pathlib.Path("Cartograffect").rglob("*.lean")) + [pathlib.Path("Cartograffect.lean")]
           errors = []
-          for path in files:
-              with open(path, encoding="utf-8") as f:
-                  code = f.read()
-              code = re.sub(r"/-.*?-/", lambda m: "\n" * m.group(0).count("\n"), code, flags=re.DOTALL)
-              code = re.sub(r"--.*", "", code)
-              for i, line in enumerate(code.splitlines(), 1):
-                  if pattern.search(line):
-                      errors.append(f"{path}:{i}: {line.strip()}")
+          for path in sorted(files):
+              if not path.exists():
+                  continue
+              cleaned = strip_lean_comments(path.read_text(encoding="utf-8"))
+              for lineno, line in enumerate(cleaned.splitlines(), 1):
+                  if PATTERN.search(line):
+                      errors.append(f"{path}:{lineno}: {line.strip()}")
+
           if errors:
               print("\n".join(errors))
               print("Error: Uncertified sorry, axiom, native_decide, or unsafe construct found in Lean code!")
               sys.exit(1)
+
           print("Audit passed: 0 sorry, 0 native_decide, 0 uncertified axioms.")
-          '
+          EOF
   python-tests:
-    name: Verify Isomorphic Python Engine (11 unit tests)
+    name: Verify Isomorphic Python Engine (14 unit tests + 7 A2-beta kinetics tests)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -87,7 +119,7 @@ jobs:
       - name: Install NumPy
         run: python -m pip install --upgrade pip && pip install "numpy>=1.24"
 
-      - name: Run Python unit tests (11 tests) & parity check
+      - name: Run Python unit tests (14 + 7 tests) & parity check
         run: |
           python -m unittest discover -s python -v
           python python/cartograffect_predictive_engine.py

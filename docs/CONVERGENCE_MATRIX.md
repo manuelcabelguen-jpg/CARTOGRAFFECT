@@ -12,7 +12,7 @@
 - **VISUALISEUR CANONIQUE v3.0.0 :**
   - [`exports/cartograffect_tableau1b_2d3d.html`](../exports/cartograffect_tableau1b_2d3d.html) & [`exports/tableau1b_v3.json`](../exports/tableau1b_v3.json) (générés par [`scripts/build_tableau1b_viewer.py`](../scripts/build_tableau1b_viewer.py)) : visualiseur interactif 2D/3D fidèle au Tableau 1b (`110` repères sur `Z = 0..5`, `17` sous-secteurs, `8` paires conjuguées, **zéro corpus tiers**).
 - **STRATE 1 (Satellites exploratoires asservis à la Strate 0 — `V3 = 0`) :**
-  - Les anciens pipelines lexicaux (`extensions/lexicon/`, `archive/deprecated_synthetic_v2/`, `python/raw_db_consolidation/`, `DIMA`, `NRC-VAD`, `FANCat`, `GRID-24`) ont été **intégralement purgés de `main`** ([`DATA_PROVENANCE.md`](../DATA_PROVENANCE.md)) ; le chantier opérationnel Base 86 / Normothymie reste isolé sur `feat/lexicon176-radial-surface`.
+  - Les anciens pipelines lexicaux (`extensions/lexicon/`, `archive/deprecated_synthetic_v2/`, `python/raw_db_consolidation/`, `DIMA`, `NRC-VAD`, `FANCat`, `GRID-24`) ainsi que l'ancienne branche dérivée tiers Base 86 ont été **intégralement purgés de `main`** ([`DATA_PROVENANCE.md`](../DATA_PROVENANCE.md)) ; seul le module propre **Normothymie / ESM** (`CANON86`, `0` corpus tiers, `0` NC) est intégré sur `main`.
   - [`extensions/in_silico/`](../extensions/in_silico/) : dépendances épinglées (`==`) et verrouillées (`uv.lock`), Expériences 1–3 en cohérence interne *in silico* (`V3 = 0`), Expériences 4–5 DSM-5 / HiTOP isolées en quarantaine dans `exploratory_synthetic/` (`SYNTHETIC EXPLORATORY ONLY — V3 = 0`).
 
 ---
@@ -31,7 +31,7 @@
 
 ### 1.2 Purge intégrale des pipelines lexicaux antérieurs (`DIMA`, `NRC-VAD`, `FANCat`, `Base 86`)
 
-Les tentatives lexicales antérieures (`extensions/lexicon/`, `archive/deprecated_synthetic_v2/`, `python/raw_db_consolidation/`, Diamant 303, tables TSV v2 sous ancien axe `Y` hybride et corpus tiers `NRC-VAD-Lexicon-v2.1.txt`, `DIMA_GROUPE_*.xlsx`, `FANCatdatabaseRevisee.xlsx`) ont été **intégralement purgées de `main`** (le chantier opérationnel Base 86 / Normothymie restant isolé sur `feat/lexicon176-radial-surface`). Le référentiel interactif v3.0.x de `main` repose exclusivement sur les `110` repères normatifs du Tableau 1b (`exports/tableau1b_v3.json`, `exports/cartograffect_tableau1b_2d3d.html`). Voir [`DATA_PROVENANCE.md`](../DATA_PROVENANCE.md).
+Les tentatives lexicales antérieures (`extensions/lexicon/`, `archive/deprecated_synthetic_v2/`, `python/raw_db_consolidation/`, Diamant 303, tables TSV v2 sous ancien axe `Y` hybride et corpus tiers `NRC-VAD-Lexicon-v2.1.txt`, `DIMA_GROUPE_*.xlsx`, `FANCatdatabaseRevisee.xlsx`) ainsi que l'ancienne branche dérivée tiers Base 86 ont été **intégralement purgées de `main`** (seule la composante propre Normothymie / ESM `CANON86` est intégrée sur `main`, `0` corpus tiers, `0` NC). Le référentiel interactif v3.x de `main` repose exclusivement sur les `110` repères normatifs du Tableau 1b (`exports/tableau1b_v3.json`, `exports/cartograffect_tableau1b_2d3d.html`). Voir [`DATA_PROVENANCE.md`](../DATA_PROVENANCE.md).
 
 ---
 

@@ -57,8 +57,9 @@ with zero non-commercial (NC) restriction on any code or v3.0.0 artifact:
    - Legacy secondary-prover directories (rocq/, agda/, dafny/, smt/, tla/) are
      preserved read-only from the frozen v2.1.0 snapshot (archived tag v2.1.0).
    - Previous exploratory third-party lexical pipelines (NRC-VAD v2.1, DIMA, FANCat)
-     have been completely purged from main and v3.1.0; the operational Base 86 /
-     Normothymie branch remains isolated on feat/lexicon176-radial-surface.
+     and the legacy Base 86 third-party branch have been completely purged/retired
+     from main and v3.1.0; only the clean Normothymie / ESM protocol (CANON86, zero
+     third-party corpora, zero NC) is retained on main.
      Provenance and withdrawal records are documented in DATA_PROVENANCE.md.
 
 Contact: manuelcabelguen@gmail.com

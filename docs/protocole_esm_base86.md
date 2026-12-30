@@ -2,7 +2,7 @@
 
 **Licence de la documentation et des gabarits :** `CC-BY-4.0` (`LICENSE-CC-BY-4.0.md`)  
 **Licence du code d'analyse compagnon :** `AGPL-3.0-or-later` (`LICENSE`)  
-**Branche isolée dédiée :** `feat/normothymie-esm` (`0` corpus tiers, `0` clause NC — remplace l'ancienne branche Base 86 `feat/lexicon176-radial-surface`).  
+**Statut / intégration :** Intégré sur `main` (`v3.1.0`, `0` corpus tiers, `0` clause NC — l'ancienne branche Base 86 dérivée tiers `feat/lexicon176-radial-surface` a été retirée).  
 **Source canonique des 86 ancres :** `Cartograffect/TaxonomyVoieB246.lean` (`CANON86`, Option 1A / `S5`, `0` fichier `.xlsx`).  
 **Statut épistémique :** Pré-collecte (`V3 = 0` donnée humaine collectée).  
 **Avertissement heuristique :** Ces variables et indicateurs opérationnalisent la flexibilité dynamique sur la géométrie pure `L1` de `CANON86` à titre purement descriptif et de recherche ; ils **ne constituent pas un instrument diagnostique** ni une classification nosographique clinique.
